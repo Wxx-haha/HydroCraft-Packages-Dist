@@ -1,0 +1,39 @@
+{
+  "name": "com.hydrocraft.water",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Water",
+  "description": "Plug-and-play realistic water simulation plugin for Unity 6 URP designed for watercraft (speedboats, large ships, amphibious vehicles, and submersibles), featuring CPU/GPU synchronized waves, runtime environment transitions, URP 17 RenderGraph underwater effects & caustics, hull stencil masking, and shallow-water grounding support.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.0",
+    "com.unity.burst": "1.8.0",
+    "com.unity.mathematics": "1.2.0"
+  },
+  "keywords": [
+    "water",
+    "ocean",
+    "buoyancy",
+    "watercraft",
+    "hydrodynamics",
+    "urp",
+    "gerstner",
+    "underwater"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.water"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.water/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.water/CHANGELOG.md",
+  "samples": [
+    {
+      "displayName": "Runtime Showcase & Control HUD",
+      "description": "Plug-and-play runtime environment switcher, 6 realistic water presets, and underwater viewpoint showcase guide.",
+      "path": "Samples~/RuntimeShowcase"
+    }
+  ]
+}

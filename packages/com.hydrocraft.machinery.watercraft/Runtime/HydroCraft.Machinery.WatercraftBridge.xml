@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Machinery.WatercraftBridge</name>
+    </assembly>
+    <members>
+        <!-- Badly formed XML comment ignored for member "T:HydroCraft.Machinery.WatercraftMachineryBridge" -->
+        <member name="T:HydroCraft.Machinery.WatercraftMachineryFactory">
+            <summary>
+            Procedural factory for Archetype 7 (Water Branch): Offshore Floating Crane &amp; Salvage Grapple Barge
+            (<c>FloatingCraneBarge_Atlas</c>) mounted physically on <see cref="T:HydroCraft.Watercraft.WatercraftHull"/> so boom swings &amp; lifts
+            generate real hydrodynamic hull heeling coupled with <c>com.hydrocraft.water</c> ocean waves &amp; AHC heave compensation!
+            </summary>
+        </member>
+    </members>
+</doc>

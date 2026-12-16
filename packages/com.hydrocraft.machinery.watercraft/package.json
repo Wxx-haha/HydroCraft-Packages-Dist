@@ -1,0 +1,28 @@
+{
+  "name": "com.hydrocraft.machinery.watercraft",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Bridge: Machinery + Watercraft",
+  "description": "Optional precompiled bridge coupling offshore HydroCraft Machinery cranes and AHC winches with HydroCraft Watercraft vessels.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.hydrocraft.machinery": "1.0.0",
+    "com.hydrocraft.water": "1.0.0",
+    "com.hydrocraft.watercraft": "1.0.0"
+  },
+  "keywords": [
+    "hydrocraft",
+    "bridge",
+    "simulation",
+    "unity6"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.machinery.watercraft"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.machinery.watercraft/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.machinery.watercraft/CHANGELOG.md"
+}

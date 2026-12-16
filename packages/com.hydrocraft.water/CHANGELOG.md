@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to `com.hydrocraft.water` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-12-15
+
+### Added
+- Initial UPM Git release of HydroCraft Water for Unity 6 URP 17.
+- CPU/GPU synchronized Gerstner waves, runtime environment presets, URP 17 RenderGraph underwater effects & caustics, hull stencil masking, shallow-water seabed grounding, and `Samples~/RuntimeShowcase`.

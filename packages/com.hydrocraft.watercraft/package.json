@@ -1,0 +1,34 @@
+{
+  "name": "com.hydrocraft.watercraft",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Watercraft",
+  "description": "Plug-and-play realistic watercraft rigidbody buoyancy, Burst mesh hydrodynamics, modular propulsion, flooding/bilge simulation, amphibious drive, and submersible physics for Unity 6 URP. Decoupled via HydroCraft.Water IWaterSurface.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.hydrocraft.water": "1.0.0",
+    "com.unity.burst": "1.8.0",
+    "com.unity.mathematics": "1.2.0",
+    "com.unity.inputsystem": "1.7.0"
+  },
+  "keywords": [
+    "watercraft",
+    "buoyancy",
+    "ship",
+    "boat",
+    "submarine",
+    "amphibious",
+    "hydrodynamics",
+    "burst",
+    "physics"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.watercraft"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.watercraft/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.watercraft/CHANGELOG.md"
+}

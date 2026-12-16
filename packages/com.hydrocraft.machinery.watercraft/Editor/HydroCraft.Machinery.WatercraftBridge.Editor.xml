@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Machinery.WatercraftBridge.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Machinery.Editor.MachineryOffshoreDemoBuilder">
+            <summary>
+            One-click generator for the Offshore Floating Crane &amp; Salvage Grapple Barge Demo Scene
+            (<c>Assets/Scenes/MachineryOffshoreDemo.unity</c>) showcasing true physical coupling between
+            <c>com.hydrocraft.machinery</c>, <c>com.hydrocraft.watercraft</c>, and <c>com.hydrocraft.water</c> ocean waves.
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:HydroCraft.Machinery.Editor.MachineryWaterBridgeSelfTest" -->
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

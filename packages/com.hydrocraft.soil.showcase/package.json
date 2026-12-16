@@ -1,0 +1,37 @@
+{
+  "name": "com.hydrocraft.soil.showcase",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Soil Full Suite Showcase (Editor)",
+  "description": "Optional Editor showcase builder and integration diagnostics combining all 5 HydroCraft packages and soil bridges.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.hydrocraft.soil": "1.0.0",
+    "com.hydrocraft.landcraft": "1.0.0",
+    "com.hydrocraft.machinery": "1.0.0",
+    "com.hydrocraft.water": "1.0.0",
+    "com.hydrocraft.watercraft": "1.0.0",
+    "com.hydrocraft.landcraft.water": "1.0.0",
+    "com.hydrocraft.machinery.landcraft": "1.0.0",
+    "com.hydrocraft.soil.landcraft": "1.0.0",
+    "com.hydrocraft.soil.machinery": "1.0.0",
+    "com.hydrocraft.soil.water": "1.0.0",
+    "com.hydrocraft.soil.puddles": "1.0.0",
+    "com.unity.collections": "2.4.0"
+  },
+  "keywords": [
+    "hydrocraft",
+    "bridge",
+    "simulation",
+    "unity6"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.soil.showcase"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.soil.showcase/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.soil.showcase/CHANGELOG.md"
+}

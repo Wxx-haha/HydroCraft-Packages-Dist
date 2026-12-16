@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Soil.Runtime</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Soil.MeshSoilSurface">
+            <summary>Chunked deformable ground. Only touched chunks rebuild normals and collision meshes.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilEditorHooks">
+            <summary>
+            Decoupled Editor callback bridge so HydroCraft.Soil.Runtime compiles cleanly without UNITY_EDITOR.
+            Registered automatically by HydroCraft.Soil.Editor at domain reload.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilHeightfield">
+            <summary>Shared metre-based CPU state. Both render backends and vehicle physics read this grid.
+            A heightfield has one height per X/Z coordinate; caves and overhangs are outside its domain.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilHeightfield.ApplyWheel(UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,HydroCraft.Soil.SoilMaterialProfile,System.Single)">
+            <summary>Swept footprint: no gaps between fixed ticks. Load is N, dimensions and positions are m.
+            signedSlipSpeed is tread speed minus chassis speed along forward, in m/s.
+            Pressure reaches equilibrium; sliding shear keeps excavating until bedrock or pile capacity.
+            Cutting is capacity-limited BEFORE editing the grid, so blocked outlets cannot destroy soil.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilHeightfield.Excavate(UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single,System.Single,System.Single,HydroCraft.Soil.SoilMaterialProfile)">
+            <summary>Cut a swept cutting edge down to a world-converted local height, with a volume budget.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilHeightfield.DepositCapacity(UnityEngine.Vector2,System.Single,HydroCraft.Soil.SoilMaterialProfile)">
+            <summary>Deposits only up to available capacity. Caller keeps unaccepted material.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilLayeredField">
+            <summary>Bounded column stacks sharing the existing heightfield. No independent ground geometry or mass copy.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.AuditColumns">
+            <summary>Explicit diagnostic scan of the actual columns and geometry; never called per frame.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.SupportBlade(System.Int32,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single)">
+            <summary>A moving blade supports the loose berm in front of it. Contacts expire unless renewed.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.DepositWindrow(UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,HydroCraft.Soil.SoilMaterialParcel@)">
+            <summary>Conservative deposition along the complete blade, with a repose-limited forward apron.
+            Solves one common fill level instead of repeatedly growing a cone at the blade centre.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.AdvanceWindrow(UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single)">
+            <summary>Move already loosened material with the advancing blade. Upwind traversal prevents
+            a cell's newly received mass being transported repeatedly in the same step. Bank layers stay intact.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.SupportBucket(System.Int32,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2)">
+            <summary>Reserve the projected floor of an embedded bucket. Its steel and cargo displace
+            loose soil, so deposition and avalanching cannot refill that same occupied pocket.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.Excavate(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Collections.Generic.List{HydroCraft.Soil.SoilMaterialParcel},System.Single,System.Boolean)">
+            <summary>Sample a rotating/sweeping edge. Capacity is loose volume, not bank volume.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.WriteShaderCell(System.Int32,UnityEngine.Vector4[],System.Single)">
+            <summary>GPU cross section data: header (surface height, count, floor), followed by RGB + each layer's top.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilLayeredSurface">
+            <summary>Optional stratigraphy, shared by Mesh and native Terrain. Uploads only changed columns.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilMaterialProfile.SetPreset(HydroCraft.Soil.SoilKind)">
+            <summary>Demonstration parameters, not laboratory-calibrated engineering data.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilPuddleBasin">
+            <summary>Authoring settings for a saved bowl and its crossing route. Does not build objects at runtime.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilMaterialParcel">
+            <summary>Mass is authoritative. Loose volume changes with material density; identity survives every transfer.</summary>
+        </member>
+    </members>
+</doc>

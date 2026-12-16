@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Machinery.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Machinery.Editor.MachineryLeverArmDemoBuilder">
+            <summary>
+            Builds a self-contained, zero-external-dependency educational &amp; physics comparison scene
+            (<c>Assets/Scenes/MachineryLeverArmDemo.unity</c>) showcasing <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>'s
+            <c>LeverGeometryPinA</c> &amp; <c>LeverGeometryPinB</c> side-by-side.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.Editor.MachinerySelfTest">
+            <summary>
+            Standalone 18-test deterministic physics &amp; hydraulic self-diagnostics suite for <c>com.hydrocraft.machinery</c>
+            (runs cleanly in Edit Mode with zero external package dependencies).
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

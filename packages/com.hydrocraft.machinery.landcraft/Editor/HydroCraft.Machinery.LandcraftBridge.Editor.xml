@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Machinery.LandcraftBridge.Editor</name>
+    </assembly>
+    <members>
+        <!-- Badly formed XML comment ignored for member "T:HydroCraft.Machinery.Editor.MachineryLandBridgeSelfTest" -->
+        <member name="T:HydroCraft.Machinery.Editor.MachineryLandSiteDemoBuilder">
+            <summary>
+            One-click generator for the dedicated Physical Land Heavy Engineering Site Demo Scene
+            featuring ALL 6 physical multi-body hydraulic machines side-by-side with interactive work props:
+            [1] PhysicalCrane_Hercules6x6, [2] Excavator_Titan320, [3] Forklift_Apex5T,
+            [4] Bulldozer_GoliathD9, [5] ConcretePump_Titan56M, and [6] WheelLoader_Titan966.
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

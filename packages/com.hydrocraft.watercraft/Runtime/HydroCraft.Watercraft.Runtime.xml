@@ -1,0 +1,662 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Watercraft.Runtime</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Watercraft.WatercraftHull">
+            <summary>
+            Core watercraft rigidbody buoyancy &amp; hydrodynamics component.
+            Integrates exact Burst waterline-clipped mesh hydrostatics (or multi-pontoon buoyancy),
+            anisotropic keel drag, slamming damping, planing lift, keel ballast center-of-mass,
+            and seabed grounding detection strictly through <see cref="T:HydroCraft.Water.WaterSystemManager"/> / <see cref="T:HydroCraft.Water.IWaterSurface"/>.
+            </summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.WatercraftHull.OnGrounded">
+            <summary>Raised when the keel first contacts the seabed (groundingImpactSpeed m/s, contactWorldPos).</summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.WatercraftHull.OnHullCollision">
+            <summary>Raised on every solid rigidbody collision with raw physical contact/impulse/zone data.</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.WatercraftHull.RemoteVisualProxyMode">
+            <summary>
+            When true, disables local buoyancy/hydrodynamic integration (setting Rigidbody kinematic)
+            so external/network pose updates can drive the vessel on visual-only hosts while preserving wakes &amp; VFX.
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.WatercraftHull.EffectiveLinearVelocityWS">
+            <summary>
+            Effective world-space linear velocity (automatically returns network/derived velocity in Kinematic/Proxy mode
+            so wake couplers and spray effects work seamlessly on visual-only hosts).
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.WatercraftHull.EffectiveAngularVelocityWS">
+            <summary>Effective world-space angular velocity (rad/s) in both dynamic and remote-proxy modes.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.SetExternalWindVelocity(UnityEngine.Vector3)">
+            <summary>
+            Sets a persistent external localized wind velocity (m/s, world-space) added on top of global WaterBody wind
+            (e.g., helicopter rotor downwash or localized canyon squall). Pass Vector3.zero to clear.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.AddExternalAerodynamicForce(UnityEngine.Vector3,UnityEngine.Vector3)">
+            <summary>
+            Queues a one-step external aerodynamic force applied at <paramref name="worldApplicationPoint"/> during the next FixedUpdate.
+            Automatically cleared after application.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.ApplyRemoteState(UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.Vector3,UnityEngine.Vector3,System.Boolean,System.Single)">
+            <summary>
+            Applies an authoritative remote/network kinematics frame to a vessel in <see cref="P:HydroCraft.Watercraft.WatercraftHull.RemoteVisualProxyMode"/>.
+            Immediately synchronizes Transform pose and hull telemetry for wakes, spray, and HUDs.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.SetExternalBuoyancyScale(System.Single)">
+            <summary>Sets dynamic buoyancy multiplier from external subsystems (e.g., Submarine Ballast Tanks).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.SetDynamicLoad(System.Single,UnityEngine.Vector3)">
+            <summary>Sets dynamic added mass &amp; CoM shift from external subsystems (e.g., Bilge Flooding / Cargo).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.ApplyCategoryPreset(HydroCraft.Watercraft.WatercraftCategory)">
+            <summary>Applies sensible naval-architecture hydrodynamic defaults for the selected watercraft category.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.AutoCalibrateMassForDraft(System.Single,System.Single)">
+            <summary>
+            Calibrates Rigidbody dry mass so the hull sits cleanly at <paramref name="targetSubmergedFraction"/>
+            (e.g., 0.42 = 42% displaced volume in calm seawater).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHull.EvaluateInstantaneous(HydroCraft.Water.WaterSystemManager)">
+            <summary>
+            Evaluates instantaneous hydrostatic/hydrodynamic forces without stepping PhysX (useful for Editor telemetry &amp; unit tests).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.HullHydroParams">
+            <summary>
+            Hydrodynamic parameters passed into the Burst mesh/pontoon solver each physics step.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.HullHydroResult">
+            <summary>
+            Accumulated forces, torques, and telemetry returned by the Burst hydrodynamics solver.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftHullBurstSolver">
+            <summary>
+            Zero-GC, Burst-accelerated watertight mesh triangle waterline clipping &amp; spherical-cap pontoon solver.
+            Evaluates exact Archimedes hydrostatic pressure with textbook center-of-pressure, normal slamming/suction damping,
+            viscous skin friction, keel lateral resistance, and planing hydrodynamic lift.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHullBurstSolver.SetHullMesh(UnityEngine.Mesh,UnityEngine.Vector3)">
+            <summary>
+            Preprocesses a hull mesh, auto-validates outward triangle winding using signed tetrahedron volume,
+            and allocates persistent zero-GC NativeArrays for fixed-step evaluation.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHullBurstSolver.EvaluateMesh(HydroCraft.Water.WaterSystemManager,UnityEngine.Matrix4x4,HydroCraft.Watercraft.HullHydroParams@)">
+            <summary>
+            Evaluates exact waterline-clipped mesh buoyancy, pressure/viscous drag, keel resistance, and planing lift.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHullBurstSolver.EvaluatePontoons(HydroCraft.Water.WaterSystemManager,UnityEngine.Transform,HydroCraft.Watercraft.WatercraftPontoon[],HydroCraft.Watercraft.HullHydroParams@)">
+            <summary>
+            Evaluates spherical-cap buoyancy &amp; drag for a multi-pontoon grid (amphibious vehicles, rafts, catamarans).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftHullMeshGenerator">
+            <summary>
+            Procedural watertight hull mesh generator creating streamlined V-hull boats, open-cockpit hulls
+            with matching <c>WaterHullMask</c> gunwale caps, subdivided barge boxes, and teardrop submarine hulls
+            with verified outward triangle winding (zero external FBX dependencies).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHullMeshGenerator.BuildVHullMesh(System.Single,System.Single,System.Single,System.Single,System.Single,System.Int32,System.String)">
+            <summary>
+            Builds a watertight V-hull buoyancy &amp; visual mesh centered around the geometric origin
+            (bow pointing +Z, starboard +X, deck +Y, keel -Y).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHullMeshGenerator.BuildOpenCockpitVHullMeshes(System.Single,System.Single,System.Single,System.Single,System.Single,System.Int32,System.Single,System.Single,System.Single,System.Single,UnityEngine.Mesh@,UnityEngine.Mesh@,System.String)">
+            <summary>
+            Builds a matching open-cockpit visual V-hull mesh (recessed cockpit well, wide gunwales,
+            foredeck, aft transom, and outer shell) plus an exact gunwale cap mesh for
+            <c>WaterHullMask</c> (<c>DepthOvertopping</c>).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHullMeshGenerator.BuildBoxHullMesh(System.Single,System.Single,System.Single,System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>
+            Builds a subdivided watertight rectangular box mesh (great for barges, pontoons, and exact analytical tests).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftHullMeshGenerator.BuildSubmarineHullMesh(System.Single,System.Single,System.Int32,System.Int32,System.String)">
+            <summary>
+            Builds a watertight streamlined teardrop submarine hull mesh oriented along +Z.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.IWatercraftControlModifier">
+            <summary>
+            Open-Closed control interceptor / middleware executed in ascending <see cref="P:HydroCraft.Watercraft.IWatercraftControlModifier.ModifierPriority"/> order
+            after <see cref="T:HydroCraft.Watercraft.IWatercraftInput"/> sampling and right before subsystems, propulsors, and rudders consume
+            the control frame.
+            <para>
+            Attach any custom <see cref="T:UnityEngine.MonoBehaviour"/> implementing this interface to add ignition/power switches,
+            fuel starvation, speed limiters, cruise control, EMP disabling, or damaged rudder jamming with
+            <b>zero modifications</b> to <see cref="T:HydroCraft.Watercraft.WatercraftController"/>.
+            </para>
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.IWatercraftControlModifier.ModifierPriority">
+            <summary>Execution order (lower runs earlier, e.g. Power/Ignition = 0, Fuel = 10, Autopilot = 20, Limiter = 30).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.IWatercraftControlModifier.ModifyControl(HydroCraft.Watercraft.WatercraftController,HydroCraft.Watercraft.WatercraftControlInput@,System.Single)">
+            <summary>Inspects, gates, or modifies <paramref name="input"/> in place for this physics step.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.IWatercraftSubsystem">
+            <summary>
+            Open-Closed modular vehicle physics subsystem automatically discovered and ticked every physics step
+            by <see cref="T:HydroCraft.Watercraft.WatercraftController"/> in ascending <see cref="P:HydroCraft.Watercraft.IWatercraftSubsystem.SubsystemPriority"/> order.
+            <para>
+            Used internally by <see cref="T:HydroCraft.Watercraft.AmphibiousDriveModule"/> and <see cref="T:HydroCraft.Watercraft.SubmersibleBallastModule"/>,
+            and open for arbitrary custom extensions (anchors, wind sails, deployable hydrofoils, water cannons,
+            winches, sonar, etc.) with <b>zero new APIs</b> on <see cref="T:HydroCraft.Watercraft.WatercraftController"/>.
+            </para>
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.IWatercraftSubsystem.SubsystemPriority">
+            <summary>Execution order (lower runs earlier before main propulsors &amp; rudders).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.IWatercraftSubsystem.StepSubsystem(HydroCraft.Watercraft.WatercraftController,UnityEngine.Rigidbody,HydroCraft.Water.WaterSystemManager,HydroCraft.Watercraft.WatercraftControlInput@,System.Single)">
+            <summary>Steps this specialized subsystem using the post-modifier <paramref name="input"/> frame.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.IWatercraftSubsystem.OnVesselReset">
+            <summary>Invoked when <see cref="M:HydroCraft.Watercraft.WatercraftController.ResetUpright"/> resets the vessel.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftControlInput">
+            <summary>
+            Unified normalized control frame consumed by <see cref="T:HydroCraft.Watercraft.WatercraftController"/> and all propulsion/steering modules.
+            Can be populated by player keyboards/gamepads, AI helmsmen, or external scripts.
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftControlInput.throttle">
+            <summary>Engine throttle command [-1 = full astern, 0 = neutral, +1 = full ahead].</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftControlInput.steer">
+            <summary>Steering / helm command [-1 = hard port/left, +1 = hard starboard/right].</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftControlInput.lateralThrust">
+            <summary>Lateral bow/stern thruster command [-1 = push port, +1 = push starboard] (Q / E on ships).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftControlInput.verticalThrust">
+            <summary>Vertical dive/ballast command [-1 = dive/submerge, +1 = surface/ascend] (Q / E on submarines).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftControlInput.brake">
+            <summary>Handbrake / emergency brake (Space — primarily for amphibious land driving).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftControlInput.toggleBilgePump">
+            <summary>One-frame trigger to toggle bilge pump (P).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftControlInput.toggleCameraView">
+            <summary>One-frame trigger to cycle camera mode (V).</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.IWatercraftInput">
+            <summary>
+            Pluggable control source interface. Implement this for AI vessels, waypoint navigation, or networked ships.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftController">
+            <summary>
+            Unified vessel control orchestrator linking <see cref="T:HydroCraft.Watercraft.WatercraftHull"/>, pluggable <see cref="T:HydroCraft.Watercraft.IWatercraftInput"/>,
+            modular propulsors (<see cref="T:HydroCraft.Watercraft.PropellerThruster"/>, <see cref="T:HydroCraft.Watercraft.WaterjetThruster"/>), <see cref="T:HydroCraft.Watercraft.RudderSurface"/>s,
+            turn-banking hydrodynamics, and multi-vessel fleet switching (<c>1-4</c>).
+            </summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.WatercraftController.OnActiveVehicleChanged">
+            <summary>Raised whenever the active player-controlled vessel changes (e.g. pressing 1-4 or clicking HUD).</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.WatercraftController.AllVehicles">
+            <summary>All currently enabled WatercraftController instances in the scene.</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.WatercraftController.ActivePlayerVehicle">
+            <summary>Currently active player-controlled vessel (null if none).</summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.WatercraftController.OnCameraToggleRequested">
+            <summary>Raised when the player taps the Camera View toggle key (V) on this active vessel.</summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.WatercraftController.OnBilgePumpToggleRequested">
+            <summary>Raised when the player taps the Bilge Pump toggle key (P) on this active vessel.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.SetActivePlayerVehicle(HydroCraft.Watercraft.WatercraftController)">
+            <summary>Switches active player control to the specified vessel (resets previous vessel's keyboard smoothing).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.SwitchToVehicleSlot(System.Int32)">
+            <summary>Switches active player control to fleet slot index (0-based).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.SetCustomInputProvider(HydroCraft.Watercraft.IWatercraftInput)">
+            <summary>Assigns a custom AI or external input provider.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.InjectControlInput(HydroCraft.Watercraft.WatercraftControlInput@)">
+            <summary>Directly injects a control frame (useful for AI controllers, cutscenes, and deterministic tests).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.RegisterControlModifier(HydroCraft.Watercraft.IWatercraftControlModifier)">
+            <summary>Registers a runtime control modifier (e.g. non-MonoBehaviour ignition/fuel/limiter middleware).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.RegisterSubsystem(HydroCraft.Watercraft.IWatercraftSubsystem)">
+            <summary>Registers a runtime modular vehicle subsystem.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.RefreshModules">
+            <summary>Re-scans child hierarchy for modifiers, subsystems, propulsors, rudders, and water coupler.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.ResetUpright">
+            <summary>Restores vessel upright cleanly on top of the current water surface (handy unstuck/demo helper).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftController.StepControlAndPropulsion(HydroCraft.Water.WaterSystemManager,HydroCraft.Watercraft.WatercraftControlInput@,System.Single)">
+            <summary>
+            Steps all attached propulsors, rudders, and dynamic turn-banking hydrodynamics for one physics step.
+            Public so automated physics tests and custom simulation loops can invoke it deterministically.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftHullMode">
+            <summary>
+            Buoyancy integration strategy used by <see cref="T:HydroCraft.Watercraft.WatercraftHull"/>.
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullMode.ExactMeshBuoyancy">
+            <summary>
+            Exact waterline-clipped triangle mesh integration (Archimedes hydrostatic pressure,
+            metacentric righting torque, slamming/viscous drag, and planing lift). Recommended for boats, ships, and submarines.
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullMode.PontoonGridBuoyancy">
+            <summary>
+            Lightweight spherical-cap multi-pontoon buoyancy grid. Ideal for amphibious vehicles, rafts, and catamarans.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftCategory">
+            <summary>
+            High-level watercraft classification guiding default hydrodynamic presets and HUD displays.
+            Note: vessels are composed purely from modular components (propulsors, rudders, subsystems) —
+            choose <see cref="F:HydroCraft.Watercraft.WatercraftCategory.Custom"/> or any preset as a starting point for Jet Skis, multi-prop ships, etc.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftCameraMode">
+            <summary>
+            Viewpoint mode for the watercraft camera rig.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftHullTelemetry">
+            <summary>
+            Real-time physical telemetry produced every FixedUpdate by <see cref="T:HydroCraft.Watercraft.WatercraftHull"/>.
+            Read-only snapshot consumed by propulsion, flooding, cameras, audio, VFX, and HUDs.
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.totalHullVolume">
+            <summary>Total enclosed buoyancy volume of the hull mesh or pontoons (m^3).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.submergedVolume">
+            <summary>Instantaneous submerged volume below the curved wave surface (m^3).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.submergedFraction">
+            <summary>Fraction of hull volume currently submerged [0..1].</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.displacedMassKg">
+            <summary>Displaced water mass in kg (submergedVolume * fluidDensity).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.netBuoyancyForce">
+            <summary>Net hydrostatic buoyancy force vector applied this step (N).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.netHydroDragForce">
+            <summary>Net hydrodynamic drag &amp; slamming damping force applied this step (N).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.netPlaningLiftForce">
+            <summary>Net hydrodynamic planing lift force applied this step (N).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.centerOfBuoyancyWS">
+            <summary>World-space approximate Center of Buoyancy (CoB) for visualization and stability analysis.</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.submergedTriangleCount">
+            <summary>Number of submerged (or partially clipped) hull sub-triangles active this step.</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.isInWater">
+            <summary>True if any portion of the hull is currently submerged in an active water body.</summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "F:HydroCraft.Watercraft.WatercraftHullTelemetry.minUnderKeelClearance" -->
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.isGrounded">
+            <summary>True when keel clearance is at or below zero.</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.groundingPointWS">
+            <summary>World-space position of the deepest keel grounding contact (valid when isGrounded is true).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.forwardSpeedMs">
+            <summary>Instantaneous forward speed along transform.forward (m/s).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.speedMs">
+            <summary>Instantaneous total horizontal speed (m/s).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.speedKnots">
+            <summary>Instantaneous horizontal speed in nautical knots (1 m/s = 1.943844 knots).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.heelAngleDeg">
+            <summary>Roll / heel angle in degrees (positive = starboard roll right).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.trimAngleDeg">
+            <summary>Pitch / trim angle in degrees (positive = bow pitched upward).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.headingDeg">
+            <summary>Compass heading azimuth in degrees [0..360) (0 = +Z North, 90 = +X East).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.heaveDisplacementM">
+            <summary>Vertical heave offset of the hull origin relative to local still water level (meters).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.heaveVelocityMs">
+            <summary>Instantaneous vertical heave velocity in world Y (m/s).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.draftMeters">
+            <summary>Instantaneous hull draft from waterline down to deepest keel point (meters).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.localLinearAccelerationMs2">
+            <summary>Body-frame 3-axis linear acceleration (X = sway, Y = heave, Z = surge, m/s^2) computed in FixedUpdate.</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.localAngularVelocityDegS">
+            <summary>Body-frame 3-axis angular velocity (X = pitch rate, Y = yaw rate, Z = roll rate, deg/s).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.netAerodynamicWindForce">
+            <summary>Net world-space aerodynamic wind drag force applied to above-water hull windage (N).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.WatercraftHullTelemetry.maxHydrostaticPressurePa">
+            <summary>Maximum hydrostatic pressure experienced across hull vertices (Pa).</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftCollisionZone">
+            <summary>Hull zone classification for raw rigidbody collision events.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftCollisionEvent">
+            <summary>
+            Raw physical collision payload raised by <see cref="E:HydroCraft.Watercraft.WatercraftHull.OnHullCollision"/>.
+            Consumed freely by external scoring, damage, audio, or haptic systems without coupling business logic into the plugin.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftPontoon">
+            <summary>
+            Configurable pontoon sphere entry for <see cref="F:HydroCraft.Watercraft.WatercraftHullMode.PontoonGridBuoyancy"/>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftKeyBindings">
+            <summary>
+            Externally configurable keybinding table for <see cref="T:HydroCraft.Watercraft.WatercraftKeyboardInput"/>.
+            Set any key to <see cref="F:UnityEngine.KeyCode.None"/> to disable it, or load from external config tables at runtime.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftKeyboardInput">
+            <summary>
+            Optional externally configurable keyboard input provider compatible with BOTH Unity Input System (1.7+)
+            and Legacy Input Manager. Omit this component (and set <c>WatercraftController.AutoAddKeyboardInput = false</c>)
+            whenever driving a vessel via helm hardware, gamepad, VR, or AI!
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftKeyboardInput.PollVehicleSwitchSlotKey(UnityEngine.KeyCode[])">
+            <summary>Polls configurable numeric vessel-switch keys (defaults 1..9) across Input System &amp; Legacy.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.BilgeWaterRenderer">
+            <summary>
+            Renders a translucent, dynamically rising and sloshing interior bilge water surface inside an open cockpit
+            driven by <see cref="T:HydroCraft.Watercraft.WatercraftFloodingSystem"/>. Automatically hides when dry or after full sinking
+            (when exterior ocean water takes over as <c>WaterHullMask</c> deactivates).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.BilgeWaterRenderer.SyncVisualNow">
+            <summary>Immediately synchronizes bilge surface height, slosh tilt, and visibility.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.HullBreach">
+            <summary>
+            Individual hull puncture / breach entry point leaking seawater via Torricelli's orifice law:
+            <c>Q = Cd * A * sqrt(2 * g * h_submerged)</c>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftFloodingSystem">
+            <summary>
+            Physically modeled vessel flooding, wave overtopping, hull-breach Torricelli ingress,
+            free-surface bilge water sloshing (CoM shift causing progressive list/capsizing),
+            bilge pump drainage (<c>P</c> key), and automatic <see cref="T:HydroCraft.Water.WaterHullMask"/> deactivation upon sinking.
+            </summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.WatercraftFloodingSystem.OnSunk">
+            <summary>Raised once when the vessel crosses the sinking threshold.</summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.WatercraftFloodingSystem.OnHullBreached">
+            <summary>Raised whenever a new hull breach is created.</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.WatercraftFloodingSystem.SloshAnglesDeg">
+            <summary>Live sloshing bilge surface tilt angles in local space (x = pitch deg, y = roll deg).</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.WatercraftFloodingSystem.SloshEnergy">
+            <summary>Instantaneous slosh agitation energy [0..2] driving BilgeWaterRenderer surface ripples.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftFloodingSystem.ConfigureCompartment(System.Single,UnityEngine.Vector2,System.Single,System.Single,System.Single)">
+            <summary>Configures cockpit geometry dimensions explicitly (used by DemoBuilder or custom vessels).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftFloodingSystem.AddBreach(UnityEngine.Vector3,System.Single)">
+            <summary>Punctures a physical hull breach at <paramref name="localPosition"/> with opening <paramref name="areaSqM"/>.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftFloodingSystem.TriggerTestWaterlineBreach(System.Single)">
+            <summary>Creates a realistic random below-waterline hull breach (handy for interactive damage-control testing).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftFloodingSystem.RepairAllBreaches">
+            <summary>Seals all hull breaches without emptying existing bilge water.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftFloodingSystem.ToggleBilgePump">
+            <summary>Toggles the bilge pump on or off.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftFloodingSystem.RestoreAndDrain">
+            <summary>Drains all bilge water, repairs all breaches, restores buoyancy &amp; re-enables WaterHullMask.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftFloodingSystem.StepFlooding(HydroCraft.Water.WaterSystemManager,System.Single)">
+            <summary>
+            Evaluates one deterministic flooding, slosh, bilge pump, and sinking physics step.
+            Public so automated physics self-tests can verify Torricelli ingress, overtopping, CoM shift, and sinking cleanly.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftCameraRig">
+            <summary>
+            Smooth maritime chase, right-mouse-drag orbit, scroll-zoom, and first-person cockpit camera rig
+            that automatically tracks <see cref="P:HydroCraft.Watercraft.WatercraftController.ActivePlayerVehicle"/> and responds to the <c>V</c> key.
+            Compatible with BOTH Unity Input System and Legacy Input Manager.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftCameraRig.ApplyOrbitInput(UnityEngine.Vector2,System.Single)">
+            <summary>External input hook for gamepad/touch/VR camera orbit &amp; zoom control.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftTelemetryHUD">
+            <summary>
+            全中文零强制依赖水上载具遥测与船队切换 HUD（右上停靠，不与左侧水域/机械 HUD 重叠）。
+            自动适配任意数量船队（移除 4 艘上限），并仅在挂载 <see cref="T:HydroCraft.Watercraft.WatercraftKeyboardInput"/> 时动态显示按键提示。
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftWaterCoupler">
+            <summary>
+            Dedicated bridge between <see cref="T:HydroCraft.Watercraft.WatercraftHull"/> and <c>HydroCraft.Water</c>:
+            emits shape-accurate <see cref="F:HydroCraft.Water.WaterInteractorShape.TaperedHull"/> (or <c>OrientedBox</c>) SDF wake stamps,
+            crisp high-speed bow parting crests, procedural bow-slamming water spray bursts, and tracks optional
+            <see cref="T:HydroCraft.Water.WaterHullMask"/> cutout status.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftWaterCoupler.StepWaterCoupling(HydroCraft.Water.WaterSystemManager,System.Single)">
+            <summary>
+            Steps hull wake stamping and bow spray emission for one physics tick (callable from unit tests).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.IWatercraftPropulsor">
+            <summary>
+            Common contract for all watercraft propulsion modules (propellers, outboard motors,
+            bow thrusters, waterjets, and vertical submarine thrusters).
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.IWatercraftPropulsor.IsSubmerged">
+            <summary>True when this propulsor is currently submerged and biting water.</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.IWatercraftPropulsor.CurrentThrustN">
+            <summary>Signed thrust magnitude currently delivered in Newtons.</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.IWatercraftPropulsor.NormalizedRpm">
+            <summary>Normalized shaft/impeller RPM [0..1.25] (can momentarily overspeed when ventilating in air).</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.IWatercraftPropulsor.PropwashSpeedMs">
+            <summary>Induced jet/propwash water speed behind this propulsor (m/s), used by downstream rudders.</summary>
+        </member>
+        <member name="P:HydroCraft.Watercraft.IWatercraftPropulsor.WorldThrustPosition">
+            <summary>World position where thrust is applied.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.IWatercraftPropulsor.ApplyPropulsion(HydroCraft.Watercraft.WatercraftController,UnityEngine.Rigidbody,HydroCraft.Water.WaterSystemManager,HydroCraft.Watercraft.WatercraftControlInput@,System.Single)">
+            <summary>Computes and applies propulsion forces onto <paramref name="rb"/> for this fixed physics step.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.PropellerMountMode">
+            <summary>
+            Mounting &amp; steering behavior of a <see cref="T:HydroCraft.Watercraft.PropellerThruster"/>.
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.PropellerMountMode.FixedShaft">
+            <summary>Fixed main propeller shaft (twin-screw ships, patrol vessels, submarines). Steered by RudderSurface.</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.PropellerMountMode.OutboardSteerable">
+            <summary>Steerable outboard / stern-drive / azimuth pod rotating with steering input (speedboats, tugs).</summary>
+        </member>
+        <member name="F:HydroCraft.Watercraft.PropellerMountMode.BowSternThruster">
+            <summary>Lateral tunnel bow/stern thruster responding to Q/E lateralThrust input for harbor docking.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.PropellerThruster">
+            <summary>
+            Physically modeled marine propeller thruster supporting advance-ratio thrust falloff,
+            wave-trough air ventilation (overspeed with zero bite when lifted out of water),
+            outboard vector steering, bow-thruster lateral docking, propwash generation, and GPU wake foam.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.RudderSurface">
+            <summary>
+            Physically modeled submerged hydrofoil rudder generating lift perpendicular to relative water inflow
+            plus induced drag, enhanced by optional upstream propeller wash so displacement ships retain low-speed helm authority.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WatercraftPropulsionVfx">
+            <summary>
+            Zero-asset procedural URP particle pool delivering visually distinct maritime propulsion signatures:
+            <list type="bullet">
+            <item>Waterjet Rooster-Tail arching plume &amp; reverse-bucket twin braking fans</item>
+            <item>Marine propeller churning propwash boil &amp; outboard carving turn spray</item>
+            <item>Bow/Stern docking thruster sideways turbulent jet wash</item>
+            <item>Deep-submerged submarine propeller rising cavitation micro-bubbles</item>
+            </list>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftPropulsionVfx.EmitWaterjetPlume(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Boolean)">
+            <summary>Emits a high-velocity arching waterjet rooster tail (forward) or twin lateral braking fans (reverse bucket).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftPropulsionVfx.EmitPropellerBoil(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Single,System.Single)">
+            <summary>Emits churning turbulent whitewater boil droplets behind a surface marine propeller.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftPropulsionVfx.EmitLateralThrusterWash(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,System.Single)">
+            <summary>Emits a sideways turbulent wash plume for Bow/Stern tunnel docking thrusters (Q/E).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.WatercraftPropulsionVfx.EmitSubmergedCavitationBubbles(UnityEngine.Vector3,UnityEngine.Vector3,System.Single)">
+            <summary>Emits delicate rising underwater cavitation micro-bubbles behind deeply submerged submarine propellers.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.WaterjetThruster">
+            <summary>
+            Steerable marine waterjet thruster (ideal for agile planing speedboats, rescue craft, and amphibious vehicles).
+            Produces crisp vector steering, reversing bucket braking, and aerated stern jet foam whenever its intake is submerged.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.AmphibiousDriveModule">
+            <summary>
+            Seamless Land ↔ Shallow Surf ↔ Deep Water amphibious vehicle drive controller.
+            Drives Unity <see cref="T:UnityEngine.WheelCollider"/> suspension &amp; traction on coastal beaches and terrain,
+            blends wheeled climb torque with stern waterjet/propeller thrust in the surf zone,
+            and hands full control to marine propulsion once buoyant in open water.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.AmphibiousDriveModule.StepAmphibiousDrive(HydroCraft.Watercraft.WatercraftControlInput@,System.Single)">
+            <summary>
+            Steps land/surf/water drive mode classification, WheelCollider torques, and visual wheel alignment.
+            Invoked automatically by <see cref="T:HydroCraft.Watercraft.WatercraftController"/> every FixedUpdate (and callable in tests).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.AmphibiousDriveModule.ClassifyMode(System.Int32,System.Boolean,System.Single)">
+            <summary>Pure deterministic mode classification helper (also used by unit tests).</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.MooringBollard">
+            <summary>
+            Lightweight scene marker for pier bollards, dock cleats, or mooring buoys.
+            Automatically registers in a zero-GC list so vessels or UI controls can discover nearby tie-off points cleanly.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.MooringBollard.FindNearest(UnityEngine.Vector3,System.Single,System.Single@)">
+            <summary>Finds the nearest registered <see cref="T:HydroCraft.Watercraft.MooringBollard"/> within <paramref name="maxDistance"/> meters.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.MooringLine">
+            <summary>
+            Represents a single marine mooring, berthing, anchor, or towing tether attached between
+            a local vessel cleat and an external world bollard or moving Transform/Rigidbody.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.MooringTetherSubsystem">
+            <summary>
+            Generic, project-agnostic unidirectional mooring / berthing / towing tether physics subsystem
+            implementing <see cref="T:HydroCraft.Watercraft.IWatercraftSubsystem"/>.
+            Applies zero force while slack, progressive nonlinear nylon-hawser tension + velocity damping when taut,
+            Newton's 3rd-law reaction on dynamic target rigidbodies (vessel-to-vessel towing), overload snap events,
+            and optional procedural catenary rope visualization.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.MooringTetherSubsystem.AttachLine(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.String,System.Single,System.Single)">
+            <summary>
+            Attaches a mooring line between a local vessel cleat and a static world-space bollard/dock point.
+            Pass <paramref name="restLengthMeters"/> &lt;= 0 to auto-capture the current separation plus slack margin.
+            Returns the unique lineId.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.MooringTetherSubsystem.AttachLineToTransform(UnityEngine.Vector3,UnityEngine.Transform,UnityEngine.Vector3,System.Single,System.String,System.Single,System.Single)">
+            <summary>
+            Attaches a mooring or tow line to a moving Transform (e.g., floating pier, tugboat, or rescue vessel).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.MooringTetherSubsystem.AdjustLineLength(System.Int32,System.Single)">
+            <summary>Adjusts rest length of an active mooring line (supports winching in or paying out line).</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.MooringTetherSubsystem.DetachLine(System.Int32)">
+            <summary>Detaches a specific mooring line by ID.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.MooringTetherSubsystem.DetachAllLines">
+            <summary>Detaches and clears all active mooring lines.</summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.SubmersibleBallastModule">
+            <summary>
+            Physically modeled submersible ballast tank, Depth-Hold PID controller, hydrodynamic dive planes,
+            and 3D hydrostatic pressure / crush-depth monitor.
+            <list type="bullet">
+            <item><c>Q</c> = Dive deeper (increases target depth)</item>
+            <item><c>E</c> = Ascend / Surface (decreases target depth toward 0 m)</item>
+            <item><c>Space</c> = Emergency Main Ballast Blow (rapid surfacing)</item>
+            </list>
+            </summary>
+        </member>
+        <member name="E:HydroCraft.Watercraft.SubmersibleBallastModule.OnCrushDepthExceeded">
+            <summary>Raised once when depth exceeds <see cref="P:HydroCraft.Watercraft.SubmersibleBallastModule.CrushDepthMeters"/>.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.SubmersibleBallastModule.TriggerEmergencySurfaceBlow">
+            <summary>Triggers rapid emergency ballast blow to rocket back to the surface.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.SubmersibleBallastModule.ResetToSurface">
+            <summary>Resets depth command cleanly to surfaced state.</summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.SubmersibleBallastModule.CalibrateNeutralBuoyancy(System.Single)">
+            <summary>
+            Computes exact neutral-buoyancy multiplier so <c>F_buoyancy_full == dryMass * g</c>
+            when fully submerged in water of <paramref name="fluidDensity"/>.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.SubmersibleBallastModule.StepBallastAndDepth(HydroCraft.Water.WaterSystemManager,HydroCraft.Watercraft.WatercraftControlInput@,System.Single)">
+            <summary>
+            Steps ballast tanks, Depth-Hold PID controller, hydroplane pitch stabilization,
+            and 3D hydrostatic pressure / crush-depth telemetry.
+            </summary>
+        </member>
+    </members>
+</doc>

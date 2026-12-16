@@ -1,0 +1,27 @@
+{
+  "name": "com.hydrocraft.machinery.landcraft",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Bridge: Machinery + Landcraft",
+  "description": "Optional precompiled bridge coupling HydroCraft Machinery cranes/excavators/outriggers with HydroCraft Landcraft chassis & PTO.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.hydrocraft.machinery": "1.0.0",
+    "com.hydrocraft.landcraft": "1.0.0"
+  },
+  "keywords": [
+    "hydrocraft",
+    "bridge",
+    "simulation",
+    "unity6"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.machinery.landcraft"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.machinery.landcraft/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.machinery.landcraft/CHANGELOG.md"
+}

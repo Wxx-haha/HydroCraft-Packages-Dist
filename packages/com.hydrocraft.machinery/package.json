@@ -1,0 +1,33 @@
+{
+  "name": "com.hydrocraft.machinery",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Machinery",
+  "description": "Standalone plug-and-play physical hydraulic engineering machinery simulation for Unity 6 URP: real Hydraulic Power Unit (HPU) with PTO load feedback, Load-Sensing Valve Bank flow sharing, force-limited multi-body ConfigurableJoint actuators, collision-enabled auto-leveling outriggers, multi-fall winch hoists with offshore Active Heave Compensation (AHC), Load Moment Indicator (LMI), pluggable earthworks/soil contracts, and zero-coupling optional Landcraft & Watercraft bridges.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.inputsystem": "1.7.0"
+  },
+  "keywords": [
+    "machinery",
+    "hydraulics",
+    "crane",
+    "excavator",
+    "bulldozer",
+    "forklift",
+    "loader",
+    "concrete-pump",
+    "offshore-crane",
+    "physics",
+    "simulation"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.machinery"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.machinery/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.machinery/CHANGELOG.md"
+}

@@ -1,0 +1,413 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Machinery.Runtime</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Machinery.HydraulicCylinderActuator">
+            <summary>
+            Pure-physics force-driven double-acting hydraulic cylinder actuator controlling a Unity
+            <see cref="T:UnityEngine.ConfigurableJoint"/> (Revolute hinge or Prismatic slider).
+            <para>
+            Strictly decoupled from keyboard bindings, HUD presentation, and visual linkages:
+            attach 0, 1, 2 (twin boom cylinders), or N standalone <see cref="T:HydroCraft.Machinery.VisualHydraulicCylinderLink"/> or
+            <see cref="T:HydroCraft.Machinery.VisualFourBarLinkage"/> components anywhere on your mesh hierarchy to animate arbitrary real-world linkages!
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.HydraulicCylinderActuator.BakeInitialPose">
+            <summary>Pose an authored revolute linkage before saving a scene. Joint drives remain relative to its saved rest pose.</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.HydraulicCylinderActuator.ExtensionProgress">
+            <summary>Normalized stroke [0..1] in the +1 operator command direction (0 = stowed/retracted, 1 = fully extended).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.HydraulicCylinderActuator.SetLeverGeometryPins(UnityEngine.Transform,UnityEngine.Transform)">
+            <summary>Optional pure-physics pin pair for exact geometric lever-arm calculation (completely separate from visuals).</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.HydraulicMotorActuator">
+            <summary>
+            Force-driven continuous 360-degree hydraulic slewing motor actuator with critically overdamped
+            hydraulic holding brake (zero rubber-band recoil when releasing controls!), extensible string
+            <see cref="P:HydroCraft.Machinery.HydraulicMotorActuator.ChannelId"/>, arbitrary integer <see cref="P:HydroCraft.Machinery.HydraulicMotorActuator.PriorityOrder"/>, and self-describing hotkeys.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IMachineryActuator">
+            <summary>
+            Pure-physics extensible contract for every hydraulic actuator (double-acting cylinders,
+            slewing ring motors, multi-fall winch drums, outrigger jacks, concrete delivery pumps).
+            <para>
+            Strictly free of input-device (<c>KeyCode</c>), UI (<c>ShowInHud</c>), or visual-mesh coupling:
+            channels are identified by arbitrary string <see cref="P:HydroCraft.Machinery.IMachineryActuator.ChannelId"/>, prioritized by integer
+            <see cref="P:HydroCraft.Machinery.IMachineryActuator.PriorityOrder"/>, and safety-gated via LMI polarity flags. Keyboard/gamepad/CAN-bus
+            bindings and HUD visibility live purely in the external input &amp; presentation layers.
+            </para>
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.IMachineryActuator.ChannelId">
+            <summary>Extensible string channel identifier (e.g. "slew", "primary_boom", "boom_sec_4", or custom ID).</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.IMachineryActuator.DisplayName">
+            <summary>Human-readable functional label for telemetry &amp; diagnostics.</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.IMachineryActuator.PriorityOrder">
+            <summary>Extensible integer flow priority (lower executes first: e.g. 0=Safety, 10=Primary, 20=Work, 30=Aux).</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.IMachineryActuator.ManagedByValveBank">
+            <summary>True if stepped directly by <see cref="T:HydroCraft.Machinery.HydraulicValveBank"/>; false if owned by an internal subsystem (e.g. outriggers or articulated steering).</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.IMachineryActuator.BlockPositiveOnLmiOverload">
+            <summary>If true, LMI OverloadCutout blocks +1 commands on this actuator while allowing safe -1 retraction.</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.IMachineryActuator.BlockNegativeOnLmiOverload">
+            <summary>If true, LMI OverloadCutout blocks -1 commands on this actuator while allowing safe +1 retraction.</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.IMachineryActuator.ExtensionProgress">
+            <summary>Normalized stroke/angle progress [0..1] in the +1 command direction (0 = stowed, 1 = full extend).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.IMachineryActuator.ComputeRequestedFlowLpm(System.Single)">
+            <summary>Computes hydraulic oil flow requested (L/min) for normalized spool command [-1..+1].</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.IMachineryActuator.StepActuator(System.Single,System.Single,System.Single,System.Single,HydroCraft.Machinery.HydraulicChannelTelemetry@)">
+            <summary>Steps the physical joint/actuator under exact allocated flow (L/min) and relief pressure ceiling (bar).</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.ConcretePumpUnit">
+            <summary>
+            Twin-cylinder alternating hydraulic concrete delivery pump for boom pump trucks.
+            Draws real hydraulic flow from <see cref="T:HydroCraft.Machinery.HydraulicValveBank"/>, generates realistic S-valve stroke pressure pulses,
+            pumps concrete along the 4-section articulated placing boom to the end-hose nozzle, and deposits mass-conserved
+            concrete volume into any <see cref="T:HydroCraft.Machinery.IBulkMaterialReceiver"/> pour pad beneath the nozzle.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.DozerBladeTool">
+            <summary>
+            Heavy 6-DOF PAT Bulldozer Blade implementing <see cref="T:HydroCraft.Machinery.IEarthworksTool"/>.
+            Transmits physical soil cutting &amp; bulldozing resistance force back through the blade joints into the crawler chassis.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.ExcavatorBucketTool">
+            <summary>
+            Physical Excavator / Wheel Loader bucket attachment implementing <see cref="T:HydroCraft.Machinery.IEarthworksTool"/>.
+            Dynamically interacts with <see cref="P:HydroCraft.Machinery.EarthworksBackendRegistry.ActiveBackend"/> for ground cutting resistance,
+            mass-conserving scooping (adding live payload mass to the bucket's <see cref="T:UnityEngine.Rigidbody"/>), and tilt-to-dump!
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.ExcavatorBucketTool.ConfigureSoilGeometry(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Bounds,UnityEngine.Vector3,UnityEngine.Collider,UnityEngine.Transform[])">
+            <summary>Geometry contract for hollow tools. Independent of any external soil package.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.ForkliftCarriageTool">
+            <summary>
+            Counterbalance forklift dual-tine fork carriage sensing pallets/crates resting on the physical forks
+            and reporting live load weight to <see cref="T:HydroCraft.Machinery.LoadMomentIndicator"/> for realistic forward tip-over protection.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.HydraulicGrappleTool">
+            <summary>
+            Twin-jaw force-driven hydraulic grapple / clamshell attachment for offshore salvage cranes and timber handlers.
+            Drives opposing jaw <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>s and physically grips cargo inside its jaw envelope.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IMachineryAttachment">
+            <summary>Pluggable work attachment contract mounted at the end of a hydraulic machinery arm.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryControlInput">
+            <summary>
+            Extensible data-driven operator control frame for physical hydraulic machinery rigs.
+            Supports arbitrary string-keyed analog hydraulic channels (e.g. "slew", "primary_boom", "boom_sec_4",
+            or custom business-table actuator IDs) with zero hardcoded role enums!
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IMachineryControlModifier">
+            <summary>
+            Open-Closed control interceptor for machinery rigs (instructor takeover, LMI safety gating,
+            hydraulic hose-burst fault injection, remote operator lockouts).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IMachinerySubsystem">
+            <summary>
+            Open-Closed auxiliary machinery subsystem ticked every physics step by <see cref="T:HydroCraft.Machinery.MachineryRig"/>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.HydraulicChannelIds">
+            <summary>
+            Standard optional channel ID presets for common engineering machinery functions.
+            Any custom string ID (e.g. from external business config tables) is equally supported!
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryRig">
+            <summary>
+            Standalone master orchestrator for physical hydraulic engineering machinery.
+            Coordinates <see cref="T:HydroCraft.Machinery.HydraulicPowerUnit"/>, <see cref="T:HydroCraft.Machinery.HydraulicValveBank"/>, multi-body
+            <see cref="T:HydroCraft.Machinery.IMachineryActuator"/>s, <see cref="T:HydroCraft.Machinery.PhysicalOutriggerSystem"/>, <see cref="T:HydroCraft.Machinery.PhysicalWinchHoist"/>,
+            <see cref="T:HydroCraft.Machinery.LoadMomentIndicator"/>, pluggable <see cref="T:HydroCraft.Machinery.IMachineryAttachment"/>s, and OCP middleware —
+            working identically on static foundations, Landcraft carriers, or Watercraft hulls with zero forced dependencies.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryRig.InjectChannelHold(System.String,System.Single,System.Single)">
+            <summary>
+            Input-device-agnostic channel hold API (used by HUD buttons, touch UI, VR levers, or remote operator panels).
+            Works seamlessly whether or not a keyboard input component is attached!
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryRig.SetExternalLmiOverride(System.Boolean)">
+            <summary>Input-device-agnostic LMI safety override toggle (used by HUD or external safety switches).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryRig.StepMachinery(System.Single)">
+            <summary>Executes one full deterministic physical hydraulic machinery tick (directly callable by unit tests).</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.LeverArmDemoController">
+            <summary>
+            Interactive side-by-side physics laboratory demonstrating <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>'s
+            <c>LeverGeometryPinA</c> and <c>LeverGeometryPinB</c> across 3 identical hydraulic booms:
+            <list type="number">
+            <item>Bench 1 (Blue): Pins empty (Analytic fallback curve).</item>
+            <item>Bench 2 (Green): Large geometric lever arm (<c>r_perp ≈ 1.3 m</c>) -> High lift torque, calm angular speed.</item>
+            <item>Bench 3 (Orange): Short near-dead-center lever arm (<c>r_perp ≈ 0.35 m</c>) -> Fast when empty, stalls under 2.2t load!</item>
+            </list>
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.LeverArmGeometryVisualizer">
+            <summary>
+            Runtime + Edit-Mode 3D geometric visualizer for <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>'s
+            <c>LeverGeometryPinA</c> &amp; <c>LeverGeometryPinB</c> perpendicular moment arm (<c>r_perp</c>).
+            <para>
+            Renders:
+            - Yellow marker at the joint rotation axis (<c>Pivot</c>);
+            - Green line of action connecting <c>PinA</c> and <c>PinB</c> (extended to the perpendicular foot <c>H</c> if needed);
+            - High-visibility cyan/red perpendicular line (<c>Pivot -> Foot H</c>) + 90-degree square corner showing exact <c>r_perp</c>!
+            </para>
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.BulkMaterialReceiver">
+            <summary>
+            Bulk material container (dump truck bed, quarry hopper, barge cargo hold, or concrete pour foundation)
+            implementing <see cref="T:HydroCraft.Machinery.IBulkMaterialReceiver"/> with live mass conservation and dynamic fill-level visuals.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.BulkMaterialReceiver.SetExternalPayload(HydroCraft.Machinery.IExternalBulkPayloadOwner,System.Single,System.Single)">
+            <summary>Telemetry mirror only. The bound owner is the sole writer of body mass properties.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.DiscreteEarthworksBackend">
+            <summary>
+            Built-in default <see cref="T:HydroCraft.Machinery.ISoilInteractionBackend"/> providing analytical ground cutting/bulldozing resistance,
+            estimated bucket scooping from undeformed soil/gravel/sand/mud surfaces, and accepted-volume transfer into
+            <see cref="T:HydroCraft.Machinery.IBulkMaterialReceiver"/> hoppers/beds. Unaccepted material stays in the bucket; this backend has no ground-deposit solver.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.EarthworksMaterialZone">
+            <summary>
+            Explicit data-driven earthworks material tag placed on ground colliders, soil piles, quarry beds,
+            or snow/mud zones so <see cref="T:HydroCraft.Machinery.DiscreteEarthworksBackend"/> (and future <c>com.hydrocraft.soil</c>
+            deformable terrain plugins) read exact material parameters without relying on GameObject name heuristics!
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IEarthworksTool">
+            <summary>
+            Forward-compatible Layer-0 Earthworks Tool contract implemented by Excavator buckets, Wheel Loader buckets,
+            Bulldozer blades, Rippers, and Concrete nozzles. Works today with <see cref="T:HydroCraft.Machinery.DiscreteEarthworksBackend"/>
+            and seamlessly plugs into future deformable terrain/soil engines (<c>com.hydrocraft.soil</c>) with zero code changes!
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.ISoilInteractionBackend">
+            <summary>
+            Pluggable Soil / Granular Earthworks backend interface.
+            Defaults to <see cref="T:HydroCraft.Machinery.DiscreteEarthworksBackend"/> and can be globally overridden by a future
+            GPU/Burst deformable terrain plugin (<c>com.hydrocraft.soil</c>) at runtime.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IBulkMaterialReceiver">
+            <summary>
+            Contract for any vehicle dump bed, hopper, barge cargo hold, or concrete pour pad capable of receiving
+            bulk material dumped from buckets, grapples, or concrete pump booms with dynamic mass conservation.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryEarthworksGeometry">
+            <summary>Mechanical geometry only. Material inventories belong to the selected soil backend.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IMachineryEarthworksPort">
+            <summary>Additive contract; existing IEarthworksTool implementations remain source compatible.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.IExactBulkMaterialReceiver">
+            <summary>Reports the amount actually accepted, including partial capacity.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachinerySoilBinding">
+            <summary>Per-tool binding. A disabled backend remains the owner until explicitly unbound.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.PhysicalWinchHoist">
+            <summary>
+            Hydraulic multi-fall winch drum + weighted physical HookBlock Rigidbody + flexible steel wire rope
+            with optional Offshore Active Heave Compensation (AHC) for floating crane ships operating in waves.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.HydraulicPowerUnit">
+            <summary>
+            Physical Hydraulic Power Unit (HPU): models positive-displacement hydraulic pump flow vs PTO/motor RPM,
+            system pressure, main relief valve cracking/stall dissipation, oil thermal state, and exact mechanical
+            back-torque fed back into the carrier's diesel engine PTO or auxiliary generator.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.HydraulicPowerUnit.SetExternalPtoState(System.Single,System.Boolean)">
+            <summary>Feeds live carrier engine/generator RPM into the HPU (invoked by Landcraft/Watercraft bridges).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.HydraulicPowerUnit.BeginHydraulicStep(System.Boolean,System.Single)">
+            <summary>Phase 1 (before valve bank allocation): computes current available pump flow Q_avail (L/min).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.HydraulicPowerUnit.FinalizeHydraulicStep(System.Single,System.Single,System.Single,System.Boolean,System.Single)">
+            <summary>
+            Phase 2 (after valve bank distributes flow &amp; steps actuators): resolves system pressure,
+            relief valve cracking, oil thermal balance, and exact PTO reaction torque (N·m).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.HydraulicValveBank">
+            <summary>
+            Extensible Load-Sensing Priority Hydraulic Valve Bank.
+            Dynamically groups arbitrary <see cref="T:HydroCraft.Machinery.IMachineryActuator"/> channels by any integer <see cref="P:HydroCraft.Machinery.IMachineryActuator.PriorityOrder"/>
+            (ascending) and performs true Load-Sensing Proportional Flow Sharing within every priority tier!
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryKeyBindingSet">
+            <summary>
+            Externally configurable keybinding table decoupled completely from physical actuators.
+            Can be populated via Inspector, a shared <see cref="T:HydroCraft.Machinery.MachineryInputBindingAsset"/>, or external business config tables at runtime.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryInputBindingAsset">
+            <summary>
+            Reusable ScriptableObject keybinding profile assignable to one or many <see cref="T:HydroCraft.Machinery.MachineryKeyboardInput"/> rigs.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryKeyboardInput">
+            <summary>
+            Optional, externally configurable keyboard operator provider for <see cref="T:HydroCraft.Machinery.MachineryRig"/>.
+            <para>
+            Completely decoupled from physical actuators: all channel &amp; action bindings come from an optional shared
+            <see cref="T:HydroCraft.Machinery.MachineryInputBindingAsset"/>, the Inspector <see cref="P:HydroCraft.Machinery.MachineryKeyboardInput.LocalBindings"/> table, or runtime external config
+            calls (<see cref="M:HydroCraft.Machinery.MachineryKeyboardInput.ApplyBindings(HydroCraft.Machinery.MachineryKeyBindingSet)"/>, <see cref="M:HydroCraft.Machinery.MachineryKeyboardInput.BindChannel(System.String,UnityEngine.KeyCode,UnityEngine.KeyCode)"/>). Omit this component (and set
+            <c>MachineryRig.AutoAddKeyboardInput = false</c>) whenever driving a rig via gamepad, joystick, VR, CAN-bus, or AI!
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryKeyboardInput.ApplyBindings(HydroCraft.Machinery.MachineryKeyBindingSet)">
+            <summary>Replaces active local bindings at runtime (e.g. loaded from JSON or an external business key table).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryKeyboardInput.InjectUiChannelHold(System.String,System.Single,System.Single)">
+            <summary>Convenience forwarding to <see cref="M:HydroCraft.Machinery.MachineryRig.InjectChannelHold(System.String,System.Single,System.Single)"/>.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryTelemetryHUD">
+            <summary>
+            全中文工业级液压工程机械监控与实时操控 HUD（纯表现层，与物理执行器及键盘输入完全解耦）。
+            <para>
+            - 自行管理通道隐藏列表与同通道去重（物理执行器不再包含任何 <c>ShowInHud</c> 或 <c>KeyCode</c>）；
+            - 通过 <see cref="M:HydroCraft.Machinery.MachineryRig.InjectChannelHold(System.String,System.Single,System.Single)"/> 直接驱动，即便完全移除键盘输入（改用手柄/摇杆/VR/外部总线）
+              所有 HUD 按钮依然 100% 可用；
+            - 仅当检测到挂载了 <see cref="T:HydroCraft.Machinery.MachineryKeyboardInput"/> 时，动态展示外部配置表中的实时快捷键提示。
+            </para>
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.PhysicalOutriggerSystem">
+            <summary>
+            True multi-body collision-enabled 2-stage hydraulic outrigger stabilizer system (horizontal box beams +
+            vertical lifting jack pads).
+            <para>
+            Support is carried directly by the physical steel foot pad <see cref="T:UnityEngine.BoxCollider"/>s (high-friction zero-bounce
+            <see cref="T:UnityEngine.PhysicsMaterial"/>) pressing flush onto the ground through force-limited <see cref="T:UnityEngine.ConfigurableJoint"/>s —
+            ZERO floating raycast air-cushion and ZERO unstable explicit friction forces!
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.PhysicalOutriggerSystem.InjectManualJackCommand(System.Single,System.Single)">
+            <summary>Injects direct manual vertical jack command (+1 extend down / lift carrier, -1 retract up).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.PhysicalOutriggerSystem.InjectManualBeamCommand(System.Single,System.Single)">
+            <summary>Injects direct manual horizontal beam command (+1 extend out, -1 retract in).</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryProceduralFactory">
+            <summary>
+            Standalone zero-dependency procedural builder for physical multi-body hydraulic machinery assemblies
+            (force-limited ConfigurableJoint linkages, chrome hydraulic cylinders, collision outriggers, cranes,
+            excavator arms, 4-section concrete booms, forklift masts, dozer blades, loader arms, and bulk hoppers).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.CreatePhysicalLink(UnityEngine.Transform,UnityEngine.Rigidbody,System.String,UnityEngine.Vector3,UnityEngine.Quaternion,System.Single,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Rigidbody@,UnityEngine.ConfigurableJoint@)">
+            <summary>Creates a physical link Rigidbody + BoxCollider + ConfigurableJoint connected to <paramref name="connectedBody"/>.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.AddVisualHydraulicCylinder(System.String,UnityEngine.Transform,UnityEngine.Vector3,UnityEngine.Transform,UnityEngine.Vector3,System.Single,System.Single)">
+            <summary>
+            Creates a standalone, decoupled <see cref="T:HydroCraft.Machinery.VisualHydraulicCylinderLink"/> (dark steel barrel + chrome piston rod)
+            pinned between <paramref name="baseParent"/> and <paramref name="rodParent"/>. Attach 1, 2 (twin parallel cylinders),
+            or N freely without coupling anything to <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>!
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.AddVisualHydraulicCylinderBetweenAnchors(System.String,UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform,System.Single,System.Single)">
+            <summary>
+            Connects a standalone <see cref="T:HydroCraft.Machinery.VisualHydraulicCylinderLink"/> directly between two existing pin transforms
+            (e.g. a stick base pin and a <see cref="P:HydroCraft.Machinery.VisualFourBarLinkage.KnucklePinTransform"/>).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildPhysicalOutriggers(UnityEngine.GameObject,UnityEngine.Rigidbody,UnityEngine.Vector3[],System.Single,System.Single)">
+            <summary>Builds 4 true multi-body collision hydraulic outriggers (horizontal box beams + telescoping vertical jacks + steel pads).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildPhysicalCraneSuperstructure(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Vector3,UnityEngine.Color,System.Boolean,HydroCraft.Machinery.PhysicalWinchHoist@,HydroCraft.Machinery.HydraulicGrappleTool@)">
+            <summary>Builds a full physical multi-body Crane Superstructure (Turret + Main Boom + Telescopic Boom + Weighted Hook Block + PhysicalWinchHoist).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildExcavatorArmAssembly(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Vector3,UnityEngine.Color,HydroCraft.Machinery.ExcavatorBucketTool@)">
+            <summary>
+            Builds a full physical 4-DOF Excavator Superstructure featuring realistic decoupled visual mechanisms:
+            dual parallel boom cylinders (2x <see cref="T:HydroCraft.Machinery.VisualHydraulicCylinderLink"/>), top stick cylinder,
+            and a true 4-bar H-link + dogbone bucket linkage (<see cref="T:HydroCraft.Machinery.VisualFourBarLinkage"/>)!
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildConcretePump4SectionBoom(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Vector3,UnityEngine.Color,HydroCraft.Machinery.ConcretePumpUnit@)">
+            <summary>Builds a 4-section Z-fold articulated physical Concrete Placing Boom + twin-piston ConcretePumpUnit.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildForkliftMastAssembly(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Vector3,HydroCraft.Machinery.ForkliftCarriageTool@)">
+            <summary>Builds a physical counterbalance Forklift tilting mast + vertical hydraulic carriage + dual steel tines.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildDozerBladeAssembly(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Color,HydroCraft.Machinery.DozerBladeTool@)">
+            <summary>Builds a heavy physical PAT Dozer Blade (Lift + Tilt) + Rear Multi-Shank Ripper.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildLoaderArmAssembly(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Color,HydroCraft.Machinery.ExcavatorBucketTool@)">
+            <summary>Builds a heavy Wheel Loader Z-Bar lift arm + wide earthworks loading bucket attached to the front frame.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.CreateStaticTowerCrane(UnityEngine.Vector3,UnityEngine.Quaternion)">
+            <summary>Creates a standalone ground-anchored static physical tower crane (zero dependency on Landcraft/Watercraft).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.CreateBulkMaterialHopper(System.String,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Color,UnityEngine.Color,System.Single)">
+            <summary>Creates a bulk material receiving hopper / concrete pour foundation implementing <see cref="T:HydroCraft.Machinery.IBulkMaterialReceiver"/>.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.LoadMomentIndicator">
+            <summary>
+            Industrial Load Moment Indicator (LMI / 安全力矩限制器).
+            Continuously evaluates real physical overturning moment across all boom rigidbodies + suspended hook/bucket
+            payloads against either the Land carrier's active support polygon (tires vs deployed outriggers) OR a Marine
+            vessel's safe heeling angle envelope, enforcing Safe / Warning / OverloadCutout safety gating.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.LoadMomentIndicator.IsActuatorCommandBlocked(HydroCraft.Machinery.IMachineryActuator,System.Single)">
+            <summary>
+            Data-driven LMI safety cutout: inspects each actuator's own overload polarity flags rather than hardcoded enums,
+            blocking dangerous tipping commands while still permitting safe retraction/lowering recovery!
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.VisualFourBarLinkage">
+            <summary>
+            Standalone exact planar 4-bar mechanical linkage solver (Law of Cosines two-circle intersection).
+            <para>
+            Animates real-world non-direct linkages such as an <b>Excavator Bucket H-Link + Dogbone</b>
+            (stick cylinder -> knuckle pin C -> H-link rocker A-C + dogbone coupler C-B -> bucket ear B)
+            or a <b>Wheel Loader Z-Bar Bellcrank</b>. Place a <see cref="T:HydroCraft.Machinery.VisualHydraulicCylinderLink"/> pointing
+            its <c>rodAnchor</c> directly at <see cref="P:HydroCraft.Machinery.VisualFourBarLinkage.KnucklePinTransform"/> for realistic multi-bar kinematics!
+            </para>
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.VisualHydraulicCylinderLink">
+            <summary>
+            Standalone, zero-coupling visual hydraulic cylinder aligner.
+            <para>
+            Completely independent of <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>: attach 0, 1, 2 (twin parallel boom cylinders),
+            or N instances anywhere on your rig hierarchy — including pointing at a <see cref="T:HydroCraft.Machinery.VisualFourBarLinkage"/> knuckle pin
+            (such as an excavator bucket H-link / dogbone mechanism) or artist-imported FBX meshes with arbitrary local aim axes!
+            </para>
+            </summary>
+        </member>
+    </members>
+</doc>

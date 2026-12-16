@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to `com.hydrocraft.watercraft` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-12-15
+
+### Added
+- Initial UPM Git release of HydroCraft Watercraft for Unity 6 URP 17.
+- Burst-accelerated mesh hydrodynamics and buoyancy, modular propulsion & rudders, hull flooding/bilge simulation, amphibious drive, submersible ballast & depth autopilot, and `com.hydrocraft.water` integration.

@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Water.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Water.Editor.SeabedBakerWindow">
+            <summary>
+            Editor utility that bakes any scene's Terrains and seabed Colliders into a high-speed
+            <see cref="T:HydroCraft.Water.SeabedHeightmapAsset"/> for synchronized CPU grounding (UKC) and GPU shallow-water attenuation.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Water.Editor.WaterBodyEditor">
+            <summary>
+            Streamlined, designer-friendly Inspector for <see cref="T:HydroCraft.Water.WaterBody"/>.
+            Surfaces essential controls (Preset, Water Visibility, Terrain, Flow Zones) cleanly up front,
+            while tucking developer diagnostics and offline utilities into a collapsed Advanced foldout.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Water.Editor.WaterDemoSceneBuilder">
+            <summary>
+            One-click demo builders for both lightweight Mesh Coastal Demo and full Unity Terrain Coastal Cove Island Demo,
+            showcasing natural submerged coastlines, 4-layer wet-sand PBR splatmaps, baked seabed bathymetry,
+            Scene-authorable WaterFlowZone vortices, WaterHullMask open-hull cutouts, and shape-aware SDF Rigidbody crates.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Water.Editor.WaterDemoSceneBuilder.EvaluateCoastalElevation(System.Single,System.Single,System.Single)">
+            <summary>
+            Natural crescent coastal cove island centered inside [-110, +110] whose ALL 4 outer edges
+            descend smoothly to -21m beneath deep ocean (zero abrupt rectangular Terrain slab borders!).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Water.Editor.WaterFlowZoneEditor">
+            <summary>
+            Interactive Scene-View editor for <see cref="T:HydroCraft.Water.WaterFlowZone"/> providing live radius/channel drag handles,
+            quick vortex/channel presets, and real-time water feedback.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Water.Editor.WaterMenuItems">
+            <summary>
+            Plug-and-play Unity menu items for instant water creation and calibration setup in any project.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Water.Editor.WaterSelfTest">
+            <summary>
+            Automated diagnostic suite validating Gerstner inverse-mapping accuracy, 3D depth velocity decay,
+            Clipmap/Bounded mesh generation, runtime state transitions, JSON round-trip, and shader compilation.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Water.Editor.WaterSetupValidatorWindow">
+            <summary>
+            Plug-and-play environment checker that verifies target project's Unity 6 URP configuration
+            and offers one-click fixes for Depth Texture, Opaque Texture, Underwater RenderGraph Feature, and scene setup.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Water.Editor.WaterSetupValidatorWindow.HasUnderwaterFeature(UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset,UnityEngine.Rendering.Universal.ScriptableRendererData@)">
+            <summary>
+            Checks whether any active renderer on the current URP asset already has <see cref="T:HydroCraft.Water.WaterUnderwaterRendererFeature"/>.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Water.Editor.WaterSetupValidatorWindow.EnsureUnderwaterFeatureOnActiveRenderer">
+            <summary>
+            One-click plug-and-play installer adding <see cref="T:HydroCraft.Water.WaterUnderwaterRendererFeature"/> to the active URP Renderer asset.
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Soil.Puddles</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Soil.SoilWheelWaterInteraction">
+            <summary>Wheel displacement, ballistic sheets and droplets. All renderers are authored in Edit Mode.</summary>
+        </member>
+    </members>
+</doc>

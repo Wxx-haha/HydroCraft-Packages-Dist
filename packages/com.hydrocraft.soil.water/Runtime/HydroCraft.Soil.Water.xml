@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Soil.Water</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Soil.SoilWaterDepthBridge">
+            <summary>Watercraft automatically receives this live seabed through its existing WaterBody queries.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilWaterWetness">
+            <summary>Optional water-column wetness approximation, not a pore-water fluid solver.</summary>
+        </member>
+    </members>
+</doc>

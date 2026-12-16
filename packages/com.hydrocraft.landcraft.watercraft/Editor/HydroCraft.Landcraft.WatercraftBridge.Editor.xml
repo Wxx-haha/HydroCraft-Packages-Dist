@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Landcraft.WatercraftBridge.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Landcraft.Editor.AmphibiousUpgradeUtility">
+            <summary>
+            Optional Editor utility (auto-compiled only when <c>com.hydrocraft.water</c> and <c>com.hydrocraft.watercraft</c>
+            are installed) that upgrades legacy minimal <see cref="T:HydroCraft.Watercraft.AmphibiousDriveModule"/> vessels in any open scene
+            to full <see cref="T:HydroCraft.Landcraft.LandVehicleController"/> + multi-substep <see cref="T:HydroCraft.Landcraft.VehicleWheelUnit"/> + <see cref="T:HydroCraft.Landcraft.AmphibiousLandWaterBridge"/>,
+            plus runs 2 bridge verification self-diagnostics.
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

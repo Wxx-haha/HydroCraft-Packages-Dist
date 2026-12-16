@@ -1,0 +1,31 @@
+{
+  "name": "com.hydrocraft.soil",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Deformable Soil",
+  "description": "Persistent heightfield ruts, compaction and berms on mesh and Unity Terrain, with optional HydroCraft vehicle, machinery and water bridges.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.0"
+  },
+  "keywords": [
+    "soil",
+    "terrain",
+    "deformation",
+    "ruts",
+    "mud",
+    "snow",
+    "puddles",
+    "physics",
+    "simulation"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.soil"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.soil/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.soil/CHANGELOG.md"
+}

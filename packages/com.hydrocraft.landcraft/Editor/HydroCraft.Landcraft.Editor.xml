@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Landcraft.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Landcraft.Editor.LandVehicleDemoBuilder">
+            <summary>
+            One-click generator for the dedicated multi-surface Land Vehicle Proving Ground scene
+            featuring all 6 procedural archetypes (4x4 SUV, 6x6 Truck + Flatbed Trailer, EV Sport Sedan,
+            Tracked Crawler, 2-Wheel Motorcycle, 6x6 Hydraulic Crane + Outriggers + Cargo).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.Editor.LandVehicleSelfTest">
+            <summary>
+            Comprehensive 29-test deterministic automated physics &amp; integration self-diagnostics suite
+            for <c>com.hydrocraft.landcraft</c> (runs cleanly in Edit Mode with zero external dependencies).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.Editor.LandVehicleTerrainDemoBuilder">
+            <summary>
+            One-click generator for a rich Unity <see cref="T:UnityEngine.Terrain"/> Off-Road Demo Scene featuring
+            sculpted hills, a winding gravel/dirt rally trail, a sunken deep mud bog with winch bollards,
+            golden desert sand dunes, and a steep rocky/snow-capped mountain ridge — automatically mapped
+            to physical tire grip, sinkage, drag, and dust VFX via <see cref="T:HydroCraft.Landcraft.VehicleSurfaceRegistry"/> splatmap detection.
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

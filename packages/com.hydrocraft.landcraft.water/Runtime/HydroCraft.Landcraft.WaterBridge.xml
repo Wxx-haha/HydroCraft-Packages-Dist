@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Landcraft.WaterBridge</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Landcraft.VehicleWaterFordingCoupler">
+            <summary>
+            Optional zero-coupling Water Bridge (auto-compiled only when <c>com.hydrocraft.water</c> is installed).
+            Samples per-wheel wading depth, applies hydrodynamic wading drag &amp; partial wheel buoyancy unloading,
+            emits real-time wheel &amp; bow wading splashes into <see cref="T:HydroCraft.Water.WaterInteractionSystem"/>,
+            and monitors engine air-intake snorkel depth to trigger realistic hydro-lock stalls in deep floodwater.
+            </summary>
+        </member>
+    </members>
+</doc>

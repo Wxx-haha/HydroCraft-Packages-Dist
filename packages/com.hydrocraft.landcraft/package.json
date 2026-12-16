@@ -1,0 +1,32 @@
+{
+  "name": "com.hydrocraft.landcraft",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Landcraft",
+  "description": "Standalone plug-and-play realistic land vehicle dynamics for Unity 6 URP: multi-substep SphereCast suspension, Pacejka friction-circle tires, ICE/EV modular powertrain, differentials, ABS/TCS/ESC, tracked crawlers, motorcycles, articulated crane & hydraulic outriggers, trailers, winches, surface VFX, 6-DOF telemetry, and optional zero-coupling Water/Watercraft bridges.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.inputsystem": "1.7.0"
+  },
+  "keywords": [
+    "vehicle",
+    "car",
+    "truck",
+    "tracked",
+    "motorcycle",
+    "crane",
+    "suspension",
+    "pacejka",
+    "simulation",
+    "physics"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.landcraft"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.landcraft/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.landcraft/CHANGELOG.md"
+}

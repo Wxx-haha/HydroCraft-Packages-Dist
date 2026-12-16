@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Machinery.LandcraftBridge</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Machinery.ArticulatedFrameSteering">
+            <summary>
+            True two-body hydraulic center-pivot articulated frame steering for heavy wheel loaders (e.g. CAT 966 / LW500).
+            Translates the carrier's <see cref="F:HydroCraft.Landcraft.VehicleControlInput.steer"/> directly into the center hinge's
+            force-limited <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>, bending the physical Front Frame Rigidbody
+            smoothly up to ±38° relative to the Rear Frame!
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:HydroCraft.Machinery.LandcraftMachineryBridge" -->
+        <member name="T:HydroCraft.Machinery.LandcraftMachineryFactory">
+            <summary>
+            Procedural factory producing all 6 Land-Branch Physical Heavy Engineering Machinery archetypes
+            combining <see cref="T:HydroCraft.Landcraft.LandVehicleController"/> carriers with true hydraulic multi-body <see cref="T:HydroCraft.Machinery.MachineryRig"/>s:
+            (1) Physical Hydraulic Crane Truck, (2) Tracked Hydraulic Excavator, (3) Counterbalance Forklift,
+            (4) Heavy Tracked Bulldozer, (5) 4-Section Concrete Boom Pump Truck, and (6) Articulated Wheel Loader.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreatePhysicalCraneTruck(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
+            <summary>Archetype 1: True Multi-Body Physical Hydraulic Crane Truck + Collision Auto-Leveling Outriggers + LMI.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreateTrackedExcavator(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
+            <summary>Archetype 2: Tracked Hydraulic Excavator (56-link WoT tracks + 4-DOF physical boom/stick/bucket).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreateCounterbalanceForklift(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
+            <summary>Archetype 3 (Land #3 / Overall #4): Heavy Counterbalance Forklift with physical tilting/lifting mast &amp; tines.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreateHeavyBulldozer(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
+            <summary>Archetype 4 (Overall #5): Heavy Tracked Bulldozer with PAT Blade + Rear Multi-Shank Ripper.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreateConcretePumpTruck(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
+            <summary>Archetype 5 (Overall #6): 4-Section Z-Fold Concrete Boom Pump Truck + Collision Outriggers + ConcretePumpUnit.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreateArticulatedWheelLoader(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
+            <summary>Archetype 6 (Overall #7): True 2-Body Center-Pivot Articulated Hydraulic Wheel Loader!</summary>
+        </member>
+    </members>
+</doc>

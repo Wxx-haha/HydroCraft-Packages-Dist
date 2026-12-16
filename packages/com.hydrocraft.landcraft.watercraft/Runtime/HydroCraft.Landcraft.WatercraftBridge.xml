@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Landcraft.WatercraftBridge</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Landcraft.AmphibiousLandWaterBridge">
+            <summary>
+            Seamless full-physics Amphibious Land &lt;-&gt; Surf &lt;-&gt; Open-Water bridge (auto-compiled when both
+            <c>com.hydrocraft.water</c> and <c>com.hydrocraft.watercraft</c> are present).
+            Replaces minimal <see cref="T:HydroCraft.Watercraft.AmphibiousDriveModule"/> with full multi-substep <see cref="T:HydroCraft.Landcraft.LandVehicleController"/>
+            suspension, transmission, and differential traction on land/beaches while handing open-water propulsion smoothly
+            to <see cref="T:HydroCraft.Watercraft.WatercraftHull"/> + marine waterjets/propellers on the exact same <see cref="T:UnityEngine.Rigidbody"/>.
+            </summary>
+        </member>
+    </members>
+</doc>

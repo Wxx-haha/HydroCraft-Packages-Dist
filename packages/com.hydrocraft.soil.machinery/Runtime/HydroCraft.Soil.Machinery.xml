@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Soil.Machinery</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Soil.SoilEarthworksBridge">
+            <summary>Scene opt-in. Excavates the same geometry used by wheels; payload is based on actual removed volume.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Soil.Landcraft</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Soil.SoilDemoController">
+            <summary>Controls any number of prepared, non-flat test beds. No runtime scene construction.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,481 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Landcraft.Runtime</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Landcraft.VehicleElectronicAssists">
+            <summary>
+            Runtime-toggleable electronic chassis stability suite:
+            ABS (anti-lock brake slip modulation), TCS (traction-control torque cut),
+            ESC (yaw-rate error corrective single-wheel braking), Hill-Hold Assist, and Heavy-Truck Downhill Retarder.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleElectronicAssists.ModulateWheelBrake(HydroCraft.Landcraft.VehicleWheelUnit,System.Single,System.Boolean)">
+            <summary>Modulates individual wheel brake torque for ABS pulse release, ESC counter-yaw, and Retarder.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.ProceduralTrackBelt">
+            <summary>
+            World-of-Tanks-style articulated segmented 3D steel track renderer.
+            Dynamically wraps a closed loop of individual hinged track shoes (with raised traction grouser cleats
+            and inner guide teeth) around an elevated front idler, live suspension-conforming bottom roadwheels,
+            a toothed rear drive sprocket, and upper return rollers with realistic catenary sag — all batched into
+            a single dynamic <see cref="T:UnityEngine.Mesh"/> (1 draw call per track, visible in both Edit Mode and Play Mode!).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ProceduralTrackBelt.AdvanceTrack(System.Single,System.Single)">
+            <summary>Advances track links and spins idler, toothed drive sprocket, and return rollers in kinematic lockstep.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ProceduralTrackBelt.RebuildTrackMesh">
+            <summary>Rebuilds the closed articulated track loop conforming to every live roadwheel compression height.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TrackedChassisModule">
+            <summary>
+            Multi-roadwheel tracked vehicle chassis &amp; differential skid-steer solver (crawlers, all-terrain rescue tanks, excavators).
+            Supports torsion-bar roadwheel suspension per track, differential turning under power, neutral in-place pivot turns,
+            realistic lateral track scrub damping, and synchronized track-belt UV scrolling.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleAerodynamics">
+            <summary>
+            Aerodynamic quadratic drag, downforce, and crosswind / external wind injection module.
+            Exposes the exact same external wind &amp; downwash contract as HydroCraft.Watercraft so a unified
+            Weather System or Helicopter Downwash controller can drive land and marine vehicles identically.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleAerodynamics.EstimateAreasFromBounds">
+            <summary>Auto-estimates realistic FrontalAreaM2 and SideAreaM2 from attached chassis Colliders.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleAerodynamics.SetExternalWindVelocity(UnityEngine.Vector3)">
+            <summary>Injects ambient or localized world-space wind velocity (m/s) from a Weather System.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleAerodynamics.AddExternalAerodynamicForce(UnityEngine.Vector3)">
+            <summary>Adds an external aerodynamic impulse force (e.g., helicopter downwash or blast) for the next FixedUpdate.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleAxleGroup">
+            <summary>
+            Pairs a left/right wheel axle (or single-wheel motorcycle axle) to compute true Ackermann steering geometry,
+            Anti-Roll Bar (ARB) load transfer with off-road sway-bar disconnect, axle brake bias, and differential torque split.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleAxleGroup.ApplyAckermannSteering(System.Single,System.Single,System.Boolean)">
+            <summary>Applies true Ackermann inner/outer steering angles based on vehicle wheelbase and axle track width.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleAxleGroup.ApplyAntiRollBar">
+            <summary>Applies equal-and-opposite Anti-Roll Bar vertical load transfer across left &amp; right wheels.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleAxleGroup.SplitDifferentialTorque(System.Single,System.Boolean,System.Single@,System.Single@)">
+            <summary>Splits axle input torque across left &amp; right wheels according to Open / LSD / Locked differential physics.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleWheelUnit">
+            <summary>
+            High-precision custom wheel, suspension, and coupled Pacejka Magic Formula tire solver.
+            Features SphereCast / MultiRayArc / SingleRay ground contact (rolls cleanly over curbs &amp; rubble),
+            progressive nonlinear springs with asymmetric bump/rebound damping &amp; bump-stop,
+            friction-circle coupled longitudinal/lateral forces, zero-creep static parking hold on steep slopes,
+            pneumatic-trail steering FFB torque, and zero-allocation raycast queries.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.AutoTuneSuspension(System.Single,System.Single,System.Single,System.Single)">
+            <summary>Auto-calibrates spring rate and asymmetric dampers for a target static wheel load and rest sag fraction.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.SetExternalWadingState(System.Single,System.Single,System.Single)">
+            <summary>Allows optional external water-fording couplers to inject wading depth, buoyancy unloading, and water drag.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.SetExternalSoilState(System.Single,System.Single,System.Single,System.Single)">
+            <summary>Allows optional deformable soil/mud/snow backends (e.g. com.hydrocraft.terramechanics) to inject live rut sinkage (+down / -ridge up), grip &amp; viscous drag.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.ReleaseStaticParkingAnchor">
+            <summary>Releases any low-speed static parking spring anchor (e.g. during articulated frame steering).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.QueryGroundContact(HydroCraft.Landcraft.VehicleSurfaceRegistry,System.Single)">
+            <summary>
+            Phase 1 (once per FixedUpdate): queries ground contact, updates suspension compression &amp; surface properties.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.AddAntiRollForce(System.Single)">
+            <summary>Adds vertical Anti-Roll Bar load transfer computed by <see cref="T:HydroCraft.Landcraft.VehicleAxleGroup"/>.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.CommitGroundInteraction(System.Single)">
+            <summary>Commit once after all tire substeps, using this tick's load and slip.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.SolveTireSubstep(System.Single,System.Single,System.Boolean,System.Single,UnityEngine.Vector3@,UnityEngine.Vector3@,UnityEngine.Vector3,System.Single)">
+            <summary>
+            Phase 2 (called at each internal physics substep): integrates wheel angular speed, Pacejka friction-circle
+            longitudinal &amp; lateral tire forces, static slope parking lock, and returns accumulated world force.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.ApplyAveragedForceToBody(UnityEngine.Vector3)">
+            <summary>Applies averaged substep force at the suspension/roll-center contact point.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.UpdateVisualPose(System.Single)">
+            <summary>Updates visual wheel mesh &amp; optional steering knuckle pose smoothly every render frame.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.ApplyRemoteVisualState(System.Single,System.Single,System.Single,System.Single)">
+            <summary>Directly drives wheel visuals during dual-host RemoteVisualProxyMode.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWheelUnit.EvaluatePacejka(System.Single,UnityEngine.Vector4)">
+            <summary>Pacejka Magic Formula normalized to peak D at optimal slip.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.IVehicleInput">
+            <summary>
+            Pluggable control source (keyboard, steering wheel SDK, CAN-bus hardware, AI driver, or scripted test harness).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.IVehicleControlModifier">
+            <summary>
+            Open-Closed control interceptor executed in ascending <see cref="P:HydroCraft.Landcraft.IVehicleControlModifier.ModifierPriority"/> order after input sampling
+            and before powertrain/steering/subsystems consume the frame.
+            Ideal for business-layer ignition locks, key switches, instructor fault injection, speed limiters, or cruise control.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.IVehicleSubsystem">
+            <summary>
+            Open-Closed modular vehicle physics subsystem automatically discovered and stepped every FixedUpdate
+            by <see cref="T:HydroCraft.Landcraft.LandVehicleController"/> in ascending <see cref="P:HydroCraft.Landcraft.IVehicleSubsystem.SubsystemPriority"/> order.
+            Used by TrackedChassis, MotorcycleBalance, OutriggerStabilizer, ArticulatedCraneArm, TrailerHitch, Winch,
+            and optional Water/Watercraft bridges — open for arbitrary project extensions with zero controller edits.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.IVehicleAudioSink">
+            <summary>
+            Optional decoupled audio sink receiving live engine, tire slip, surface, and suspension impact telemetry
+            (zero hardcoded audio clips — wire to FMOD, Wwise, or Unity AudioSource seamlessly).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.LandVehicleController">
+            <summary>
+            Master deterministic land-vehicle physics orchestrator.
+            Coordinates multi-substep suspension/Pacejka tires, modular powertrain, Ackermann steering, electronic assists,
+            tracked drive, motorcycle leaning, engineering crane &amp; outriggers, trailers, winches, 6-DOF telemetry,
+            raw collision events, OCP middleware, and dual-host RemoteVisualProxyMode.
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.LandVehicleController.ExternalLandDriveSuppressed">
+            <summary>Used by optional amphibious bridges to suppress land wheel motor torque once fully buoyant in deep water.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.LandVehicleController.ApplyRemoteState(UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.Vector3,System.Single,System.Single,System.Single,System.Single)">
+            <summary>Updates kinematic visual pose &amp; wheel visuals during dual-host RemoteVisualProxyMode.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.LandVehicleController.ResetUpright(System.Single)">
+            <summary>Resets vehicle upright with zero velocity and resets all wheels, powertrain, and modular subsystems.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.LandVehicleController.StepVehicle(System.Single)">
+            <summary>Executes one full deterministic vehicle physics tick (callable directly from automated unit tests).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.WheelContactMode">
+            <summary>Suspension ground-contact query geometry per wheel.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.WheelContactMode.SingleRay">
+            <summary>Fast single downward raycast (best for dense background AI traffic).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.WheelContactMode.SphereCast">
+            <summary>SphereCast matching wheel width/radius (default — smoothly rolls over curbs, steps, and rocks).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.WheelContactMode.MultiRayArc">
+            <summary>Multi-ray 5-ray fan arc across lower tire circumference (best for wide off-road tires &amp; rubble).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TireCompoundPreset">
+            <summary>Human-friendly Pacejka Magic Formula tire compound presets.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.PowerSourceType">
+            <summary>Drivetrain prime mover architecture.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.EngineIgnitionState">
+            <summary>Ignition key / starter motor lifecycle state.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.AutomaticSelectorMode">
+            <summary>Automatic transmission PRNDL selector lever position.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TransmissionMode">
+            <summary>Transmission shifting architecture.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TransferCaseMode">
+            <summary>4WD / Off-road transfer case drive range.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.DifferentialMode">
+            <summary>Axle or center differential torque-splitting behavior.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.SurfaceMaterialType">
+            <summary>Physical ground surface class driving tire friction, drag, sinkage, VFX, and audio IDs.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleCollisionZone">
+            <summary>Impact location sector reported on raw collision events for scoring / damage systems.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.OutriggerState">
+            <summary>Deployment lifecycle state of hydraulic engineering outriggers.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.AmphibiousRegime">
+            <summary>Land &lt;-&gt; Surf &lt;-&gt; Water operational regime for amphibious bridge vehicles.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.LandcraftEditorHooks">
+            <summary>
+            Decoupled Editor callback bridge so HydroCraft.Landcraft.Runtime compiles cleanly without UNITY_EDITOR.
+            Registered automatically by HydroCraft.Landcraft.Editor at domain reload.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleControlInput">
+            <summary>
+            Normalized per-step vehicle control frame passed through <see cref="T:HydroCraft.Landcraft.IVehicleControlModifier"/> middleware
+            and consumed by powertrain, steering, assists, tracked drive, motorcycle balance, crane, and winch subsystems.
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.throttle">
+            <summary>Accelerator pedal [0..1]. When using signed keyboard W/S mode, positive W drives forward and S brakes/reverses.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.brake">
+            <summary>Service brake pedal [0..1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.signedDrive">
+            <summary>Optional signed drive command [-1..+1] (auto-resolved to throttle/brake/reverse in automatic mode when non-zero).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.steer">
+            <summary>Steering input [-1 = full left, +1 = full right].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.clutch">
+            <summary>Clutch pedal [0 = engaged, 1 = fully depressed] for manual transmission.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.handbrake">
+            <summary>Parking brake / handbrake engage.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.shiftUp">
+            <summary>One-frame manual/sequential shift up pulse.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.shiftDown">
+            <summary>One-frame manual/sequential shift down pulse.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.hasDirectGearRequest">
+            <summary>Optional direct manual gear request (e.g. H-shifter / UI): set hasDirectGearRequest=true and directGear (-1=R, 0=N, 1..6).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleIgnition">
+            <summary>One-frame toggle for engine ignition / starter.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleLowRange">
+            <summary>One-frame toggle for 4L low-range transfer case.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleDiffLock">
+            <summary>One-frame toggle for mechanical differential lock.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleTrailerHitch">
+            <summary>One-frame toggle for trailer hitch couple/decouple.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleOutriggers">
+            <summary>One-frame toggle for hydraulic engineering outriggers deploy/retract.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleHeadlights">
+            <summary>One-frame toggle for headlights / work lights.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleEmergencyLights">
+            <summary>One-frame toggle for hazard / emergency strobe lightbar.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.toggleCameraView">
+            <summary>One-frame toggle for optional camera view.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.winchAxis">
+            <summary>Winch reel command [-1 = pay out, +1 = reel in].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.craneSlew">
+            <summary>Engineering crane turret rotation [-1 = CCW, +1 = CW].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.craneBoom">
+            <summary>Engineering crane boom elevation [-1 = lower, +1 = raise].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.craneExtend">
+            <summary>Engineering crane telescopic boom extension [-1 = retract, +1 = extend].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.craneHoist">
+            <summary>Engineering crane hook hoist cable [-1 = lower hook, +1 = raise hook].</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleKeyBindings">
+            <summary>
+            Externally configurable keybinding table for <see cref="T:HydroCraft.Landcraft.VehicleKeyboardInput"/>.
+            Set any key to <see cref="F:UnityEngine.KeyCode.None"/> to disable it, or populate at runtime from a business config table.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleKeyboardInput">
+            <summary>
+            Optional externally configurable keyboard input provider supporting both Unity Input System (1.7+) and Legacy Input Manager.
+            Every key is remappable via <see cref="P:HydroCraft.Landcraft.VehicleKeyboardInput.Bindings"/> (or disabled with <see cref="F:UnityEngine.KeyCode.None"/>); omit this component
+            (and set <c>LandVehicleController.AutoAddKeyboardInput = false</c>) whenever using gamepad, wheel, VR, or AI input.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleKeyboardInput.PollVehicleSwitchSlotKey(UnityEngine.KeyCode[])">
+            <summary>Polls configurable numeric fleet-switching hotkeys (defaults 1..9) across Input System &amp; Legacy Input.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleWheelTelemetry">
+            <summary>Per-wheel live physics state for HUDs, skidmarks, VFX, audio, and diagnostics.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleCollisionEvent">
+            <summary>Raw physical collision event for external scoring, damage, or motion-platform bump impulses.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleAudioTelemetry">
+            <summary>Decoupled audio synthesis / middleware telemetry frame emitted every FixedUpdate.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleTelemetry">
+            <summary>
+            Comprehensive 6-DOF inertial, drivetrain, chassis, and steering FFB telemetry snapshot.
+            Ready out-of-the-box for external 6-DOF motion platforms, force-feedback steering wheels, HUDs, and telemetry recorders.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleCameraRig">
+            <summary>
+            Optional demo chase / orbit / cockpit camera rig following the active <see cref="T:HydroCraft.Landcraft.LandVehicleController"/>.
+            Completely decoupled — omit or replace freely with Cinemachine or a project-specific camera controller.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleCameraRig.ApplyOrbitInput(UnityEngine.Vector2,System.Single)">
+            <summary>External input hook for gamepad/touch/VR camera orbit &amp; zoom control.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleTelemetryHUD">
+            <summary>
+            全中文可折叠陆上载具仪表与控制 HUD（<see cref="T:HydroCraft.Landcraft.LandVehicleController"/>）。
+            实时显示车速、转速、挡位、点火状态、六自由度姿态/G 值、地表材质、车队一键切换 [1-6]、
+            自动/手动变速箱、怠速蠕行、分动箱、差速锁、漂移模式及随车属具状态。
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.EngineModule">
+            <summary>
+            Modular Internal Combustion (ICE) &amp; Electric (EV) powerplant simulation with a realistic
+            <see cref="T:HydroCraft.Landcraft.EngineIgnitionState"/> cranking state machine (Off -&gt; Cranking with starter motor ripple -&gt;
+            ignition RPM flare -&gt; Running idle), turbocharger spool lag, engine/EV regenerative braking,
+            fuel consumption, and water-intake hydro-lock stall.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.EngineModule.AddExternalPtoLoadTorque(System.Single)">
+            <summary>Injects mechanical Power Take-Off (PTO) load torque from external hydraulic machinery pumps for this physics step.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.EngineModule.StartIgnition">
+            <summary>Initiates starter cranking (ICE) or instant Ready boot (EV).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.EngineModule.StopIgnition">
+            <summary>Shuts down the engine / powerplant cleanly to Off.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.EngineModule.SetAccessoryPower">
+            <summary>Switches vehicle electrical power to Accessory mode (lights/HUD active, engine off).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.EngineModule.SetRunning(System.Boolean)">
+            <summary>Immediate override API for external scripts/tests (bypasses cranking when setting true directly).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.EngineModule.TriggerHydroLock">
+            <summary>Stalls engine due to deep water entering the air intake snorkel.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.EngineModule.StepEngine(System.Single,System.Single,System.Boolean,System.Single)">
+            <summary>Steps ignition cranking state machine, RPM, turbo spool, fuel burn, and returns net flywheel torque (N·m).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TransmissionModule">
+            <summary>
+            Multi-mode vehicle transmission supporting:
+            <list type="bullet">
+            <item>Automatic PRNDL selector (Park / Reverse / Neutral / Drive / Low) with load-aware shift hysteresis</item>
+            <item>Optional toggleable Automatic Idle Creep (slowly creeps forward in D/L or backward in R when brake is released)</item>
+            <item>Free direct Manual gear selection (H-shifter / UI / script jump straight to R, N, or 1..N)</item>
+            <item>Sequential shifting, EV Single-Speed, fluid torque converter stall multiplication, and 2H/4H/4L Transfer Case</item>
+            </list>
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.TransmissionModule.TotalGearRatio">
+            <summary>Total torque multiplication ratio from flywheel to axle differential (signed: negative in Reverse, 0 in P/N).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.TransmissionModule.SetAutomaticSelector(HydroCraft.Landcraft.AutomaticSelectorMode)">
+            <summary>Sets the Automatic PRNDL lever position directly (Park, Reverse, Neutral, Drive, Low).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.TransmissionModule.ShiftToGear(System.Int32,System.Single,System.Boolean)">
+            <summary>Directly selects any gear (-1 = R, 0 = N, 1..N = Forward gears) for H-shifters, manual UI, or scripts.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.TransmissionModule.EvaluateIdleCreepWheelTorqueNm(HydroCraft.Landcraft.EngineModule,System.Single,System.Single,System.Single,System.Boolean)">
+            <summary>
+            Computes smooth automatic idle creep wheel torque when engine is running, selector is in D/L/R,
+            brake &amp; handbrake are released, and vehicle speed is below <see cref="F:HydroCraft.Landcraft.TransmissionModule.idleCreepTargetSpeedMs"/>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleProceduralFactory">
+            <summary>
+            Zero-asset procedural 3D vehicle factory generating 6 distinct, fully calibrated, ready-to-drive land vehicle
+            archetypes (plus a detachable flatbed trailer &amp; crane cargo payload) using clean URP Lit materials.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleProceduralFactory.ClearMaterialCache">
+            <summary>Clears cached material instances before building a fresh Editor scene so each scene owns clean material references.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.ArticulatedCraneArmSubsystem">
+            <summary>
+            3-DOF articulated hydraulic engineering crane arm + physical hook hoist cable subsystem.
+            Supports turret slewing (Y yaw), main boom elevation (X pitch), telescopic boom extension (local Z),
+            and a physical spring-damper hoist tether that lifts dynamic cargo Rigidbodies with Newton's 3rd-law counter-torque
+            transmitted back onto the carrier truck chassis.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedCraneArmSubsystem.TryHookNearestPayload(System.Single)">
+            <summary>Hooks the nearest dynamic non-vehicle Rigidbody within <paramref name="captureRadiusM"/> beneath the hook tip.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.MotorcycleBalanceModule">
+            <summary>
+            Dynamic 2-wheeled motorcycle active leaning, standstill gyro balance, wheelie/stoppie pitch guard,
+            and front handlebar/fork steering pivot sync.
+            Runs as an OCP <see cref="T:HydroCraft.Landcraft.IVehicleSubsystem"/> on top of a standard 2-wheel <see cref="T:HydroCraft.Landcraft.LandVehicleController"/>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.OutriggerStabilizerSubsystem">
+            <summary>
+            Hydraulic engineering outrigger stabilizer system for mobile cranes, concrete pumps, and rescue ladder trucks.
+            Sequentially extends horizontal outrigger beams, jacks vertical hydraulic feet onto the ground via raycasts,
+            physically lifts and levels the chassis off its tires, and locks translational/rotational sway during heavy lifts.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TrailerHitchSubsystem">
+            <summary>
+            Articulated pintle-hook / fifth-wheel trailer coupling subsystem.
+            Physically links a tractor (<see cref="T:HydroCraft.Landcraft.LandVehicleController"/>) to a towed trailer via <see cref="T:UnityEngine.ConfigurableJoint"/>,
+            synchronizes trailer service &amp; parking brakes, reports real-time jackknife angle, and supports live couple/decouple.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleWinchSubsystem">
+            <summary>
+            Unidirectional nonlinear spring-damper recovery winch subsystem (self-recovery from mud/slopes or towing).
+            Applies equal-and-opposite tension when cable stretches beyond rest length, zero push when slack,
+            Newton's 3rd-law force on dynamic targets, overload snap event, and procedural catenary cable rendering.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.IVehicleDeformableSurface">
+            <summary>Optional live ground solver. Implement on the collider or one of its parents.
+            Geometry supplies sinkage: returned properties should not add a second, cosmetic sinkage.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleLightController">
+            <summary>
+            Full vehicle exterior lighting controller: headlights (spotlights + emissive lenses),
+            brake lights, reverse backup lamps, turn indicators, and alternating emergency/work strobes.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleSkidmarkPool">
+            <summary>
+            Zero-asset pooled dynamic ribbon mesh renderer generating persistent tire skidmarks, mud ruts,
+            snow tracks, and steel crawler marks directly on world contact surfaces.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleSkidmarkPool.AddSkidMark(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,UnityEngine.Color,System.Int32)">
+            <summary>Appends a continuous skidmark quad segment from <paramref name="lastIndex"/> and returns the new ring index.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleSurfaceOverride">
+            <summary>
+            Optional component placed on any road, mud pit, ice skidpad, or ramp collider to explicitly declare its
+            <see cref="T:HydroCraft.Landcraft.SurfaceMaterialType"/> without relying on PhysicsMaterial names or tags.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleSurfaceRegistry">
+            <summary>
+            Centralized ground surface lookup registry mapping <see cref="T:HydroCraft.Landcraft.VehicleSurfaceOverride"/>,
+            <see cref="T:UnityEngine.PhysicsMaterial"/> names, and Unity <see cref="T:UnityEngine.Terrain"/> dominant splatmap layers
+            to physical friction, rolling drag, sinkage, skidmark, and dust VFX parameters.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleSurfaceRegistry.InvalidateTerrainCache">
+            <summary>Clears cached Terrain splatmap grids (call after live runtime splatmap painting).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleSurfaceVfx">
+            <summary>
+            Zero-asset surface-aware tire skidmark &amp; dust/mud/smoke/snow spray VFX driver.
+            Automatically attaches to any <see cref="T:HydroCraft.Landcraft.LandVehicleController"/> to emit realistic ground interaction feedback.
+            </summary>
+        </member>
+    </members>
+</doc>

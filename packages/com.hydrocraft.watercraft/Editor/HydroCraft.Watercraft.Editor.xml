@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Watercraft.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Watercraft.Editor.WatercraftDemoBuilder">
+            <summary>
+            One-click demo scene builders for HydroCraft Watercraft:
+            M2 Drivable Fleet Demo (planing open-cockpit Speedboat + twin-screw Coast Guard Patrol Ship with rudders,
+            bow thruster, WaterHullMask, GPU wake coupler, chase/cockpit camera rig, and top-right telemetry HUD)
+            and M1 Buoyancy Test Bench.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Watercraft.Editor.WatercraftDemoBuilder.BuildCompleteFourVehicleDemo">
+            <summary>
+            Builds the complete 4-vehicle plug-and-play showcase:
+            [1] Interceptor Speedboat, [2] Vanguard Patrol Ship, [3] Nomad 4x4 Amphibious Vehicle (on sandy beach),
+            and [4] Nautilus Research Submersible (with ballast tanks &amp; Depth-Hold PID).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.Editor.WatercraftHullEditor">
+            <summary>
+            Streamlined Inspector for <see cref="T:HydroCraft.Watercraft.WatercraftHull"/> providing automatic displacement &amp; draft
+            calibration, one-click category presets, and collapsed advanced hydrodynamic damping parameters.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.Editor.WatercraftMenuItems">
+            <summary>
+            Clean, uncluttered Unity menu items for HydroCraft Watercraft showcase demos and physics diagnostics.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Watercraft.Editor.WatercraftSelfTest">
+            <summary>
+            Rigorous automated physics verification suite for HydroCraft Watercraft (M1 + M2):
+            validates exact enclosed mesh volume, waterline-clipped Archimedes buoyancy (&lt; 0.5% error),
+            zero horizontal hydrostatic bias, metacentric righting torque sign, Burst solver speed,
+            spherical-cap pontoon accuracy, seabed grounding (UKC), propeller thrust &amp; air ventilation,
+            rudder steering yaw-torque sign &amp; zero-speed propwash authority, waterjet vectoring,
+            and controller/water-coupler lifecycle.
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

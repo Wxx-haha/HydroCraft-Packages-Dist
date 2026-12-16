@@ -1,0 +1,27 @@
+{
+  "name": "com.hydrocraft.soil.water",
+  "version": "1.0.0",
+  "displayName": "HydroCraft Bridge: Soil + Water",
+  "description": "Optional precompiled bridge synchronizing deformed seabed/terrain heights between HydroCraft Soil and HydroCraft Water.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.hydrocraft.soil": "1.0.0",
+    "com.hydrocraft.water": "1.0.0"
+  },
+  "keywords": [
+    "hydrocraft",
+    "bridge",
+    "simulation",
+    "unity6"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.soil.water"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.soil.water/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.soil.water/CHANGELOG.md"
+}
