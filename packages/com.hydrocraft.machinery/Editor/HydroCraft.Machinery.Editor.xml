@@ -13,7 +13,7 @@
         </member>
         <member name="T:HydroCraft.Machinery.Editor.MachinerySelfTest">
             <summary>
-            Standalone 18-test deterministic physics &amp; hydraulic self-diagnostics suite for <c>com.hydrocraft.machinery</c>
+            Standalone 20-test deterministic physics &amp; hydraulic self-diagnostics suite for <c>com.hydrocraft.machinery</c>
             (runs cleanly in Edit Mode with zero external package dependencies).
             </summary>
         </member>

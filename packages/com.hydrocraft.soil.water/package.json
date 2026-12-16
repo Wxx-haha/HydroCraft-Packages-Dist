@@ -1,12 +1,12 @@
 {
   "name": "com.hydrocraft.soil.water",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "HydroCraft Bridge: Soil + Water",
   "description": "Optional precompiled bridge synchronizing deformed seabed/terrain heights between HydroCraft Soil and HydroCraft Water.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.soil": "1.0.0",
-    "com.hydrocraft.water": "1.0.0"
+    "com.hydrocraft.soil": "1.1.0",
+    "com.hydrocraft.water": "1.1.0"
   },
   "keywords": [
     "hydrocraft",

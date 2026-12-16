@@ -142,6 +142,9 @@
             working identically on static foundations, Landcraft carriers, or Watercraft hulls with zero forced dependencies.
             </summary>
         </member>
+        <member name="M:HydroCraft.Machinery.MachineryRig.GetChannelCommand(System.String)">
+            <summary>Returns the live operator command [-1..+1] currently applied to <paramref name="channelId"/>.</summary>
+        </member>
         <member name="M:HydroCraft.Machinery.MachineryRig.InjectChannelHold(System.String,System.Single,System.Single)">
             <summary>
             Input-device-agnostic channel hold API (used by HUD buttons, touch UI, VR levers, or remote operator panels).
@@ -387,6 +390,117 @@
             Data-driven LMI safety cutout: inspects each actuator's own overload polarity flags rather than hardcoded enums,
             blocking dangerous tipping commands while still permitting safe retraction/lowering recovery!
             </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryLeverSignalMode">
+            <summary>Signal source driving a hydraulic machinery cab lever, 2-axis pilot joystick, or dashboard gauge.</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.MachineryLeverSignalMode.OperatorCommand">
+            <summary>Live operator hydraulic spool command [-1..+1] from <see cref="M:HydroCraft.Machinery.MachineryRig.GetChannelCommand(System.String)"/> (spring-returns to neutral on release).</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.MachineryLeverSignalMode.ActuatorTrackingError">
+            <summary>Closed-loop actuator tracking error <c>Clamp((Target - Actual) * errorGain, -1, 1)</c> on the named cylinder channel.</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.MachineryLeverSignalMode.ActuatorExtensionProgress">
+            <summary>Normalized actuator extension progress [0..1] (useful for boom angle / stroke indicators or mechanical linkages).</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.MachineryLeverSignalMode.SystemPressureNormalized">
+            <summary>Hydraulic system pressure normalized [0..1] relative to HPU relief ceiling (for pressure gauges).</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.MachineryLeverSignalMode.LmiTippingNormalized">
+            <summary>LMI tipping moment percentage normalized [0..1] (for load moment indicator gauges).</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.MachineryLeverSignalMode.OutriggerDeployed">
+            <summary>Physical outrigger deployment indicator [0 = stowed, 1 = deployed/moving].</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.MachineryLeverSignalMode.ConcretePumpRunning">
+            <summary>Concrete pump active state [0 or 1].</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryControlMotionMode">
+            <summary>Motion type applied to a machinery cab control transform.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryLeverBinding">
+            <summary>
+            Data-driven binding from one or two <see cref="T:HydroCraft.Machinery.MachineryRig"/> hydraulic channels / telemetry signals
+            to a cab lever, 2-axis ISO/SAE pilot joystick, pedal, switch, or dashboard gauge needle.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MachineryCabLeverDriver">
+            <summary>
+            Generic, zero-coupling cab control lever, 2-axis pilot joystick, and hydraulic gauge driver
+            for any <see cref="P:HydroCraft.Machinery.MachineryCabLeverDriver.MachineryRig"/> (bulldozers, excavators, cranes, wheel loaders, forklifts, concrete pumps).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryCabLeverDriver.AddLeverBinding(System.String,UnityEngine.Transform,System.String,HydroCraft.Machinery.LinkagePlaneNormal,System.Single,HydroCraft.Machinery.MachineryLeverSignalMode,HydroCraft.Machinery.MachineryControlMotionMode,System.Boolean,System.Single)">
+            <summary>Adds a single-axis hydraulic lever or gauge binding programmatically.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryCabLeverDriver.AddDualAxisJoystick(System.String,UnityEngine.Transform,System.String,HydroCraft.Machinery.LinkagePlaneNormal,System.Single,System.String,HydroCraft.Machinery.LinkagePlaneNormal,System.Single,HydroCraft.Machinery.MachineryLeverSignalMode,System.Boolean,System.Boolean,System.Single)">
+            <summary>Adds a 2-axis ISO/SAE pilot joystick binding (e.g. blade lift + tilt, or excavator boom + bucket).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryCabLeverDriver.CaptureRestPoses">
+            <summary>Captures the current local poses of all bound transforms as their neutral rest poses.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryCabLeverDriver.RestoreRestPoses">
+            <summary>Restores all bound transforms back to their captured neutral rest poses.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryCabLeverDriver.ApplyPreview(System.Int32,System.Single,System.Single)">
+            <summary>Immediately previews normalized deflections ([-1..+1]) on a binding relative to its rest pose.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryCabLeverDriver.EvaluateBindings(System.Single)">
+            <summary>Samples live hydraulic commands/telemetry and updates all bound cab levers over <paramref name="dt"/> seconds.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.LinkageTopologyMode">
+            <summary>Supported planar/kinematic linkage topologies solved by <see cref="T:HydroCraft.Machinery.MechanicalLinkageSolver"/>.</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.LinkageTopologyMode.Parallelogram4Bar">
+            <summary>Parallelogram 4-bar linkage: mirrors driven arm delta onto parallel follower arm(s) and keeps carrier aligned with frame (e.g. dozer ripper, self-leveling loader).</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.LinkageTopologyMode.PlanarFourBar">
+            <summary>General planar 4-bar linkage (unequal-length trapezoidal, crank-rocker, wheel-loader Z-bar): solves moving knuckle C via two-circle intersection and rotates follower + coupler preserving FBX rest offsets.</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.LinkageTopologyMode.TwoBarDyad">
+            <summary>Planar RRR two-bar dyad (e.g. excavator bucket H-link + dogbone): solves knuckle C from ground pivot D and moving pin B, placing secondary coupler bar at C.</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.LinkageTopologyMode.AngularRatioMirror">
+            <summary>Proportional/mirrored angular coupling around a frame axis (e.g. symmetric hydraulic grapple jaws with ratio = -1, multi-tier scissor-lift stages).</summary>
+        </member>
+        <member name="F:HydroCraft.Machinery.LinkageTopologyMode.LinearRatioFollow">
+            <summary>Proportional linear translation follow along a frame axis (e.g. 2:1 forklift mast carriage, synchronized multi-stage telescopic boom sections).</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MechanicalLinkageStage">
+            <summary>
+            One deterministic kinematic stage inside a <see cref="T:HydroCraft.Machinery.MechanicalLinkageSolver"/> chain.
+            Captures exact artist-authored rest poses so arbitrary FBX local pivot orientations work without re-exporting meshes.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.MechanicalLinkageSolver">
+            <summary>
+            Deterministic multi-stage kinematic mechanical linkage solver for complex engineering machinery
+            (parallelogram 4-bar rippers/leveling arms, general unequal-length 4-bar/Z-bar bellcranks,
+            excavator H-link dyads, symmetric grapple mirrors, and multi-stage telescopic/forklift chains).
+            <para>
+            Executes at <c>DefaultExecutionOrder(-20)</c> — strictly before <see cref="T:HydroCraft.Machinery.VisualFourBarLinkage"/> (-5)
+            and <see cref="T:HydroCraft.Machinery.VisualHydraulicCylinderLink"/> (0) — and supports ordered multi-stage chains plus
+            optional immediate post-solve cylinder alignment with zero 1-frame lag.
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MechanicalLinkageSolver.AddParallelogramStage(System.String,UnityEngine.Transform,UnityEngine.Transform[],UnityEngine.Transform,UnityEngine.Transform)">
+            <summary>Adds and calibrates a Parallelogram 4-Bar stage (e.g. bulldozer rear ripper or self-leveling loader arm).</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MechanicalLinkageSolver.AddPlanarFourBarStage(System.String,UnityEngine.Transform,HydroCraft.Machinery.LinkagePlaneNormal,UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform,UnityEngine.Transform,System.Boolean,System.Single,System.Single,System.Boolean,HydroCraft.Machinery.LinkageTopologyMode,System.Boolean)">
+            <summary>Adds and calibrates a general Planar 4-Bar (or Two-Bar Dyad) stage, optionally auto-measuring link lengths from rest transforms.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MechanicalLinkageSolver.AddRatioStage(System.String,HydroCraft.Machinery.LinkageTopologyMode,UnityEngine.Transform,HydroCraft.Machinery.LinkagePlaneNormal,UnityEngine.Transform,UnityEngine.Transform[],System.Single)">
+            <summary>Adds and calibrates an AngularRatioMirror or LinearRatioFollow stage.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MechanicalLinkageSolver.CaptureRestPoses(System.Boolean)">
+            <summary>Captures rest-pose relative transforms (and optionally auto-measures 4-bar lengths and branch sign) for all stages.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MechanicalLinkageSolver.SolveNow">
+            <summary>Deterministically solves all enabled stages in index order (0 -> N-1), then refreshes optional post-solve cylinders.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MechanicalLinkageSolver.TrySolveTwoCircleLocal(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Single,System.Boolean,UnityEngine.Vector3@)">
+            <summary>Exact Law-of-Cosines two-circle intersection in plane perpendicular to <paramref name="nLocal"/>.</summary>
         </member>
         <member name="T:HydroCraft.Machinery.VisualFourBarLinkage">
             <summary>

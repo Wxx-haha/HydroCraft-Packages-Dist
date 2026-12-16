@@ -38,11 +38,11 @@
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.0.0",
-    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.0.0",
-    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.0.0",
-    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.0.0",
-    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.0.0"
+    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.1.0",
+    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.1.0",
+    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.1.0",
+    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.1.0",
+    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.1.0"
   }
 }
 ```
@@ -52,20 +52,20 @@
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.0.0",
-    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.0.0",
-    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.0.0",
-    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.0.0",
-    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.0.0",
-    "com.hydrocraft.landcraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.water#v1.0.0",
-    "com.hydrocraft.landcraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.watercraft#v1.0.0",
-    "com.hydrocraft.machinery.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.landcraft#v1.0.0",
-    "com.hydrocraft.machinery.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.watercraft#v1.0.0",
-    "com.hydrocraft.soil.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.landcraft#v1.0.0",
-    "com.hydrocraft.soil.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.machinery#v1.0.0",
-    "com.hydrocraft.soil.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.water#v1.0.0",
-    "com.hydrocraft.soil.puddles": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.puddles#v1.0.0",
-    "com.hydrocraft.soil.showcase": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.showcase#v1.0.0"
+    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.1.0",
+    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.1.0",
+    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.1.0",
+    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.1.0",
+    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.1.0",
+    "com.hydrocraft.landcraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.water#v1.1.0",
+    "com.hydrocraft.landcraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.watercraft#v1.1.0",
+    "com.hydrocraft.machinery.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.landcraft#v1.1.0",
+    "com.hydrocraft.machinery.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.watercraft#v1.1.0",
+    "com.hydrocraft.soil.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.landcraft#v1.1.0",
+    "com.hydrocraft.soil.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.machinery#v1.1.0",
+    "com.hydrocraft.soil.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.water#v1.1.0",
+    "com.hydrocraft.soil.puddles": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.puddles#v1.1.0",
+    "com.hydrocraft.soil.showcase": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.showcase#v1.1.0"
   }
 }
 ```

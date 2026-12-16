@@ -14,6 +14,91 @@
         <member name="M:HydroCraft.Landcraft.VehicleElectronicAssists.ModulateWheelBrake(HydroCraft.Landcraft.VehicleWheelUnit,System.Single,System.Boolean)">
             <summary>Modulates individual wheel brake torque for ABS pulse release, ESC counter-yaw, and Retarder.</summary>
         </member>
+        <member name="T:HydroCraft.Landcraft.TrackBeltSide">
+            <summary>Which side of a <see cref="T:HydroCraft.Landcraft.TrackedChassisModule"/> supplies linear track speed.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TrackLinkOrderingMode">
+            <summary>How artist-authored track shoe transforms are ordered around the closed loop.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.TrackLinkOrderingMode.ChildOrder">
+            <summary>Use exact child / array order as authored in the FBX.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.TrackLinkOrderingMode.AutoNearestNeighborLoop">
+            <summary>Reconstruct a closed loop automatically by planar nearest-neighbor traversal (handles scrambled FBX naming).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TrackDirectionMode">
+            <summary>Controls how positive forward track speed maps onto loop index progression.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.TrackDirectionMode.AutoDetect">
+            <summary>Automatically inspects the upper track run relative to vehicle forward (+Z) so top shoes advance forward.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.TrackDirectionMode.Forward">
+            <summary>Positive track speed advances links toward increasing loop index (+1).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.TrackDirectionMode.Reverse">
+            <summary>Positive track speed advances links toward decreasing loop index (-1).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TrackLocalAxis">
+            <summary>Local transform axis selector.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.TrackWheelVisual">
+            <summary>
+            Configurable visual wheel/sprocket/idler/roller entry spun in physical lockstep (<c>omega = v / R</c>)
+            with an <see cref="T:HydroCraft.Landcraft.ArticulatedMeshTrackBelt"/>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.ArticulatedMeshTrackBelt">
+            <summary>
+            Generic articulated track-shoe and running-gear visual driver for artist-authored FBX tracked vehicles
+            (bulldozers, excavators, tanks, crawler cranes, quadtracs).
+            <para>
+            Animates existing individual track-shoe transforms along their exact closed perimeter with zero per-frame GC,
+            automatically detects forward loop polarity, optionally auto-sorts scrambled FBX link hierarchies,
+            optionally conforms the bottom run to live <see cref="T:HydroCraft.Landcraft.VehicleWheelUnit"/> suspension compression,
+            and spins arbitrary sprockets, idlers, roadwheels, and carrier rollers at exact physical angular velocity.
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.Configure(HydroCraft.Landcraft.TrackedChassisModule,HydroCraft.Landcraft.TrackBeltSide,UnityEngine.Transform,HydroCraft.Landcraft.TrackWheelVisual[],HydroCraft.Landcraft.TrackLinkOrderingMode,HydroCraft.Landcraft.TrackDirectionMode,UnityEngine.Transform)">
+            <summary>Programmatically configures an artist-authored track belt and rebuilds its closed-loop cache.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.ConfigureExplicitLinks(HydroCraft.Landcraft.TrackedChassisModule,HydroCraft.Landcraft.TrackBeltSide,UnityEngine.Transform[],HydroCraft.Landcraft.TrackWheelVisual[],HydroCraft.Landcraft.TrackLinkOrderingMode,HydroCraft.Landcraft.TrackDirectionMode,UnityEngine.Transform)">
+            <summary>Programmatically configures explicit track-shoe transforms (independent of parent hierarchy).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.AdvanceTrack(System.Single,System.Single)">
+            <inheritdoc />
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.RebuildLoopCache">
+            <summary>Rebuilds the closed-loop arc-length table, auto-orders links if requested, and resolves forward polarity.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.ApplyTrackVisualsNow">
+            <summary>Applies the current wrapped scroll offset (and optional bottom-run suspension conformance) to all track links.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.ResetTrackPose">
+            <summary>Resets scroll offset and restores all track links and suspension-synced wheels to their cached rest pose.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.AutoEstimateAllWheelRadii">
+            <summary>Auto-estimates and fills <see cref="F:HydroCraft.Landcraft.TrackWheelVisual.radiusMeters"/> from each wheel's mesh bounds.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ArticulatedMeshTrackBelt.EstimateWheelRadiusFromBounds(UnityEngine.Transform,HydroCraft.Landcraft.TrackLocalAxis)">
+            <summary>Computes a wheel's geometric rolling radius perpendicular to <paramref name="spinAxis"/> from its mesh bounds.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.ITrackVisualBelt">
+            <summary>
+            Common visual track-belt contract implemented by both <see cref="T:HydroCraft.Landcraft.ProceduralTrackBelt"/>
+            (runtime-generated segmented meshes) and <see cref="T:HydroCraft.Landcraft.ArticulatedMeshTrackBelt"/>
+            (artist-authored FBX articulated track shoes &amp; running-gear wheels).
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.ITrackVisualBelt.CurrentSpeedMs">
+            <summary>Most recent track linear speed (m/s, positive = forward).</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.ITrackVisualBelt.ScrollDistanceMeters">
+            <summary>Accumulated wrapped scroll distance along the closed track loop (meters).</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.ITrackVisualBelt.AdvanceTrack(System.Single,System.Single)">
+            <summary>Advances the track belt and synchronized wheels by linear track velocity over <paramref name="dt"/> seconds.</summary>
+        </member>
         <member name="T:HydroCraft.Landcraft.ProceduralTrackBelt">
             <summary>
             World-of-Tanks-style articulated segmented 3D steel track renderer.
@@ -208,6 +293,15 @@
         <member name="T:HydroCraft.Landcraft.AmphibiousRegime">
             <summary>Land &lt;-&gt; Surf &lt;-&gt; Water operational regime for amphibious bridge vehicles.</summary>
         </member>
+        <member name="T:HydroCraft.Landcraft.TrackedControlMode">
+            <summary>Operator control scheme for tracked crawler vehicles.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.TrackedControlMode.DriveAndSteer">
+            <summary>Standard automotive-style throttle/brake + steering mix (W/S + A/D).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.TrackedControlMode.IndependentDualTrack">
+            <summary>Independent left/right twin-stick track control (hydrostatic bulldozer / excavator style).</summary>
+        </member>
         <member name="T:HydroCraft.Landcraft.LandcraftEditorHooks">
             <summary>
             Decoupled Editor callback bridge so HydroCraft.Landcraft.Runtime compiles cleanly without UNITY_EDITOR.
@@ -231,6 +325,21 @@
         </member>
         <member name="F:HydroCraft.Landcraft.VehicleControlInput.steer">
             <summary>Steering input [-1 = full left, +1 = full right].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.useIndependentTracks">
+            <summary>When true on a tracked vehicle, leftTrack and rightTrack drive each track independently.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.leftTrack">
+            <summary>Independent left track drive command [-1 = full reverse, +1 = full forward].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.rightTrack">
+            <summary>Independent right track drive command [-1 = full reverse, +1 = full forward].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.leftTrackBrake">
+            <summary>Optional explicit left track brake [0..1] for independent clutch-brake / pedal rigs.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlInput.rightTrackBrake">
+            <summary>Optional explicit right track brake [0..1] for independent clutch-brake / pedal rigs.</summary>
         </member>
         <member name="F:HydroCraft.Landcraft.VehicleControlInput.clutch">
             <summary>Clutch pedal [0 = engaged, 1 = fully depressed] for manual transmission.</summary>
@@ -299,6 +408,15 @@
             (and set <c>LandVehicleController.AutoAddKeyboardInput = false</c>) whenever using gamepad, wheel, VR, or AI input.
             </summary>
         </member>
+        <member name="M:HydroCraft.Landcraft.VehicleKeyboardInput.SetTrackControlMode(HydroCraft.Landcraft.TrackedControlMode)">
+            <summary>Switches tracked control mode cleanly and zeros stale ramp states from the previous mode.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleKeyboardInput.ToggleTrackControlMode">
+            <summary>Toggles between standard WASD DriveAndSteer and IndependentDualTrack modes.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleKeyboardInput.IsUsingIndependentDualTrack(HydroCraft.Landcraft.LandVehicleController)">
+            <summary>Returns true when this keyboard input is actively driving a tracked vehicle in IndependentDualTrack mode.</summary>
+        </member>
         <member name="M:HydroCraft.Landcraft.VehicleKeyboardInput.PollVehicleSwitchSlotKey(UnityEngine.KeyCode[])">
             <summary>Polls configurable numeric fleet-switching hotkeys (defaults 1..9) across Input System &amp; Legacy Input.</summary>
         </member>
@@ -325,6 +443,102 @@
         </member>
         <member name="M:HydroCraft.Landcraft.VehicleCameraRig.ApplyOrbitInput(UnityEngine.Vector2,System.Single)">
             <summary>External input hook for gamepad/touch/VR camera orbit &amp; zoom control.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleControlSignal">
+            <summary>Vehicle control or telemetry signal driving a cockpit lever, pedal, steering wheel, or dashboard needle.</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.SignedDrive">
+            <summary>Resolved signed drive command [-1..+1] (uses signedDrive when non-zero, otherwise throttle - brake).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.Throttle">
+            <summary>Accelerator pedal [0..1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.Brake">
+            <summary>Service brake pedal [0..1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.Steer">
+            <summary>Steering input [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.Clutch">
+            <summary>Manual clutch pedal [0..1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.Handbrake">
+            <summary>Parking brake / handbrake [0 or 1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.LeftTrackSpeedNormalized">
+            <summary>Left tracked-chassis linear speed normalized by reference speed [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.RightTrackSpeedNormalized">
+            <summary>Right tracked-chassis linear speed normalized by reference speed [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.EngineRpmNormalized">
+            <summary>Engine RPM normalized [0..1] between 0 and RedlineRpm (for tachometer needles).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.VehicleSpeedNormalized">
+            <summary>Vehicle forward speed normalized [-1..+1] by ReferenceMaxSpeedKmh (for speedometer needles).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.CurrentGearNormalized">
+            <summary>Current transmission gear normalized [-1..+1] (R=-1, N=0, top forward gear=+1).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.WinchAxis">
+            <summary>Winch reel axis [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.CraneSlew">
+            <summary>Built-in Landcraft crane slew [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.CraneBoom">
+            <summary>Built-in Landcraft crane boom [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.CraneExtend">
+            <summary>Built-in Landcraft crane telescopic extension [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.CraneHoist">
+            <summary>Built-in Landcraft crane hoist [-1..+1].</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.LeftTrackCommand">
+            <summary>Left crawler track lever command [-1..+1] (direct in IndependentDualTrack mode, synthesized from drive+steer in WASD mode).</summary>
+        </member>
+        <member name="F:HydroCraft.Landcraft.VehicleControlSignal.RightTrackCommand">
+            <summary>Right crawler track lever command [-1..+1] (direct in IndependentDualTrack mode, synthesized from drive-steer in WASD mode).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.CockpitMotionMode">
+            <summary>How a cockpit control transform responds to its bound signal(s).</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.CockpitLocalAxis">
+            <summary>Local axis along or around which a cockpit transform moves.</summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleCockpitBinding">
+            <summary>
+            Data-driven binding from one or two <see cref="T:HydroCraft.Landcraft.VehicleControlSignal"/>s to a cockpit Transform
+            (steering wheel, throttle/brake/clutch pedal, handbrake lever, gear stick, twin-stick crawler lever, or gauge needle).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Landcraft.VehicleCockpitControlDriver">
+            <summary>
+            Generic, zero-coupling cockpit control &amp; instrument visual driver for any <see cref="T:HydroCraft.Landcraft.LandVehicleController"/>.
+            <para>
+            Animates steering wheels, foot pedals, handbrakes, gear shifters, twin crawler levers, and dashboard gauges
+            relative to their exact artist-authored rest poses with zero per-frame GC.
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleCockpitControlDriver.AddBinding(System.String,UnityEngine.Transform,HydroCraft.Landcraft.VehicleControlSignal,HydroCraft.Landcraft.CockpitLocalAxis,System.Single,HydroCraft.Landcraft.CockpitMotionMode,HydroCraft.Landcraft.VehicleControlSignal,HydroCraft.Landcraft.CockpitLocalAxis,System.Single,System.Single)">
+            <summary>Adds a single-axis or dual-axis cockpit control binding programmatically.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleCockpitControlDriver.CaptureRestPoses">
+            <summary>Captures the current local position and rotation of all bound transforms as their neutral rest pose.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleCockpitControlDriver.RestoreRestPoses">
+            <summary>Restores all bound transforms back to their captured neutral rest pose.</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleCockpitControlDriver.ApplyPreview(System.Int32,System.Single,System.Single)">
+            <summary>
+            Immediately previews a normalized deflection (<paramref name="primaryNorm"/>, <paramref name="secondaryNorm"/> in [-1..+1])
+            on a single binding relative to its rest pose (used by Editor preview sliders and unit tests).
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleCockpitControlDriver.EvaluateBindings(System.Single)">
+            <summary>Samples live vehicle inputs/telemetry and updates all bound cockpit transforms over <paramref name="dt"/> seconds.</summary>
         </member>
         <member name="T:HydroCraft.Landcraft.VehicleTelemetryHUD">
             <summary>

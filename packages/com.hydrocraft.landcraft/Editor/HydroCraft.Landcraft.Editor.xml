@@ -13,7 +13,7 @@
         </member>
         <member name="T:HydroCraft.Landcraft.Editor.LandVehicleSelfTest">
             <summary>
-            Comprehensive 29-test deterministic automated physics &amp; integration self-diagnostics suite
+            Comprehensive 32-test deterministic automated physics &amp; integration self-diagnostics suite
             for <c>com.hydrocraft.landcraft</c> (runs cleanly in Edit Mode with zero external dependencies).
             </summary>
         </member>
