@@ -1,0 +1,263 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Earthworks.Runtime</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Earthworks.EarthworksConfig">
+            <summary>
+            Shared configuration profile tuning cutting &amp; bearing resistance scales, track jack-up limits,
+            ballistic pour packet limits, visual loose-soil material, and global simulation budgets.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksParcelInventory">
+            <summary>
+            Authoritative double-precision multi-stratum soil parcel inventory.
+            Preserves exact material identity, source stratum IDs, and loose-volume swell across every transfer.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksParcelInventory.ExtractMass(System.Double,System.Collections.Generic.List{HydroCraft.Soil.SoilMaterialParcel})">
+            <summary>
+            Proportionally extracts up to <paramref name="requestedMassKg"/> while preserving stratum blend ratios.
+            Returns exact extracted mass in kilograms.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksParcelInventory.ExtractLooseVolume(System.Double,System.Collections.Generic.List{HydroCraft.Soil.SoilMaterialParcel},System.Double@)">
+            <summary>
+            Proportionally extracts up to <paramref name="requestedLooseVolumeM3"/> in loose volume.
+            Returns exact extracted loose volume in cubic metres.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksRigidBodyMassController">
+            <summary>
+            Sole authoritative writer of dynamic soil payload mass, center of mass, and parallel-axis inertia tensor
+            on a tool or haul vehicle <see cref="T:UnityEngine.Rigidbody"/>. Cleanly restores exact dry mass properties on reset/release.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksRigidBodyMassController.ApplyPayload(System.Single,UnityEngine.Vector3,UnityEngine.Vector3)">
+            <summary>
+            Updates the target <see cref="T:UnityEngine.Rigidbody"/> with composite mass, shifted center of mass,
+            and parallel-axis (Steiner) inertia tensor from a soil payload box approximation.
+            </summary>
+            <param name="payloadMassKg">Current carried soil mass in kilograms.</param>
+            <param name="payloadCenterInBodyLocal">Centroid of carried soil expressed in <see cref="P:HydroCraft.Earthworks.EarthworksRigidBodyMassController.TargetBody"/> local space.</param>
+            <param name="payloadExtentsLocal">Approximate size (width, height, length) of carried soil heap in body local space.</param>
+        </member>
+        <member name="T:HydroCraft.Earthworks.SoilColumnMechanicsSample">
+            <summary>
+            Mechanics snapshot sampled at a world XZ point on any <see cref="T:HydroCraft.Soil.DeformableSoilSurface"/>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksSoilAdapter">
+            <summary>
+            Unified soil substrate adapter wrapping any <see cref="T:HydroCraft.Soil.DeformableSoilSurface"/> (both Mesh and native Unity Terrain).
+            Automatically dispatches to multi-stratum mass-conserving <see cref="T:HydroCraft.Soil.SoilLayeredField"/> when a
+            <see cref="T:HydroCraft.Soil.SoilLayeredSurface"/> is attached, or cleanly falls back to single-layer <see cref="T:HydroCraft.Soil.SoilHeightfield"/>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksSoilCollisionFilter">
+            <summary>
+            Selective PhysX collision filter between registered earthworks working tools (buckets, blades, rippers,
+            and immediate push-arm/stick links) and dynamically re-cooked <see cref="T:HydroCraft.Soil.DeformableSoilSurface"/> colliders.
+            <para>
+            Eliminates violent upward depenetration impulses ("soil catapulting") when deformable mesh/terrain colliders
+            rise or re-cook inside an embedded cutting tool, while preserving wheel/track raycasts, carrier hull contacts,
+            and solid tool collisions against world rocks, concrete pads, and dump truck beds.
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksSoilCollisionFilter.EnsureSurfacesSynced">
+            <summary>
+            Lightweight steady-state check catching dynamically instantiated <see cref="T:HydroCraft.Soil.MeshSoilSurface"/> chunk colliders
+            (zero allocations when child counts have not changed).
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksWorldMassAudit">
+            <summary>
+            Diagnostic snapshot auditing exact mass conservation across all ground soil surfaces,
+            active buckets, bulldozer rolling wedges, airborne ballistic pour packets, and dump truck beds.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksWorldCoordinator">
+            <summary>
+            Scene-level coordinator for <c>com.hydrocraft.earthworks</c>.
+            Manages unified <see cref="T:HydroCraft.Earthworks.EarthworksSoilAdapter"/> lookups, active haul bed receivers,
+            the pooled <see cref="T:HydroCraft.Earthworks.EarthworksPourStreamSystem"/>, and strict end-to-end mass conservation audits.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksWorldCoordinator.RegisterExtraToolBody(UnityEngine.Rigidbody)">
+            <summary>Registers an auxiliary arm/push-beam rigidbody into the soil collider filter (never the root carrier).</summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksWorldCoordinator.ResetAllEarthworks">
+            <summary>Resets all soil deformation, clears all carried/airborne soil payloads, and restores initial ground state.</summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksWorldCoordinator.AuditWorldMass">
+            <summary>
+            Performs a strict double-precision mass conservation audit across all layered surfaces,
+            tools, airborne pour streams, and dump truck haul beds.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.SoilCuttingMechanics">
+            <summary>
+            Physically grounded 3D Terzaghi vertical bearing &amp; McKyes / Mohr-Coulomb passive shear cutting solver.
+            <para>
+            Separates intact cohesive bank strata from loosened/ripped soil, accounts for material excavation hardness
+            and compaction, outputs full 3D hydraulic reaction forces for Jacobian-transpose cylinder stalling,
+            overdamped unilateral ground-support forces enabling realistic front-track jack-up on firm soil/bedrock
+            (with strict weight &amp; velocity anti-catapult limits), and momentum-clamped horizontal carrier plowing drag.
+            </para>
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.SoilCuttingMechanics.CuttingForces.forceWS">
+            <summary>PhysX-safe reaction force applied directly to the lightweight tool rigidbody.</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.SoilCuttingMechanics.CuttingForces.hydraulicReactionForceWS">
+            <summary>Full unclipped 3D physical soil reaction force for Jacobian-transpose hydraulic actuator coupling.</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.SoilCuttingMechanics.CuttingForces.carrierDragForceWS">
+            <summary>Momentum-clamped horizontal plowing drag transmitted to the carrier chassis rigidbody.</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.SoilCuttingMechanics.CuttingForces.carrierSupportForceY">
+            <summary>Overdamped unilateral upward ground-support force (N) applied at cutting edge onto carrier chassis (enables track jack-up without catapulting).</summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksPourStreamSystem">
+            <summary>
+            Mass-conserving gravity ballistic soil stream solver.
+            Converts discharged <see cref="T:HydroCraft.Soil.SoilMaterialParcel"/> streams from buckets, blades, and tipping dump beds
+            into pooled parabolic packets that collide with <see cref="T:HydroCraft.Earthworks.EarthworksHaulBedAgent"/> receivers first and
+            <see cref="T:HydroCraft.Soil.DeformableSoilSurface"/> ground second, synchronizing 1-to-1 with visual clod &amp; dust particles.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksPourStreamSystem.SpawnPacket(UnityEngine.Vector3,UnityEngine.Vector3,HydroCraft.Soil.SoilMaterialParcel@,System.Single,UnityEngine.Transform,HydroCraft.Earthworks.EarthworksHaulBedAgent)">
+            <summary>
+            Spawns a mass-carrying ballistic soil packet. If the packet pool is full, merges mass cleanly into
+            the nearest active matching packet so zero mass is ever dropped.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksPourStreamSystem.StepSimulation(System.Single)">
+            <summary>Advances all airborne ballistic soil packets deterministically by <paramref name="dt"/> seconds.</summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksPourVfxPool">
+            <summary>
+            Lightweight pooled procedural particle renderer for falling soil clumps, bulldozer end-bit spill crumbs,
+            and ripper furrow dust trails. Allocates zero per-frame garbage and cleans up runtime textures cleanly.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksBladeAgent">
+            <summary>
+            Realistic bulldozer moldboard solver supporting straight-tilt and 6-DOF PAT blades.
+            Implements active blade barrier (<see cref="M:HydroCraft.Soil.SoilLayeredField.SupportBlade(System.Int32,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single)"/>), 3D tilted swept cutting,
+            compact rolling moldboard cushion inventory, continuous frontal dome &amp; twin side-berm building,
+            zero-bulge stationary resting, lift/reverse release, and 3D soil-hardness / track jack-up force feedback.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksBucketAgent">
+            <summary>
+            Realistic excavation bucket solver supporting both backhoe excavators and front wheel loaders.
+            Features swept cutting-edge &amp; tooth excavation, pocket reservation (<see cref="M:HydroCraft.Soil.SoilLayeredField.SupportBucket(System.Int32,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2)"/>),
+            3D Terzaghi bearing &amp; McKyes/Mohr-Coulomb soil hardness feedback (including track jack-up &amp; bedrock stops),
+            dynamic rigidbody mass/COM/inertia updates, angle-of-repose Beverloo orifice dumping, and live internal fill mesh.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksHaulBedAgent">
+            <summary>
+            Spatially accurate 2D cargo-grid haul container for dump truck beds, trailers, and quarry hoppers.
+            <para>
+            - Receives falling <see cref="T:HydroCraft.Soil.SoilMaterialParcel"/> packets at their exact local (X, Z) impact coordinates
+              and relaxes piles by material angle of repose;<br/>
+            - Continuously injects composite mass, shifted 3D center of mass, and parallel-axis inertia tensor into
+              the bed/carrier <see cref="T:UnityEngine.Rigidbody"/> (causing realistic suspension squat and eccentric tilt);<br/>
+            - When hydraulically tipped past <see cref="F:HydroCraft.Earthworks.EarthworksHaulBedAgent.slidingFrictionAngleDeg"/>, slides cargo toward the tailgate and
+              discharges mass-conserving ballistic streams via <see cref="T:HydroCraft.Earthworks.EarthworksPourStreamSystem"/>.
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksHaulBedAgent.ContainsWorldDropPoint(UnityEngine.Vector3)">
+            <summary>Returns true when a falling soil packet enters the open top catch envelope of this bed (in ANY local orientation).</summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksHaulBedAgent.TryReceiveParcelAt(UnityEngine.Vector3,HydroCraft.Soil.SoilMaterialParcel@)">
+            <summary>
+            Deposits a falling soil parcel at its exact local bed coordinates inside the bed, relaxes by angle of repose,
+            updates composite mass/COM/inertia, and returns accepted mass in kilograms.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksHaulBedAgent.StepBed(System.Single)">
+            <summary>Advances cargo relaxation, overfill spillage, and hydraulic tipping tailgate discharge.</summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksRipperAgent">
+            <summary>
+            Multi-shank heavy rear ripper / scarifier solver.
+            Sweeps each narrow shank tip through intact cohesive bank soil to fracture and swell strata in-place
+            (zero mass loss, lowers subsequent bulldozing/excavation resistance) while applying tearing &amp; bedrock feedback.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksToolStepResult">
+            <summary>
+            Snapshot of soil interaction metrics computed during a single physics step of an earthworks tool.
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksToolStepResult.carrierSupportWeightRatio">
+            <summary>Normalized upward ground-support force as a fraction of total carrier weight (carrierSupportForceY / (rigMassKg * g)).</summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksToolAgentBase">
+            <summary>
+            Shared base component for standalone or bridge-driven earthworks tools
+            (excavator/loader buckets, bulldozer blades, and multi-shank rippers).
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksToolAgentBase.ExternallyStepped">
+            <summary>
+            When true (set by an external bridge such as <c>MachineryEarthworksBridge</c>), the bridge invokes
+            <see cref="M:HydroCraft.Earthworks.EarthworksToolAgentBase.StepTool(System.Single)"/> directly inside its evaluation callback rather than letting <c>FixedUpdate</c> double-step.
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksToolAgentBase.IsPressingDownCommanded">
+            <summary>
+            Set by the machinery bridge when an upstream hydraulic actuator is actively commanded to push this tool downward
+            (separates intentional track jack-up pressing from level forward bulldozing shear cuts).
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksToolAgentBase.ForceFeedbackReferencePointWS">
+            <summary>World-space reference point used for Jacobian-transpose downward command detection (overridden by concrete tools).</summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksToolAgentBase.MaxJackUpTiltDegOverride">
+            <summary>Optional tool-specific ceiling (deg) on chassis jack-up tilt (&lt;= 0 defers to global EarthworksConfig).</summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksTelemetryHUD">
+            <summary>
+            Collapsible Chinese runtime HUD displaying live earthworks site metrics: active blades, buckets,
+            dump truck haul beds, airborne ballistic pour streams, soil composition, and one-click strict mass audit.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksBladeWaveVisual">
+            <summary>
+            Procedural rolling soil wave / berm mesh curved directly against the front face of a bulldozer moldboard.
+            Dynamically grows with carried windrow volume, shifts laterally toward the lower/tilted cutting side,
+            and scrolls surface clod detail vertically &amp; forward as the bulldozer advances.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksBladeWaveVisual.UpdateVisual(System.Single,System.Single,System.Single,UnityEngine.Color,System.Single)">
+            <param name="fillFraction">Carried rolling wedge volume normalized [0..1].</param>
+            <param name="lateralBias">Lateral shift [-1..+1]: negative biases mound left, positive biases mound right (follows blade tilt).</param>
+            <param name="forwardSpeedMs">Forward blade speed for clod rolling UV advection.</param>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksBucketFillVisual">
+            <summary>
+            Procedural dynamic organic heaped soil mound mesh fitted inside ANY excavator or wheel loader bucket interior.
+            <para>
+            Automatically derives an arbitrary-orientation orthonormal local basis <c>(axisU, axisUp, axisV)</c> from the
+            bucket's cutting edge width, attack axis, and opening axis (supporting all 24 FBX pivot orientations, not just ±Z/+Y).
+            Tapers along a natural angle-of-repose talus slope down to the open cutting lip with zero flat vertical box wall,
+            builds a rounded overflowing central crown with deterministic multi-frequency clod relief &amp; crevice ambient occlusion,
+            and tilts smoothly toward world gravity within the soil repose limit.
+            </para>
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.EarthworksHaulBedVisual">
+            <summary>
+            Live deformable 2D heightgrid mesh rendering uneven soil piles stacked inside ANY dump truck bed
+            or quarry hopper (supporting rear-tip, front-tip, left/right side-tip, and arbitrary FBX orientations).
+            </summary>
+        </member>
+    </members>
+</doc>

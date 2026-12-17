@@ -18,6 +18,14 @@
         <member name="M:HydroCraft.Machinery.HydraulicCylinderActuator.BakeInitialPose">
             <summary>Pose an authored revolute linkage before saving a scene. Joint drives remain relative to its saved rest pose.</summary>
         </member>
+        <member name="M:HydroCraft.Machinery.HydraulicCylinderActuator.SetExternalReactionLoad(System.Single,System.Boolean,System.Boolean)">
+            <summary>
+            Injects an external physical reaction torque (N·m, revolute) or force (N, prismatic) in joint-value space
+            for the next hydraulic step (e.g., soil cutting/bearing resistance or bedrock contact).
+            Sign matches +jointValue direction (&gt; 0 resists negative motion; &lt; 0 resists positive motion).
+            Automatically clears on the next step so disconnected tools never leave stale stalls.
+            </summary>
+        </member>
         <member name="P:HydroCraft.Machinery.HydraulicCylinderActuator.ExtensionProgress">
             <summary>Normalized stroke [0..1] in the +1 operator command direction (0 = stowed/retracted, 1 = fully extended).</summary>
         </member>
@@ -84,6 +92,16 @@
             Transmits physical soil cutting &amp; bulldozing resistance force back through the blade joints into the crawler chassis.
             </summary>
         </member>
+        <member name="T:HydroCraft.Machinery.DumpBedTool">
+            <summary>
+            Hydraulic tipping dump truck bed attachment describing the bed interior geometry, tailgate discharge lip,
+            gravity-hinged rear tailgate visual swing, and pairing with <see cref="T:HydroCraft.Machinery.BulkMaterialReceiver"/>.
+            Contains pure mechanical geometry only; deformable soil stacking and discharge belong to the earthworks backend.
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.DumpBedTool.TipAngleDeg">
+            <summary>Current downward discharge slope angle (degrees) of the bed floor along <see cref="P:HydroCraft.Machinery.DumpBedTool.LocalDischargeAxis"/>.</summary>
+        </member>
         <member name="T:HydroCraft.Machinery.ExcavatorBucketTool">
             <summary>
             Physical Excavator / Wheel Loader bucket attachment implementing <see cref="T:HydroCraft.Machinery.IEarthworksTool"/>.
@@ -91,7 +109,7 @@
             mass-conserving scooping (adding live payload mass to the bucket's <see cref="T:UnityEngine.Rigidbody"/>), and tilt-to-dump!
             </summary>
         </member>
-        <member name="M:HydroCraft.Machinery.ExcavatorBucketTool.ConfigureSoilGeometry(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Bounds,UnityEngine.Vector3,UnityEngine.Collider,UnityEngine.Transform[])">
+        <member name="M:HydroCraft.Machinery.ExcavatorBucketTool.ConfigureSoilGeometry(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Bounds,UnityEngine.Vector3,UnityEngine.Collider,UnityEngine.Transform[],System.Nullable{UnityEngine.Vector3})">
             <summary>Geometry contract for hollow tools. Independent of any external soil package.</summary>
         </member>
         <member name="T:HydroCraft.Machinery.ForkliftCarriageTool">
@@ -108,6 +126,13 @@
         </member>
         <member name="T:HydroCraft.Machinery.IMachineryAttachment">
             <summary>Pluggable work attachment contract mounted at the end of a hydraulic machinery arm.</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.RipperTool">
+            <summary>
+            Multi-shank heavy rear ripper / scarifier attachment implementing <see cref="T:HydroCraft.Machinery.IMachineryEarthworksPort"/>.
+            Fractures intact cohesive bank strata in-place when bound to a soil/earthworks backend and feeds realistic
+            tearing resistance back through the ripper joints into the crawler chassis.
+            </summary>
         </member>
         <member name="T:HydroCraft.Machinery.MachineryControlInput">
             <summary>
@@ -346,6 +371,12 @@
             (e.g. a stick base pin and a <see cref="P:HydroCraft.Machinery.VisualFourBarLinkage.KnucklePinTransform"/>).
             </summary>
         </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.AddVisualTelescopicCylinder(System.String,UnityEngine.Transform,UnityEngine.Vector3,UnityEngine.Transform,UnityEngine.Vector3,System.Int32,System.Single,System.Single)">
+            <summary>
+            Creates a standalone multi-stage nested <see cref="T:HydroCraft.Machinery.VisualTelescopicCylinderLink"/> (outer painted barrel +
+            progressive chrome telescopic sleeves) guaranteed to remain strictly inside <c>[baseLocalPos, rodLocalPos]</c>.
+            </summary>
+        </member>
         <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildPhysicalOutriggers(UnityEngine.GameObject,UnityEngine.Rigidbody,UnityEngine.Vector3[],System.Single,System.Single)">
             <summary>Builds 4 true multi-body collision hydraulic outriggers (horizontal box beams + telescoping vertical jacks + steel pads).</summary>
         </member>
@@ -376,6 +407,12 @@
         </member>
         <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.CreateBulkMaterialHopper(System.String,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Color,UnityEngine.Color,System.Single)">
             <summary>Creates a bulk material receiving hopper / concrete pour foundation implementing <see cref="T:HydroCraft.Machinery.IBulkMaterialReceiver"/>.</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.MachineryProceduralFactory.BuildDumpBedAssembly(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Vector3,UnityEngine.Color,HydroCraft.Machinery.DumpBedTool@,HydroCraft.Machinery.BulkMaterialReceiver@)">
+            <summary>
+            Builds a rear-hinged physical hydraulic tipping dump bed with hollow steel walls, gravity-hinged tailgate,
+            twin telescopic hoist cylinders, <see cref="T:HydroCraft.Machinery.BulkMaterialReceiver"/>, and <see cref="T:HydroCraft.Machinery.DumpBedTool"/>.
+            </summary>
         </member>
         <member name="T:HydroCraft.Machinery.LoadMomentIndicator">
             <summary>
@@ -521,6 +558,14 @@
             or N instances anywhere on your rig hierarchy — including pointing at a <see cref="T:HydroCraft.Machinery.VisualFourBarLinkage"/> knuckle pin
             (such as an excavator bucket H-link / dogbone mechanism) or artist-imported FBX meshes with arbitrary local aim axes!
             </para>
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.VisualTelescopicCylinderLink">
+            <summary>
+            Standalone, zero-coupling multi-stage nested telescopic hydraulic cylinder aligner
+            (for dump truck front/underbody hoists, multi-stage crane booms, and heavy lifting jacks).
+            Mathematically guarantees every telescoping stage remains strictly bounded inside
+            <c>[baseAnchor, rodAnchor]</c> with zero overshoot clipping and continuous stage overlap across any stroke.
             </summary>
         </member>
     </members>

@@ -1,14 +1,14 @@
 {
   "name": "com.hydrocraft.landcraft.watercraft",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "HydroCraft Bridge: Landcraft + Watercraft",
   "description": "Optional precompiled bridge enabling amphibious Landcraft-to-Watercraft conversion and editor upgrade utilities.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.landcraft": "1.1.0",
-    "com.hydrocraft.water": "1.1.0",
-    "com.hydrocraft.watercraft": "1.1.0",
-    "com.hydrocraft.landcraft.water": "1.1.0"
+    "com.hydrocraft.landcraft": "1.2.0",
+    "com.hydrocraft.water": "1.2.0",
+    "com.hydrocraft.watercraft": "1.2.0",
+    "com.hydrocraft.landcraft.water": "1.2.0"
   },
   "keywords": [
     "hydrocraft",

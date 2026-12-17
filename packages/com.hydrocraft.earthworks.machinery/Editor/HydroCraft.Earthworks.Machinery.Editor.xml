@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Earthworks.Machinery.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Earthworks.Machinery.Editor.EarthworksMachineryIntegrationTest">
+            <summary>
+            End-to-end physics integration tests validating the zero-coupling bridge between
+            <c>com.hydrocraft.earthworks</c>, <c>com.hydrocraft.machinery</c>, <c>com.hydrocraft.landcraft</c>,
+            and <c>com.hydrocraft.soil</c>.
+            </summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.Machinery.Editor.EarthworksSiteDemoBuilder">
+            <summary>
+            One-click generator creating a full standalone multi-stratum Earthworks Joint Operations Demo Scene
+            featuring Heavy Bulldozer (Blade + Ripper), Tracked Excavator, 6x6 Hydraulic Dump Truck, and Wheel Loader
+            operating on both stratified Mesh soil and native Unity Terrain soil.
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

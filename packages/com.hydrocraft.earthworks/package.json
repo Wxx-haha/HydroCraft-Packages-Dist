@@ -1,0 +1,31 @@
+{
+  "name": "com.hydrocraft.earthworks",
+  "version": "1.2.0",
+  "displayName": "HydroCraft Earthworks",
+  "description": "Realistic mass-conserving excavation, bulldozing with rolling windrows and tilt side-casting, ripping, ballistic soil pouring, and dump-truck loading/hauling/tipping on top of HydroCraft Deformable Soil, with an optional zero-coupling bridge for HydroCraft Machinery.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.hydrocraft.soil": "1.2.0",
+    "com.unity.render-pipelines.universal": "17.0.0"
+  },
+  "keywords": [
+    "earthworks",
+    "excavation",
+    "bulldozing",
+    "dump-truck",
+    "soil",
+    "terrain",
+    "simulation",
+    "physics"
+  ],
+  "author": {
+    "name": "HydroCraft"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git",
+    "directory": "packages/com.hydrocraft.earthworks"
+  },
+  "documentationUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.earthworks/README.md",
+  "changelogUrl": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist/blob/main/packages/com.hydrocraft.earthworks/CHANGELOG.md"
+}

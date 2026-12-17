@@ -39,5 +39,8 @@
         <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreateArticulatedWheelLoader(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
             <summary>Archetype 6 (Overall #7): True 2-Body Center-Pivot Articulated Hydraulic Wheel Loader!</summary>
         </member>
+        <member name="M:HydroCraft.Machinery.LandcraftMachineryFactory.CreateHeavyDumpTruck(UnityEngine.Vector3,UnityEngine.Quaternion,System.Int32)">
+            <summary>Archetype 7: Heavy 6x6 Hydraulic Tipping Dump Truck (14 m³ bed, tandem heavy rear suspension, twin hoist cylinders).</summary>
+        </member>
     </members>
 </doc>

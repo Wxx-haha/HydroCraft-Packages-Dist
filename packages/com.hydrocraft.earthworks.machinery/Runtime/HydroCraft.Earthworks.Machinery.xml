@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Earthworks.Machinery</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Earthworks.Machinery.MachineryEarthworksBridge">
+            <summary>
+            Zero-coupling runtime bridge connecting <c>com.hydrocraft.machinery</c> attachments
+            (<see cref="T:HydroCraft.Machinery.ExcavatorBucketTool"/>, <see cref="T:HydroCraft.Machinery.DozerBladeTool"/>, <see cref="T:HydroCraft.Machinery.RipperTool"/>,
+            <see cref="T:HydroCraft.Machinery.DumpBedTool"/>, and <see cref="T:HydroCraft.Machinery.BulkMaterialReceiver"/>) to <c>com.hydrocraft.earthworks</c>.
+            <para>
+            Binds per-tool via <see cref="M:HydroCraft.Machinery.IMachineryEarthworksPort.TryBindSoilBackend(HydroCraft.Machinery.ISoilInteractionBackend)"/> and
+            <see cref="M:HydroCraft.Machinery.BulkMaterialReceiver.TryBindExternalPayload(HydroCraft.Machinery.IExternalBulkPayloadOwner)"/> so <c>com.hydrocraft.earthworks</c> is the sole
+            authoritative owner of soil payload mass, shifted COM, inertia tensor, and ground conservation, while projecting
+            3D soil bearing/cutting forces via Jacobian transpose onto the upstream <see cref="T:HydroCraft.Machinery.HydraulicCylinderActuator"/>
+            chain and applying overdamped unilateral track jack-up &amp; plowing drag onto the carrier chassis.
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.Machinery.MachineryEarthworksBridge.RebindAll">
+            <summary>Scans target scope and binds all compatible Machinery earthworks ports and bulk receivers.</summary>
+        </member>
+        <member name="T:HydroCraft.Earthworks.Machinery.MachineryEarthworksRigBinder">
+            <summary>
+            Optional per-rig override component placed on any <c>MachineryRig</c> root to customize
+            earthworks tuning (blade wedge capacity, side-casting sensitivity, bucket pour rate, dump bed sliding angle,
+            max track jack-up tilt, legacy fill visual hiding, or loose-soil material override) discovered automatically
+            by <see cref="T:HydroCraft.Earthworks.Machinery.MachineryEarthworksBridge"/>.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -5,6 +5,15 @@ All notable changes to `com.hydrocraft.soil` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- `TerrainExcavationPatch` (pure Runtime) + `TerrainExcavationPatchEditor` (one-click baker & `Tools/HydroCraft Soil/Create Excavation Patch On Selected Terrain` menu): embeds high-resolution multi-stratum `MeshSoilSurface` dig zones seamlessly inside any Unity Terrain using non-destructive ref-counted `TerrainData.SetHoles` cutouts and 100% lossless restore on Play Mode exit.
+- `DeformableSoilSurface.SupportsEarthworksExcavation` & `OverlapPriority` routing, `TerrainSoilSurface.wheelPhysicsOnly` zero-stall vehicle interaction mode, and `MeshSoilSurface` world-bounds Terrain sub-region sampling with anti-Z-fighting collar blending.
+- Multi-stratum `SoilLayeredField` blade pushing, bucket pocket reservation, ripper loosening with swell heave, and `SoilMaterialProfile.excavationHardness` 3D soil resistance parameters.
+- Adaptive steel-track contact footprint length scaling from wheel radius in `SoilVehicleSurface`.
+- Expanded Soil Core + Integration automated test suite to 21 tests.
+
 ## [1.1.0] - 2026-12-16
 
 ### Changed

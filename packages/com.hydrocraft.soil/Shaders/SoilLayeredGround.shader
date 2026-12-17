@@ -45,9 +45,11 @@ Shader "HydroCraft/Layered Soil"
                 p=clamp(p,int2(0,0),(int2)_SoilGrid.xy-1);
                 return (p.y*(int)_SoilGrid.x+p.x)*_SoilStride;
             }
-            float3 columnColor(int index,float height)
+            float3 columnColor(int index,float height,bool fastTop)
             {
                 int count=(int)_SoilColumns[index].y;
+                if(count<=0) return _RockColor.rgb;
+                if(fastTop) return _SoilColumns[index+count].rgb;
                 float3 color=_RockColor.rgb;
                 for(int l=1;l<=count;l++)
                 {
@@ -63,29 +65,64 @@ Shader "HydroCraft/Layered Soil"
                 return lerp(lerp(hash(float3(i,0)),hash(float3(i+float2(1,0),0)),f.x),
                     lerp(hash(float3(i+float2(0,1),0)),hash(float3(i+1,0)),f.x),f.y);
             }
-            float noise3(float3 p)
+            float4 noise3Grad(float3 p)
             {
-                float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);
-                return lerp(
-                    lerp(lerp(hash(i),hash(i+float3(1,0,0)),f.x),lerp(hash(i+float3(0,1,0)),hash(i+float3(1,1,0)),f.x),f.y),
-                    lerp(lerp(hash(i+float3(0,0,1)),hash(i+float3(1,0,1)),f.x),lerp(hash(i+float3(0,1,1)),hash(i+float3(1,1,1)),f.x),f.y),
-                    f.z);
+                float3 i=floor(p);
+                float3 f=frac(p);
+                float3 u=f*f*f*(f*(f*6.0-15.0)+10.0);
+                float3 du=30.0*f*f*(f*(f-2.0)+1.0);
+                float a=hash(i);
+                float b=hash(i+float3(1,0,0));
+                float c=hash(i+float3(0,1,0));
+                float d=hash(i+float3(1,1,0));
+                float e=hash(i+float3(0,0,1));
+                float f1=hash(i+float3(1,0,1));
+                float g=hash(i+float3(0,1,1));
+                float h=hash(i+float3(1,1,1));
+                float k0=a;
+                float k1=b-a;
+                float k2=c-a;
+                float k3=e-a;
+                float k4=a-b-c+d;
+                float k5=a-c-e+g;
+                float k6=a-b-e+f1;
+                float k7=-a+b+c-d+e-f1-g+h;
+                float val=k0+k1*u.x+k2*u.y+k3*u.z+k4*u.x*u.y+k5*u.y*u.z+k6*u.z*u.x+k7*u.x*u.y*u.z;
+                float3 grad=du*float3(
+                    k1+k4*u.y+k6*u.z+k7*u.y*u.z,
+                    k2+k5*u.z+k4*u.x+k7*u.z*u.x,
+                    k3+k6*u.x+k5*u.y+k7*u.x*u.y);
+                return float4(val,grad);
             }
-            float relief(float3 p)
+            const float RELIEF_DEPTH=.085;
+            float3 reliefNormal(float3 n,float3 p,float strength,float camDist,out float height)
             {
-                p*=_DetailScale;
-                return noise3(p*2.3)*.50+noise3(p*6.7)*.26+noise3(p*18.0)*.15+noise3(p*52.0)*.09;
-            }
-            const float RELIEF_DEPTH=.11;
-            float3 reliefNormal(float3 n,float3 p,float strength,out float height)
-            {
-                float3 up=abs(n.z)<.99?float3(0,0,1):float3(1,0,0);
-                float3 t=normalize(cross(n,up)),b=cross(n,t);
-                const float e=.0025;
-                float h1=relief(p+t*e),h2=relief(p-t*e),h3=relief(p+b*e),h4=relief(p-b*e);
-                height=(h1+h2+h3+h4)*.25;
-                float2 d=float2(h1-h2,h3-h4)/(2*e);
-                return normalize(n-(t*d.x+b*d.y)*(strength*RELIEF_DEPTH));
+                float3 ps=p*_DetailScale;
+                float4 n1=noise3Grad(ps*2.3);
+                float val=n1.x*.54;
+                float3 grad=n1.yzw*(.54*2.3);
+                float normWeight=.54;
+                float midFade=saturate(1.0-(camDist-22.0)/18.0);
+                if(midFade>.01)
+                {
+                    float4 n2=noise3Grad(ps*7.2);
+                    float w2=.28*midFade;
+                    val+=n2.x*w2;
+                    grad+=n2.yzw*(w2*7.2);
+                    normWeight+=w2;
+                }
+                float fineFade=saturate(1.0-(camDist-9.0)/12.0);
+                if(fineFade>.01)
+                {
+                    float4 n3=noise3Grad(ps*21.0);
+                    float w3=.18*fineFade;
+                    val+=n3.x*w3;
+                    grad+=n3.yzw*(w3*21.0);
+                    normWeight+=w3;
+                }
+                height=val/max(normWeight,.001);
+                float3 gradTangent=grad-n*dot(grad,n);
+                return normalize(n-gradTangent*(strength*RELIEF_DEPTH*_DetailScale));
             }
             half4 frag(V v):SV_Target
             {
@@ -93,6 +130,7 @@ Shader "HydroCraft/Layered Soil"
                 float3 color=_BaseColor.rgb;
                 float disturbed=0;
                 float cavity=0;
+                float camDist=length(_WorldSpaceCameraPos-v.world);
                 if(_SoilReady!=0)
                 {
                     float2 uv=(v.world.xz-_SoilOrigin.xz)/_SoilGrid.zw;
@@ -100,30 +138,46 @@ Shader "HydroCraft/Layered Soil"
                     int indices[4]={column(p),column(p+int2(1,0)),column(p+int2(0,1)),column(p+int2(1,1))};
                     float2 f=frac(uv);
                     float weights[4]={(1-f.x)*(1-f.y),f.x*(1-f.y),(1-f.x)*f.y,f.x*f.y};
-                    float section=v.world.y+(noise(v.world.xz*5.3+v.world.y*3.1)-.5)*.26
-                        +(noise(v.world.xz*19.0+v.world.y*7.0)-.5)*.04;
-                    float3 sum=0;float total=0;
-                    for(int k=0;k<4;k++)
+                    float h0=_SoilColumns[indices[0]].x, h1=_SoilColumns[indices[1]].x;
+                    float h2=_SoilColumns[indices[2]].x, h3=_SoilColumns[indices[3]].x;
+                    disturbed=_SoilColumns[indices[0]].w*weights[0]+_SoilColumns[indices[1]].w*weights[1]
+                        +_SoilColumns[indices[2]].w*weights[2]+_SoilColumns[indices[3]].w*weights[3];
+                    float maxColH=max(max(h0,h1),max(h2,h3));
+                    bool nearFlatTop=(disturbed<.01)&&(abs(n.y)>.985)&&((maxColH-v.world.y)<.03);
+                    if(nearFlatTop)
                     {
-                        float w=weights[k]*max(.001,saturate((_SoilColumns[indices[k]].x-v.world.y)*20+.6));
-                        sum+=columnColor(indices[k],section)*w;total+=w;
-                        disturbed+=_SoilColumns[indices[k]].w*weights[k];
+                        color=columnColor(indices[0],v.world.y,true)*weights[0]
+                            +columnColor(indices[1],v.world.y,true)*weights[1]
+                            +columnColor(indices[2],v.world.y,true)*weights[2]
+                            +columnColor(indices[3],v.world.y,true)*weights[3];
                     }
-                    color=sum/max(total,.00001);
-                    float around=(_SoilColumns[column(p+int2(3,0))].x+_SoilColumns[column(p+int2(-3,0))].x
-                        +_SoilColumns[column(p+int2(0,3))].x+_SoilColumns[column(p+int2(0,-3))].x)*.125
-                        +(_SoilColumns[column(p+int2(7,0))].x+_SoilColumns[column(p+int2(-7,0))].x
-                        +_SoilColumns[column(p+int2(0,7))].x+_SoilColumns[column(p+int2(0,-7))].x)*.125;
-                    cavity=saturate((around-v.world.y)*2.6)*_PitShade;
+                    else
+                    {
+                        float section=v.world.y+(noise(v.world.xz*5.3+v.world.y*3.1)-.5)*.26;
+                        float colH[4]={h0,h1,h2,h3};
+                        float3 sum=0;float total=0;
+                        [unroll]
+                        for(int k=0;k<4;k++)
+                        {
+                            float w=weights[k]*max(.001,saturate((colH[k]-v.world.y)*20+.6));
+                            sum+=columnColor(indices[k],section,false)*w;total+=w;
+                        }
+                        color=sum/max(total,.00001);
+                    }
+                    if(_PitShade>.001 && (disturbed>.01 || abs(n.y)<.99))
+                    {
+                        float around=(_SoilColumns[column(p+int2(4,0))].x+_SoilColumns[column(p+int2(-4,0))].x
+                            +_SoilColumns[column(p+int2(0,4))].x+_SoilColumns[column(p+int2(0,-4))].x)*.25;
+                        cavity=saturate((around-v.world.y)*2.6)*_PitShade;
+                    }
                 }
                 float loose=saturate(disturbed);
                 float reliefHeight;
-                n=reliefNormal(n,v.world,lerp(.55,1.55,loose)*_DetailStrength,reliefHeight);
-                color*=lerp(.66,1.26,smoothstep(.28,.72,reliefHeight));
+                n=reliefNormal(n,v.world,lerp(.55,1.55,loose)*_DetailStrength,camDist,reliefHeight);
+                color*=lerp(.68,1.24,smoothstep(.28,.72,reliefHeight));
                 float grain=hash(floor(v.world*55));
                 float patches=noise(v.world.xz*3.8+v.world.y*.7);
-                float coarse=noise(v.world.xz*.7);
-                color*=lerp(.74+grain*.14+patches*.18+coarse*.14,.62+grain*.26+patches*.26+coarse*.20,loose);
+                color*=lerp(.78+grain*.12+patches*.22,.65+grain*.24+patches*.30,loose);
                 color*=1-cavity*.20;
                 Light light=GetMainLight(TransformWorldToShadowCoord(v.world));
                 float diffuse=saturate(dot(n,light.direction));

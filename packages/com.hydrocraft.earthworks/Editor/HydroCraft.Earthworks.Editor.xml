@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HydroCraft.Earthworks.Editor</name>
+    </assembly>
+    <members>
+        <member name="T:HydroCraft.Earthworks.Editor.EarthworksSelfTest">
+            <summary>
+            Standalone core automated test suite for <c>com.hydrocraft.earthworks</c> (zero dependency on Machinery/Landcraft).
+            Covers parcel inventory, McKyes cutting mechanics, layered ripper loosening, bucket excavation &amp; ballistic pouring
+            across Layered Mesh / Single-Layer Mesh / Unity Terrain, bulldozer rolling windrows &amp; tilted side-casting,
+            and 2D dump truck bed eccentric loading &amp; hydraulic tipping discharge with strict mass conservation audits.
+            </summary>
+        </member>
+        <member name="T:UnitySourceGeneratedAssemblyMonoScriptTypes_v1.MonoScriptData">
+            <summary>
+            Data is UTF-8 encoded strings
+            </summary>
+        </member>
+    </members>
+</doc>

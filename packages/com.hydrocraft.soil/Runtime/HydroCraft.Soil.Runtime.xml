@@ -4,8 +4,20 @@
         <name>HydroCraft.Soil.Runtime</name>
     </assembly>
     <members>
+        <member name="P:HydroCraft.Soil.DeformableSoilSurface.SupportsEarthworksExcavation">
+            <summary>True when this surface supports high-frequency real-time earthworks excavation and bulldozing.</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.DeformableSoilSurface.OverlapPriority">
+            <summary>Overlap resolution priority when multiple surfaces cover the same XZ coordinate (embedded Mesh patches override base Terrain).</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.DeformableSoilSurface.FindSurfaceAt(UnityEngine.Vector3,HydroCraft.Soil.DeformableSoilSurface@)">
+            <summary>Fast surface lookup without computing 4-tap surface normals or auxiliary fields.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.DeformableSoilSurface.FindSurfaceAt(UnityEngine.Vector3,HydroCraft.Soil.DeformableSoilSurface@,System.Boolean)">
+            <summary>Fast surface lookup with optional filtering for earthworks-capable surfaces and overlap priority resolution.</summary>
+        </member>
         <member name="T:HydroCraft.Soil.MeshSoilSurface">
-            <summary>Chunked deformable ground. Only touched chunks rebuild normals and collision meshes.</summary>
+            <summary>Chunked deformable ground. Only touched chunks rebuild normals and budgeted collision meshes.</summary>
         </member>
         <member name="T:HydroCraft.Soil.SoilEditorHooks">
             <summary>
@@ -29,6 +41,15 @@
         <member name="M:HydroCraft.Soil.SoilHeightfield.DepositCapacity(UnityEngine.Vector2,System.Single,HydroCraft.Soil.SoilMaterialProfile)">
             <summary>Deposits only up to available capacity. Caller keeps unaccepted material.</summary>
         </member>
+        <member name="M:HydroCraft.Soil.SoilHeightfield.ExcavateSegment(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,System.Single,HydroCraft.Soil.SoilMaterialProfile,System.Single)">
+            <summary>Swept cutting-edge excavation for single-layer heightfields (supports arbitrary blade/bucket yaw &amp; tilt).</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilHeightfield.DepositWindrow(UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single,HydroCraft.Soil.SoilMaterialProfile)">
+            <summary>Full-width blade windrow deposition for single-layer heightfields.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilHeightfield.RipSegment(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,HydroCraft.Soil.SoilMaterialProfile)">
+            <summary>Single-layer ripper furrow: resets compaction, maximizes disturbance, and creates slight side heave.</summary>
+        </member>
         <member name="T:HydroCraft.Soil.SoilLayeredField">
             <summary>Bounded column stacks sharing the existing heightfield. No independent ground geometry or mass copy.</summary>
         </member>
@@ -39,16 +60,29 @@
             <summary>A moving blade supports the loose berm in front of it. Contacts expire unless renewed.</summary>
         </member>
         <member name="M:HydroCraft.Soil.SoilLayeredField.DepositWindrow(UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,HydroCraft.Soil.SoilMaterialParcel@)">
-            <summary>Conservative deposition along the complete blade, with a repose-limited forward apron.
-            Solves one common fill level instead of repeatedly growing a cone at the blade centre.</summary>
+            <summary>Conservative deposition along the complete blade with a smooth rounded dome crest ahead of the
+            cutting line and natural lateral spread, avoiding sharp sawtooth ridges at ahead = 0.</summary>
         </member>
-        <member name="M:HydroCraft.Soil.SoilLayeredField.AdvanceWindrow(UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single)">
-            <summary>Move already loosened material with the advancing blade. Upwind traversal prevents
-            a cell's newly received mass being transported repeatedly in the same step. Bank layers stay intact.</summary>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.AdvanceWindrow(UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Single,System.Single)">
+            <summary>Advances loosened soil ahead of a moving blade with natural lateral fan-out (diverging sideways
+            toward both end-bits or biased toward the lower tilted edge) using 4-quadrant downstream-first traversal
+            and a pre-step loose-mass budget so no column can ever cascade or snowball into a single-cell spire.</summary>
         </member>
         <member name="M:HydroCraft.Soil.SoilLayeredField.SupportBucket(System.Int32,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2,UnityEngine.Vector2)">
             <summary>Reserve the projected floor of an embedded bucket. Its steel and cargo displace
             loose soil, so deposition and avalanching cannot refill that same occupied pocket.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.RefreshColorCache">
+            <summary>Refreshes cached linear/gamma material colors once per GPU upload batch.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.SampleColumnMechanics(UnityEngine.Vector2,System.Single@,System.Single@,System.Single@,System.Single@,HydroCraft.Soil.SoilMaterialProfile@)">
+            <summary>Inspects column mechanics at local XZ point for cutting solvers (distinguishes loose vs intact bank &amp; bedrock).</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilLayeredField.RipSegment(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Single,HydroCraft.Soil.SoilMaterialProfile@,System.Single@)">
+            <summary>
+            Fractures intact cohesive bank strata in-place along a swept ripper shank tip into loose, swelled soil
+            while strictly conserving column mass (<see cref="P:HydroCraft.Soil.SoilLayeredField.CurrentMassKg"/> unchanged).
+            </summary>
         </member>
         <member name="M:HydroCraft.Soil.SoilLayeredField.Excavate(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Collections.Generic.List{HydroCraft.Soil.SoilMaterialParcel},System.Single,System.Boolean)">
             <summary>Sample a rotating/sweeping edge. Capacity is loose volume, not bank volume.</summary>
@@ -57,7 +91,7 @@
             <summary>GPU cross section data: header (surface height, count, floor), followed by RGB + each layer's top.</summary>
         </member>
         <member name="T:HydroCraft.Soil.SoilLayeredSurface">
-            <summary>Optional stratigraphy, shared by Mesh and native Terrain. Uploads only changed columns.</summary>
+            <summary>Optional stratigraphy, shared by Mesh and native Terrain. Uploads only changed tiles.</summary>
         </member>
         <member name="M:HydroCraft.Soil.SoilMaterialProfile.SetPreset(HydroCraft.Soil.SoilKind)">
             <summary>Demonstration parameters, not laboratory-calibrated engineering data.</summary>
@@ -67,6 +101,41 @@
         </member>
         <member name="T:HydroCraft.Soil.SoilMaterialParcel">
             <summary>Mass is authoritative. Loose volume changes with material density; identity survives every transfer.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.TerrainExcavationPatch">
+            <summary>
+            Industry-standard hybrid earthworks connector that seamlessly embeds a high-resolution chunked
+            <see cref="T:HydroCraft.Soil.MeshSoilSurface"/> work site inside a large native Unity <see cref="T:UnityEngine.Terrain"/>.
+            <para>
+            At edit/bake time, aligns the <see cref="T:HydroCraft.Soil.MeshSoilSurface"/> vertices millimeter-flush to the exact
+            sub-region elevation of <see cref="F:HydroCraft.Soil.TerrainExcavationPatch.targetTerrain"/>. At runtime (Play Mode), punches a clean inset hole
+            in a non-destructive clone of the target Terrain via Unity's native <c>TerrainData.SetHoles</c> so heavy
+            machinery can excavate deep multi-stratum pits at 85+ FPS with zero <c>TerrainCollider</c> stalls, while
+            preserving the surrounding large Unity Terrain intact and restoring original TerrainData cleanly on exit.
+            </para>
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Soil.TerrainExcavationPatch.ApplyConfigurationToMeshSurface">
+            <summary>
+            Synchronizes the sibling <see cref="T:HydroCraft.Soil.MeshSoilSurface"/> dimensions, world-bounds Terrain sampling,
+            and overlap collar bias to match <see cref="F:HydroCraft.Soil.TerrainExcavationPatch.targetTerrain"/> seamlessly.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Soil.TerrainExcavationPatch.PunchTerrainHolesNow">
+            <summary>
+            Punches the interior hole cutout on a non-destructive runtime clone of <see cref="F:HydroCraft.Soil.TerrainExcavationPatch.targetTerrain"/>.
+            Safe to call in Play Mode or automated tests; never mutates the authored TerrainData asset on disk.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Soil.TerrainExcavationPatch.RestoreTerrainHolesNow">
+            <summary>Restores the punched hole cells and releases any owned runtime TerrainData clone.</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.TerrainSoilSurface.GetOrCreateWorkingTerrainData">
+            <summary>
+            Returns (creating on demand if needed) this Terrain's non-destructive runtime <see cref="T:UnityEngine.TerrainData"/> clone,
+            allowing companion components such as <see cref="T:HydroCraft.Soil.TerrainExcavationPatch"/> to punch runtime holes safely without
+            overwriting or mutating the authored TerrainData asset on disk.
+            </summary>
         </member>
     </members>
 </doc>

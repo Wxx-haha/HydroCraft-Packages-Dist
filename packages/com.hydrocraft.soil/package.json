@@ -1,6 +1,6 @@
 {
   "name": "com.hydrocraft.soil",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "HydroCraft Deformable Soil",
   "description": "Persistent heightfield ruts, compaction and berms on mesh and Unity Terrain, with optional HydroCraft vehicle, machinery and water bridges.",
   "unity": "6000.0",

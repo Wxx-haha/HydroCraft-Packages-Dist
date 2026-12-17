@@ -1,14 +1,14 @@
 {
   "name": "com.hydrocraft.soil.puddles",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "HydroCraft Bridge: Soil + Puddles",
   "description": "Optional precompiled bridge enabling dynamic puddles, muddy water splash sheets, and underwater rut interactions.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.soil": "1.1.0",
-    "com.hydrocraft.landcraft": "1.1.0",
-    "com.hydrocraft.water": "1.1.0",
-    "com.hydrocraft.landcraft.water": "1.1.0"
+    "com.hydrocraft.soil": "1.2.0",
+    "com.hydrocraft.landcraft": "1.2.0",
+    "com.hydrocraft.water": "1.2.0",
+    "com.hydrocraft.landcraft.water": "1.2.0"
   },
   "keywords": [
     "hydrocraft",
