@@ -1,6 +1,6 @@
-# HydroCraft Unity 6 SDK — Precompiled UPM Distribution
+# HydroCraft Unity 6 SDK — Precompiled UPM Distribution (GitHub 官方独立分发源)
 
-本仓库为 **HydroCraft 物理仿真套件（Unity 6 / URP 17）** 的**预编译二进制 UPM 分发仓库**（同步发布至 GitHub 与 Gitee 镜像）。  
+本仓库为 **HydroCraft 物理仿真套件（Unity 6 / URP 17）** 的**预编译二进制 UPM 分发仓库**（GitHub 官方独立分发源，各包 `package.json` 内的文档与更新日志链接均原生指向本仓库）。  
 所有 C# 核心与桥接逻辑均以优化混淆后的预编译 .dll（附带完整 .xml 接口智能提示文档）形式分发，可直接通过 Unity Package Manager 拉取集成，无需编译源码。
 
 > **开发与 API 文档入口（强烈推荐先读）**：
@@ -42,7 +42,7 @@
 
 ## 三、快速安装（推荐编辑 `Packages/manifest.json`）
 
-### 方式 1：GitHub 官方源
+### GitHub 官方源
 
 #### 仅安装 6 个核心包
 
@@ -84,7 +84,7 @@
 }
 ```
 
-### 方式 2：Gitee 国内镜像源
+### Gitee 国内镜像源
 
 #### 仅安装 6 个核心包
 
