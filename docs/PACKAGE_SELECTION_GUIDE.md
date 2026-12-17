@@ -170,35 +170,24 @@ flowchart BT
 
 ---
 
-## 五、通过阿里云云效 Scoped Registry 接入（支持 Version History、一键升级与自动依赖解析）
+## 五、通过公共 Scoped Registry 零鉴权接入（推荐：支持 Version History、一键升级与自动依赖解析）
 
-如果希望像官方包一样在 Unity Package Manager 内查看完整 **Version History**、点击 **Update** 一键升级/降级，并且安装桥接包时**自动拉取全部前置包**（无需手写长串 Git URL），请使用 Scoped Registry 方式。
+所有闭源包均发布至公共 npm Registry 并实时同步至国内 `npmmirror.com` 镜像，**任何新设备都无需配置 `.upmconfig.toml`、无需密码或代理**，只需在 Unity 中配一次 `Scoped Registries` 即可获得完整的 **Version History**、一键 **Update** 与自动依赖解析：
 
-> **跨设备导入必读**：由于云效私有源默认开启身份校验（未携带凭证会返回 `401 Unauthorized`），在**其他电脑**上导入时，仅配置 Unity 项目的 `Scoped Registries` **不够**，还必须在该电脑用户目录放置一次 `.upmconfig.toml`（每台电脑配一次后，本机所有 Unity 项目通用；外部设备请务必使用**只读凭证**）。
+### 1. 在 Unity 中配置 Scoped Registry（二选一）
 
-### 1. 本机配置私有源鉴权（`%USERPROFILE%\.upmconfig.toml`，每台设备仅需一次）
-
-在 Windows 用户目录 `C:\Users\<你的用户名>\.upmconfig.toml` 中写入只读（或个人）云效凭证（注意 URL 末尾不带 `/`，且必须设置 `alwaysAuth = true`）：
-
-```toml
-[npmAuth."https://wxxhaha-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/npm-registry"]
-_auth = "<Base64(用户名:密码) 或换用 token = \"<_authToken>\">"
-email = "your-email@example.com"
-alwaysAuth = true
-```
-
-*(维护者可直接运行源码仓内的 `.\scripts\setup-upm-registry.ps1` 自动生成 `.npmrc` 与 `.upmconfig.toml`。)*
-
-### 2. 在项目 `Packages/manifest.json` 中注册 Scoped Registry
-
-配置后只需按 SemVer 版本号声明业务包（例如只写一个 `com.hydrocraft.earthworks.machinery`，UPM 会自动拉齐 `earthworks`、`soil`、`machinery`、`landcraft` 等全部前置依赖）：
+- **图形界面**：打开 **Edit > Project Settings > Package Manager > Scoped Registries** 点 `+` 新增：
+  - **Name**：`HydroCraft Registry`
+  - **URL**：`https://registry.npmmirror.com`（国内推荐免代理高速同步；海外可用 `https://registry.npmjs.org`）
+  - **Scope(s)**：`com.hydrocraft`
+- **或直接编辑 `Packages/manifest.json`**（只写一个桥接包即可自动拉齐全部前置核心包与桥接包）：
 
 ```json
 {
   "scopedRegistries": [
     {
       "name": "HydroCraft Registry",
-      "url": "https://wxxhaha-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/npm-registry",
+      "url": "https://registry.npmmirror.com",
       "scopes": [
         "com.hydrocraft"
       ]
@@ -210,4 +199,6 @@ alwaysAuth = true
 }
 ```
 
-> 修改 `.upmconfig.toml` 后请**完全重启 Unity Editor** 生效。
+### 2. 在 Package Manager 中安装与升级
+
+打开 **Window > Package Manager** → 点左上角 **`+` > Add package by name...** 输入任意包名（如 `com.hydrocraft.water`、`com.hydrocraft.earthworks.machinery`），安装后即可在右侧展开完整 **Version History** 并一键升级/降级。
