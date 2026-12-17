@@ -42,7 +42,68 @@
 
 ## 三、快速安装（推荐编辑 `Packages/manifest.json`）
 
-### GitHub 官方源
+### 方式 1（推荐）：阿里云云效 Scoped Registry（支持 `Version History`、一键升级与自动依赖解析）
+
+> **跨设备导入须知**：本私有源开启了身份鉴权（未鉴权访问返回 `401`）。在**每台新电脑**上首次使用时，必须同时完成 **第 1 步（本机鉴权文件，每台设备配一次即可）** 与 **第 2 步（项目 Scoped Registry 配置）**，仅配 Unity 里的 Scoped Registries 会报 `401 Unauthorized`。
+
+#### 第 1 步：在目标电脑配置本机凭证 `.upmconfig.toml`（每台电脑仅需配置一次）
+
+- **Windows 路径**：`C:\Users\<你的用户名>\.upmconfig.toml`（注意不要带 `.txt` 后缀）
+- **macOS / Linux 路径**：`~/.upmconfig.toml`
+
+写入以下内容（强烈建议向管理员索取**只读凭证**，不要在外部设备使用管理员发布账号）：
+
+```toml
+[npmAuth."https://wxxhaha-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/npm-registry"]
+_auth = "<由管理员提供的只读凭证 Base64（若使用 Token 模式则改写为 token = \"...\"）>"
+email = "your-email@example.com"
+alwaysAuth = true
+```
+
+> **关键检查**：URL 末尾**不要带 `/`**，且必须包含 `alwaysAuth = true`。
+
+#### 第 2 步：在 Unity 项目中配置 Scoped Registry
+
+在 Unity 菜单 **Edit > Project Settings > Package Manager > Scoped Registries** 点 `+` 新增：
+- **Name**：`HydroCraft Registry`
+- **URL**：`https://wxxhaha-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/npm-registry`
+- **Scope(s)**：`com.hydrocraft`
+
+或直接编辑项目 `Packages/manifest.json`（安装桥接包时 UPM 会**自动拉齐全部前置依赖包**，无需手写长列表）：
+
+```json
+{
+  "scopedRegistries": [
+    {
+      "name": "HydroCraft Registry",
+      "url": "https://wxxhaha-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/npm-registry",
+      "scopes": [
+        "com.hydrocraft"
+      ]
+    }
+  ],
+  "dependencies": {
+    "com.hydrocraft.water": "1.2.2",
+    "com.hydrocraft.watercraft": "1.2.2",
+    "com.hydrocraft.landcraft": "1.2.2",
+    "com.hydrocraft.machinery": "1.2.2",
+    "com.hydrocraft.soil": "1.2.2",
+    "com.hydrocraft.earthworks": "1.2.2"
+  }
+}
+```
+
+#### 第 3 步：完全重启 Unity Editor
+
+Unity 仅在启动时加载 `.upmconfig.toml`。重启后打开 **Window > Package Manager**：
+- 可通过左上角 **+ > Add package by name...** 输入包名（如 `com.hydrocraft.water` 或 `com.hydrocraft.earthworks.machinery`）直接安装；
+- 安装后选中包即可查看完整 **Version History** 并使用 **Update** 按钮一键升降版本。
+
+---
+
+### 方式 2：通过 Git URL 安装（不支持 `Version History` 多版本列表）
+
+### GitHub 官方 Git 源
 
 #### 仅安装 6 个核心包
 
@@ -84,7 +145,7 @@
 }
 ```
 
-### Gitee 国内镜像源
+### Gitee 国内 Git 镜像源
 
 #### 仅安装 6 个核心包
 

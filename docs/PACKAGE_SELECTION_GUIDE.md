@@ -167,3 +167,47 @@ flowchart BT
 ```
 
 > **提示**：通过 Package Manager GUI 的 **Install package from git URL...** 逐个安装时，请严格遵循“先装被依赖的核心包（`water` → `watercraft`；`soil` → `earthworks`），再装桥接包”的顺序；直接编辑 `manifest.json` 则可一次性原子解析。
+
+---
+
+## 五、通过阿里云云效 Scoped Registry 接入（支持 Version History、一键升级与自动依赖解析）
+
+如果希望像官方包一样在 Unity Package Manager 内查看完整 **Version History**、点击 **Update** 一键升级/降级，并且安装桥接包时**自动拉取全部前置包**（无需手写长串 Git URL），请使用 Scoped Registry 方式。
+
+> **跨设备导入必读**：由于云效私有源默认开启身份校验（未携带凭证会返回 `401 Unauthorized`），在**其他电脑**上导入时，仅配置 Unity 项目的 `Scoped Registries` **不够**，还必须在该电脑用户目录放置一次 `.upmconfig.toml`（每台电脑配一次后，本机所有 Unity 项目通用；外部设备请务必使用**只读凭证**）。
+
+### 1. 本机配置私有源鉴权（`%USERPROFILE%\.upmconfig.toml`，每台设备仅需一次）
+
+在 Windows 用户目录 `C:\Users\<你的用户名>\.upmconfig.toml` 中写入只读（或个人）云效凭证（注意 URL 末尾不带 `/`，且必须设置 `alwaysAuth = true`）：
+
+```toml
+[npmAuth."https://wxxhaha-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/npm-registry"]
+_auth = "<Base64(用户名:密码) 或换用 token = \"<_authToken>\">"
+email = "your-email@example.com"
+alwaysAuth = true
+```
+
+*(维护者可直接运行源码仓内的 `.\scripts\setup-upm-registry.ps1` 自动生成 `.npmrc` 与 `.upmconfig.toml`。)*
+
+### 2. 在项目 `Packages/manifest.json` 中注册 Scoped Registry
+
+配置后只需按 SemVer 版本号声明业务包（例如只写一个 `com.hydrocraft.earthworks.machinery`，UPM 会自动拉齐 `earthworks`、`soil`、`machinery`、`landcraft` 等全部前置依赖）：
+
+```json
+{
+  "scopedRegistries": [
+    {
+      "name": "HydroCraft Registry",
+      "url": "https://wxxhaha-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/npm-registry",
+      "scopes": [
+        "com.hydrocraft"
+      ]
+    }
+  ],
+  "dependencies": {
+    "com.hydrocraft.earthworks.machinery": "1.2.2"
+  }
+}
+```
+
+> 修改 `.upmconfig.toml` 后请**完全重启 Unity Editor** 生效。
