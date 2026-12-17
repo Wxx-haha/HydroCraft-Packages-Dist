@@ -1,4 +1,8 @@
-# HydroCraft Water (`com.hydrocraft.water` v1.0.0) 使用与 API 说明文档
+# HydroCraft Water (`com.hydrocraft.water` v1.2.1) 使用与 API 说明文档
+
+> **深度文档直达**：
+> - **[完整 API 参考手册（58 个公开类型全量签名）](Documentation~/API_Reference.md)**
+> - **[全套件文档总地图](../../docs/INDEX.md)** · **[选包指南](../../docs/PACKAGE_SELECTION_GUIDE.md)** · **[7 大实战配方](../../docs/SCENARIO_RECIPES.md)**
 
 可选的实时可变形水底与湿土支持：添加 `SoilWaterDepthBridge` / `SoilWaterWetness`，详见 [HydroCraft Soil](../com.hydrocraft.soil/README.md)。`WaterBody.ExternalDepthProvider` 可覆盖局部水底，单点与批量采样均支持。
 

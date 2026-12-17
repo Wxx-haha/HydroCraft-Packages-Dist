@@ -1,11 +1,11 @@
 {
   "name": "com.hydrocraft.earthworks",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "displayName": "HydroCraft Earthworks",
   "description": "Realistic mass-conserving excavation, bulldozing with rolling windrows and tilt side-casting, ripping, ballistic soil pouring, and dump-truck loading/hauling/tipping on top of HydroCraft Deformable Soil, with an optional zero-coupling bridge for HydroCraft Machinery.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.soil": "1.2.0",
+    "com.hydrocraft.soil": "1.2.1",
     "com.unity.render-pipelines.universal": "17.0.0"
   },
   "keywords": [

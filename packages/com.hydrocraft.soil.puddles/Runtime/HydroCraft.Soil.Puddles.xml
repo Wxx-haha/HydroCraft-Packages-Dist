@@ -5,7 +5,57 @@
     </assembly>
     <members>
         <member name="T:HydroCraft.Soil.SoilWheelWaterInteraction">
-            <summary>Wheel displacement, ballistic sheets and droplets. All renderers are authored in Edit Mode.</summary>
+            <summary>
+            轮胎涉水涟漪、弹道飞溅水膜与落水泡沫子系统（挂载于包含 <see cref="T:HydroCraft.Landcraft.LandVehicleController"/> 与 <see cref="T:HydroCraft.Landcraft.VehicleWaterFordingCoupler"/> 的车辆根节点）。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWheelWaterInteraction.spray">
+            <summary>水滴飞溅粒子系统。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWheelWaterInteraction.foam">
+            <summary>落水表面泡沫粒子系统。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWheelWaterInteraction.splashSheets">
+            <summary>预创建的弹道水膜网格渲染器对象池（由全部车轮共享）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWheelWaterInteraction.splashColor">
+            <summary>泥水水膜与水花基础染色。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWheelWaterInteraction.sprayIntensity">
+            <summary>水花发射强度倍率（0–3）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWheelWaterInteraction.rippleStrength">
+            <summary>水面交互波纹强度倍率（0–2）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWheelWaterInteraction.sheetInterval">
+            <summary>单轮连续发射水膜的最小时间间隔（秒）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.SubsystemPriority">
+            <summary>子系统执行优先级（-20）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.WetWheels">
+            <summary>当前浸水车轮数量。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.PeakDepth">
+            <summary>当前各轮最大浸水深度（m）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.StampCount">
+            <summary>累计向水面交互系统发射的涟漪印记次数。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.EmittedParticles">
+            <summary>累计发射的水花粒子总数。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.EntryCount">
+            <summary>累计车轮入水次数。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.ExitCount">
+            <summary>累计车轮离水次数。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.ActiveSplashSheets">
+            <summary>当前空中飞行中的水膜数量。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWheelWaterInteraction.EmittedSheets">
+            <summary>累计发射的水膜总次数。</summary>
         </member>
     </members>
 </doc>

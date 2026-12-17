@@ -12,5 +12,29 @@
             and monitors engine air-intake snorkel depth to trigger realistic hydro-lock stalls in deep floodwater.
             </summary>
         </member>
+        <member name="P:HydroCraft.Landcraft.VehicleWaterFordingCoupler.SubsystemPriority">
+            <summary>子系统执行优先级（-25）。</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.VehicleWaterFordingCoupler.AirIntakeLocalPos">
+            <summary>发动机进气喉局部坐标；淹没超过安全余量将触发内燃机进水熄火。</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.VehicleWaterFordingCoupler.EnableSnorkelHydroLock">
+            <summary>是否启用进气喉淹没熄火保护。</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.VehicleWaterFordingCoupler.MaxWadingDepthM">
+            <summary>当前所有车轮中的最大涉水深度（m）。</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.VehicleWaterFordingCoupler.IntakeSubmersionM">
+            <summary>进气喉当前浸水深度（m，&lt;= 0 表示位于水面上方）。</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.VehicleWaterFordingCoupler.EmitWaterInteractionRipples">
+            <summary>行驶涉水时是否向 <see cref="T:HydroCraft.Water.WaterInteractionSystem"/> 发射涟漪。</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.VehicleWaterFordingCoupler.WadingDragMultiplier">
+            <summary>涉水流体阻力倍率。</summary>
+        </member>
+        <member name="M:HydroCraft.Landcraft.VehicleWaterFordingCoupler.StepSubsystem(HydroCraft.Landcraft.LandVehicleController,UnityEngine.Rigidbody,HydroCraft.Landcraft.VehicleControlInput@,System.Single)">
+            <summary>每物理步采样车轮水深与进气喉淹没深度并施加涉水阻力与涟漪。</summary>
+        </member>
     </members>
 </doc>

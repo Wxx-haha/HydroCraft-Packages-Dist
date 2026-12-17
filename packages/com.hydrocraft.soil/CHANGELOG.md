@@ -5,6 +5,15 @@ All notable changes to `com.hydrocraft.soil` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-17
+
+### Added
+- Complete 4-layer API documentation suite (Documentation~/API_Reference.md, Documentation~/Terrain_And_Stratigraphy_Guide.md, docs/ top-level guides & enriched C# XML doc comments).
+- TerrainSoilSurface.immediateVisualSync (enabled by default) for zero-lag real-time wheel ruts on Unity Terrain via direct SetHeights + lockstep SetAlphamaps.
+
+### Fixed
+- Eliminated 0.28-0.45 s delayed rut pop-in on native Unity Terrain by replacing deferred SetHeightsDelayLOD + SyncHeightmap with tight PatchAlign = 8 immediate sync (~0.75 ms on 513x513 Terrain, 80+ FPS).
+- Enabled drawInstanced = true on SoilShowcaseBuilder Terrains and tightened SoilSelfTest to assert non-forced immediate flush.
 ## [1.2.0] - 2026-12-17
 
 ### Added

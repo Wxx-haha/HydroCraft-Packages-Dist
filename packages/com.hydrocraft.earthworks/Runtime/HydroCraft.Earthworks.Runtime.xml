@@ -78,12 +78,54 @@
             active buckets, bulldozer rolling wedges, airborne ballistic pour packets, and dump truck beds.
             </summary>
         </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.initialGroundMassKg">
+            <summary>初始地面全部多层土体总质量（kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.currentGroundMassKg">
+            <summary>当前地面残留与回填土体总质量（kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.inBucketsMassKg">
+            <summary>全部注册挖斗当前携带总质量（kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.inBladesMassKg">
+            <summary>全部注册推土铲当前携带滚动土棱总质量（kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.inPourStreamsMassKg">
+            <summary>当前空中弹道抛土包总质量（kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.inHaulBedsMassKg">
+            <summary>全部注册自卸货箱当前装载总质量（kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.totalCurrentMassKg">
+            <summary>全场当前土体总质量汇总（kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.conservationErrorKg">
+            <summary>质量守恒误差（<c>totalCurrentMassKg - initialGroundMassKg</c>，正常应为 ±0.0000 kg）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.layeredSurfaceCount">
+            <summary>参与审计的多地层土壤表面数量。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.EarthworksWorldMassAudit.activePourPacketCount">
+            <summary>当前活跃空中抛土包数量。</summary>
+        </member>
         <member name="T:HydroCraft.Earthworks.EarthworksWorldCoordinator">
             <summary>
             Scene-level coordinator for <c>com.hydrocraft.earthworks</c>.
             Manages unified <see cref="T:HydroCraft.Earthworks.EarthworksSoilAdapter"/> lookups, active haul bed receivers,
             the pooled <see cref="T:HydroCraft.Earthworks.EarthworksPourStreamSystem"/>, and strict end-to-end mass conservation audits.
             </summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksWorldCoordinator.Instance">
+            <summary>当前场景全局土方总协调器单例。</summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksWorldCoordinator.ActiveConfig">
+            <summary>当前生效的全局土方配置资产（未指定时自动生成运行时默认配置）。</summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksWorldCoordinator.PourSystem">
+            <summary>全局弹道抛土物理流系统实例。</summary>
+        </member>
+        <member name="P:HydroCraft.Earthworks.EarthworksWorldCoordinator.VfxPool">
+            <summary>全局土块与扬尘零 GC 粒子池。</summary>
         </member>
         <member name="M:HydroCraft.Earthworks.EarthworksWorldCoordinator.RegisterExtraToolBody(UnityEngine.Rigidbody)">
             <summary>Registers an auxiliary arm/push-beam rigidbody into the soil collider filter (never the root carrier).</summary>
@@ -222,6 +264,13 @@
         </member>
         <member name="P:HydroCraft.Earthworks.EarthworksToolAgentBase.MaxJackUpTiltDegOverride">
             <summary>Optional tool-specific ceiling (deg) on chassis jack-up tilt (&lt;= 0 defers to global EarthworksConfig).</summary>
+        </member>
+        <member name="M:HydroCraft.Earthworks.EarthworksToolAgentBase.ResolveCarrierRoot(UnityEngine.Transform,UnityEngine.Rigidbody,UnityEngine.Transform@,UnityEngine.Rigidbody@)">
+            <summary>
+            Resolves the true single-vehicle carrier root <see cref="T:UnityEngine.Transform"/> and chassis <see cref="T:UnityEngine.Rigidbody"/>
+            without assuming the vehicle sits at the top of the scene hierarchy (works identically even when multiple
+            vehicles are grouped under a shared folder GameObject such as <c>Earthworks_Fleet</c>).
+            </summary>
         </member>
         <member name="T:HydroCraft.Earthworks.EarthworksTelemetryHUD">
             <summary>

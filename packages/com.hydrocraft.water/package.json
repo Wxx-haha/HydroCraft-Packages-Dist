@@ -1,6 +1,6 @@
 {
   "name": "com.hydrocraft.water",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "displayName": "HydroCraft Water",
   "description": "Plug-and-play realistic water simulation plugin for Unity 6 URP designed for watercraft (speedboats, large ships, amphibious vehicles, and submersibles), featuring CPU/GPU synchronized waves, runtime environment transitions, URP 17 RenderGraph underwater effects & caustics, hull stencil masking, and shallow-water grounding support.",
   "unity": "6000.0",

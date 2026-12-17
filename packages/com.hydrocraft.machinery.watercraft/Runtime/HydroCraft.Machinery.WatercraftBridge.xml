@@ -4,7 +4,23 @@
         <name>HydroCraft.Machinery.WatercraftBridge</name>
     </assembly>
     <members>
-        <!-- Badly formed XML comment ignored for member "T:HydroCraft.Machinery.WatercraftMachineryBridge" -->
+        <member name="T:HydroCraft.Machinery.WatercraftMachineryBridge">
+            <summary>
+            Zero-coupling Watercraft &lt;-&gt; Machinery integration bridge for offshore crane barges, salvage ships, and dredgers.
+            Feeds vessel auxiliary generator power to <see cref="T:HydroCraft.Machinery.HydraulicPowerUnit"/>, drives Offshore Active Heave
+            Compensation (AHC) from real-time hull vertical wave heave velocity, configures marine heeling LMI, and syncs
+            active vessel selection to <see cref="P:HydroCraft.Machinery.WatercraftMachineryBridge.MachineryRig"/>.
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.WatercraftMachineryBridge.SubsystemPriority">
+            <summary>子系统执行优先级（-10）。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.WatercraftMachineryBridge.Watercraft">
+            <summary>关联的海上工程船控制器。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.WatercraftMachineryBridge.MachineryRig">
+            <summary>关联的甲板起重机/液压机械总控制器。</summary>
+        </member>
         <member name="T:HydroCraft.Machinery.WatercraftMachineryFactory">
             <summary>
             Procedural factory for Archetype 7 (Water Branch): Offshore Floating Crane &amp; Salvage Grapple Barge

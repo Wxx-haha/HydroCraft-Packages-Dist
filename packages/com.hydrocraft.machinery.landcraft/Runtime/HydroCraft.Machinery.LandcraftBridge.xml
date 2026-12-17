@@ -12,7 +12,41 @@
             smoothly up to ±38° relative to the Rear Frame!
             </summary>
         </member>
-        <!-- Badly formed XML comment ignored for member "T:HydroCraft.Machinery.LandcraftMachineryBridge" -->
+        <member name="P:HydroCraft.Machinery.ArticulatedFrameSteering.SubsystemPriority">
+            <summary>子系统执行优先级（-20）。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.ArticulatedFrameSteering.SteerHingeActuator">
+            <summary>驱动前后车架折腰铰链的液压执行器。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.ArticulatedFrameSteering.MachineryRig">
+            <summary>所属的液压机械总控制器。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.ArticulatedFrameSteering.MaxArticulationAngleDeg">
+            <summary>车架最大允许左右折腰角度（°，15–45）。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.ArticulatedFrameSteering.CurrentArticulationDeg">
+            <summary>当前车架实时折腰角度（°）。</summary>
+        </member>
+        <member name="M:HydroCraft.Machinery.ArticulatedFrameSteering.StepSubsystem(HydroCraft.Landcraft.LandVehicleController,UnityEngine.Rigidbody,HydroCraft.Landcraft.VehicleControlInput@,System.Single)">
+            <summary>每物理步将载具转向指令转换为铰接油缸目标角并释放低速胎面驻车锚点。</summary>
+        </member>
+        <member name="T:HydroCraft.Machinery.LandcraftMachineryBridge">
+            <summary>
+            Zero-coupling Landcraft &lt;-&gt; Machinery integration bridge.
+            Connects carrier diesel <see cref="T:HydroCraft.Landcraft.EngineModule"/> PTO RPM to <see cref="T:HydroCraft.Machinery.HydraulicPowerUnit"/>, feeds
+            live hydraulic pump reaction torque back into engine RPM lugging, locks vehicle drivetrain while physical
+            collision outriggers are deployed, and syncs fleet active vehicle selection to <see cref="P:HydroCraft.Machinery.LandcraftMachineryBridge.MachineryRig"/>.
+            </summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.LandcraftMachineryBridge.SubsystemPriority">
+            <summary>子系统执行优先级（-25）。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.LandcraftMachineryBridge.LandVehicle">
+            <summary>关联的陆上载具底盘控制器。</summary>
+        </member>
+        <member name="P:HydroCraft.Machinery.LandcraftMachineryBridge.MachineryRig">
+            <summary>关联的液压工程机械总控制器。</summary>
+        </member>
         <member name="T:HydroCraft.Machinery.LandcraftMachineryFactory">
             <summary>
             Procedural factory producing all 6 Land-Branch Physical Heavy Engineering Machinery archetypes

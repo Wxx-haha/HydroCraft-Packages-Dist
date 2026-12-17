@@ -7,5 +7,23 @@
         <member name="T:HydroCraft.Soil.SoilDemoController">
             <summary>Controls any number of prepared, non-flat test beds. No runtime scene construction.</summary>
         </member>
+        <member name="T:HydroCraft.Soil.SoilVehicleSurface">
+            <summary>
+            陆上载具与可形变土壤的零耦合桥接组件（挂载于 <see cref="T:HydroCraft.Soil.DeformableSoilSurface"/> 同物体）。
+            向 <c>Landcraft</c> 车轮/履带实时提供当前高度场接触点、压实抓地、滚阻与黏滞阻力，并提交轮载压痕与滑移刨土。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilVehicleSurface.overrideEffectType">
+            <summary>是否覆写 <c>Landcraft</c> 扬尘/胎痕的视觉特效地表类型（力学参数始终来自 <see cref="T:HydroCraft.Soil.SoilMaterialProfile"/>）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilVehicleSurface.effectType">
+            <summary>覆写后的 <c>Landcraft</c> 视觉地表特效类型。</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilVehicleSurface.ResolveWheelContact(HydroCraft.Landcraft.VehicleWheelUnit,UnityEngine.RaycastHit@,System.Single@,HydroCraft.Landcraft.VehicleSurfaceProperties@)">
+            <summary>根据 CPU 实时土壤高度场修正单轮接触点、法线及压实/湿度调制后的地表摩擦属性。</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilVehicleSurface.ApplyWheelLoad(HydroCraft.Landcraft.VehicleWheelUnit,System.Single)">
+            <summary>向土壤高度场提交单轮法向载荷与胎面滑移速度以生成压痕与排土（<see cref="F:HydroCraft.Soil.TerrainSoilSurface.wheelPhysicsOnly"/> 时自动跳过写入）。</summary>
+        </member>
     </members>
 </doc>

@@ -1,12 +1,12 @@
 {
   "name": "com.hydrocraft.machinery.landcraft",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "displayName": "HydroCraft Bridge: Machinery + Landcraft",
   "description": "Optional precompiled bridge coupling HydroCraft Machinery cranes/excavators/outriggers with HydroCraft Landcraft chassis & PTO.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.machinery": "1.2.0",
-    "com.hydrocraft.landcraft": "1.2.0"
+    "com.hydrocraft.machinery": "1.2.1",
+    "com.hydrocraft.landcraft": "1.2.1"
   },
   "keywords": [
     "hydrocraft",

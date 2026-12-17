@@ -1,12 +1,12 @@
 {
   "name": "com.hydrocraft.soil.machinery",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "displayName": "HydroCraft Bridge: Soil + Machinery",
   "description": "Optional precompiled bridge connecting HydroCraft Machinery buckets/blades to HydroCraft Deformable Soil earthworks.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.soil": "1.2.0",
-    "com.hydrocraft.machinery": "1.2.0"
+    "com.hydrocraft.soil": "1.2.1",
+    "com.hydrocraft.machinery": "1.2.1"
   },
   "keywords": [
     "hydrocraft",

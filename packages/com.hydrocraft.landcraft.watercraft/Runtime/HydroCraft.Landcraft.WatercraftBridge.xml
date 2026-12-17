@@ -13,5 +13,11 @@
             to <see cref="T:HydroCraft.Watercraft.WatercraftHull"/> + marine waterjets/propellers on the exact same <see cref="T:UnityEngine.Rigidbody"/>.
             </summary>
         </member>
+        <member name="P:HydroCraft.Landcraft.AmphibiousLandWaterBridge.SubsystemPriority">
+            <summary>子系统执行优先级（-40）。</summary>
+        </member>
+        <member name="P:HydroCraft.Landcraft.AmphibiousLandWaterBridge.CurrentRegime">
+            <summary>当前两栖工况（<see cref="F:HydroCraft.Landcraft.AmphibiousRegime.Land"/> / <see cref="F:HydroCraft.Landcraft.AmphibiousRegime.SurfTransition"/> / <see cref="F:HydroCraft.Landcraft.AmphibiousRegime.Water"/>）。</summary>
+        </member>
     </members>
 </doc>

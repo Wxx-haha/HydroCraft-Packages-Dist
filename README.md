@@ -3,33 +3,40 @@
 本仓库为 **HydroCraft 物理仿真套件（Unity 6 / URP 17）** 的**预编译二进制 UPM 分发仓库**（同步发布至 GitHub 与 Gitee 镜像）。  
 所有 C# 核心与桥接逻辑均以优化混淆后的预编译 .dll（附带完整 .xml 接口智能提示文档）形式分发，可直接通过 Unity Package Manager 拉取集成，无需编译源码。
 
+> **开发与 API 文档入口（强烈推荐先读）**：
+> - **[文档总地图 docs/INDEX.md](docs/INDEX.md)** — 5 秒按业务目标定位对应指南
+> - **[选包与依赖指南 docs/PACKAGE_SELECTION_GUIDE.md](docs/PACKAGE_SELECTION_GUIDE.md)** — 6 套开箱即用组合模板与 Dist 桥接包说明
+> - **[7 大端到端实战配方 docs/SCENARIO_RECIPES.md](docs/SCENARIO_RECIPES.md)** — FBX 推土机 / 挖掘机 / 自卸车 / Terrain 无缝工地 / 船舶潜艇 / 外设 AI
+> - **[全套件 283 个公开 API 总目录 docs/API_CATALOG.md](docs/API_CATALOG.md)** — L1/L2/L3 分层速查表
+> - **[常见问题与排障 docs/TROUBLESHOOTING_FAQ.md](docs/TROUBLESHOOTING_FAQ.md)** — 15+ 高频避坑手册
+
 ---
 
-## 一、核心功能包（6 个）
+## 一、核心功能包（6 个，均内嵌 Documentation~/ 完整 API 参考）
 
-| 包 ID | 功能 | 必选前置包 |
-| :--- | :--- | :--- |
-| `com.hydrocraft.water` | 物理水体仿真、Gerstner 波浪、URP 17 RenderGraph 水下效果与焦散 | 无（自动拉取 URP/Burst/Mathematics） |
-| `com.hydrocraft.watercraft` | 船舶浮力、推进、进水、两栖与潜艇动力学 | **需先安装 `com.hydrocraft.water`** |
-| `com.hydrocraft.landcraft` | 陆上载具悬挂、Pacejka 轮胎、履带/双履带独立控制、吊车、拖车与绞盘 | 无（自动拉取 InputSystem） |
-| `com.hydrocraft.machinery` | 物理液压系统、多连杆/伸缩油缸、驾驶室操作杆、挖掘机/吊车/推土机/自卸车 | 无（自动拉取 InputSystem） |
-| `com.hydrocraft.soil` | 持久形变土壤、多层土质、车辙压实与 `TerrainExcavationPatch` 无缝地形工地 | 无（自动拉取 URP） |
-| `com.hydrocraft.earthworks` | 质量守恒土方挖掘、滚推土堆、松土器、弹道倾倒、货箱装卸与 3D 土壤硬度/支起履带反馈 | **需先安装 `com.hydrocraft.soil`** |
+| 包 ID | 功能 | 必选前置包 | 包内文档 |
+| :--- | :--- | :--- | :--- |
+| [`com.hydrocraft.water`](packages/com.hydrocraft.water/README.md) | 物理水体仿真、Gerstner 波浪、URP 17 RenderGraph 水下效果与焦散 | 无（自动拉取 URP/Burst/Mathematics） | [API Reference](packages/com.hydrocraft.water/Documentation~/API_Reference.md) |
+| [`com.hydrocraft.watercraft`](packages/com.hydrocraft.watercraft/README.md) | 船舶浮力、推进、进水、两栖与潜艇动力学 | **需先安装 `com.hydrocraft.water`** | [API Reference](packages/com.hydrocraft.watercraft/Documentation~/API_Reference.md) |
+| [`com.hydrocraft.landcraft`](packages/com.hydrocraft.landcraft/README.md) | 陆上载具悬挂、Pacejka 轮胎、履带/双履带独立控制、吊车、拖车与绞盘 | 无（自动拉取 InputSystem） | [API Reference](packages/com.hydrocraft.landcraft/Documentation~/API_Reference.md) |
+| [`com.hydrocraft.machinery`](packages/com.hydrocraft.machinery/README.md) | 物理液压系统、多连杆/伸缩油缸、驾驶室操作杆、挖掘机/吊车/推土机/自卸车 | 无（自动拉取 InputSystem） | [API Reference](packages/com.hydrocraft.machinery/Documentation~/API_Reference.md) |
+| [`com.hydrocraft.soil`](packages/com.hydrocraft.soil/README.md) | 持久形变土壤、多层土质、车辙压实与 `TerrainExcavationPatch` 无缝地形工地 | 无（自动拉取 URP） | [API Reference](packages/com.hydrocraft.soil/Documentation~/API_Reference.md) |
+| [`com.hydrocraft.earthworks`](packages/com.hydrocraft.earthworks/README.md) | 质量守恒土方挖掘、滚推土堆、松土器、弹道倾倒、货箱装卸与 3D 土壤硬度/支起履带反馈 | **需先安装 `com.hydrocraft.soil`** | [API Reference](packages/com.hydrocraft.earthworks/Documentation~/API_Reference.md) |
 
-## 二、可选跨包联动桥接包（10 个，按需添加）
+## 二、可选跨包联动桥接包（10 个，闭源模式按需显式添加）
 
 | 桥接包 ID | 联动能力 | 依赖的前置包 |
 | :--- | :--- | :--- |
-| `com.hydrocraft.landcraft.water` | 陆上载具涉水浮力与水体交互 | `landcraft` + `water` |
-| `com.hydrocraft.landcraft.watercraft` | 陆上载具两栖化升级桥接 | `landcraft` + `water` + `watercraft` + `landcraft.water` |
-| `com.hydrocraft.machinery.landcraft` | 工程机械与底盘/PTO 联动 | `machinery` + `landcraft` |
-| `com.hydrocraft.machinery.watercraft` | 海上工程机械与船体/AHC 联动 | `machinery` + `water` + `watercraft` |
-| `com.hydrocraft.soil.landcraft` | 车轮/履带持久车辙与压实反馈 | `soil` + `landcraft` |
-| `com.hydrocraft.soil.machinery` | 工程机械轻量土壤交互接口 | `soil` + `machinery` |
-| `com.hydrocraft.soil.water` | 形变河床/海床深度同步至水体 | `soil` + `water` |
-| `com.hydrocraft.soil.puddles` | 动态水洼与车轮飞溅水花交互 | `soil` + `landcraft` + `water` + `landcraft.water` |
-| `com.hydrocraft.earthworks.machinery` | 液压工程机械与质量守恒土方系统全物理桥接 | `earthworks` + `soil` + `machinery` + `landcraft` + `machinery.landcraft` + `soil.landcraft` |
-| `com.hydrocraft.soil.showcase` | 全套件联合演示构建器（仅 Editor） | 5 基础核心包 + 土壤相关 6 桥接包 |
+| [`com.hydrocraft.landcraft.water`](packages/com.hydrocraft.landcraft.water/README.md) | 陆上载具涉水浮力与水体交互 | `landcraft` + `water` |
+| [`com.hydrocraft.landcraft.watercraft`](packages/com.hydrocraft.landcraft.watercraft/README.md) | 陆上载具两栖化升级桥接 | `landcraft` + `water` + `watercraft` + `landcraft.water` |
+| [`com.hydrocraft.machinery.landcraft`](packages/com.hydrocraft.machinery.landcraft/README.md) | 工程机械与底盘/PTO 联动 | `machinery` + `landcraft` |
+| [`com.hydrocraft.machinery.watercraft`](packages/com.hydrocraft.machinery.watercraft/README.md) | 海上工程机械与船体/AHC 联动 | `machinery` + `water` + `watercraft` |
+| [`com.hydrocraft.soil.landcraft`](packages/com.hydrocraft.soil.landcraft/README.md) | 车轮/履带持久车辙与压实反馈 | `soil` + `landcraft` |
+| [`com.hydrocraft.soil.machinery`](packages/com.hydrocraft.soil.machinery/README.md) | 工程机械轻量土壤交互接口 | `soil` + `machinery` |
+| [`com.hydrocraft.soil.water`](packages/com.hydrocraft.soil.water/README.md) | 形变河床/海床深度同步至水体 | `soil` + `water` |
+| [`com.hydrocraft.soil.puddles`](packages/com.hydrocraft.soil.puddles/README.md) | 动态水洼与车轮飞溅水花交互 | `soil` + `landcraft` + `water` + `landcraft.water` |
+| [`com.hydrocraft.earthworks.machinery`](packages/com.hydrocraft.earthworks.machinery/README.md) | 液压工程机械与质量守恒土方系统全物理桥接 | `earthworks` + `soil` + `machinery` + `landcraft` + `machinery.landcraft` + `soil.landcraft` |
+| [`com.hydrocraft.soil.showcase`](packages/com.hydrocraft.soil.showcase/README.md) | 全套件联合演示构建器（仅 Editor） | 5 基础核心包 + 土壤相关 6 桥接包 |
 
 ---
 
@@ -42,12 +49,12 @@
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.2.0",
-    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.0",
-    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.0",
-    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.2.0",
-    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.2.0",
-    "com.hydrocraft.earthworks": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.0"
+    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.2.1",
+    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.1",
+    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.1",
+    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.2.1",
+    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.2.1",
+    "com.hydrocraft.earthworks": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.1"
   }
 }
 ```
@@ -57,22 +64,22 @@
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.2.0",
-    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.0",
-    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.0",
-    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.2.0",
-    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.2.0",
-    "com.hydrocraft.earthworks": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.0",
-    "com.hydrocraft.landcraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.water#v1.2.0",
-    "com.hydrocraft.landcraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.watercraft#v1.2.0",
-    "com.hydrocraft.machinery.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.landcraft#v1.2.0",
-    "com.hydrocraft.machinery.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.watercraft#v1.2.0",
-    "com.hydrocraft.soil.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.landcraft#v1.2.0",
-    "com.hydrocraft.soil.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.machinery#v1.2.0",
-    "com.hydrocraft.soil.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.water#v1.2.0",
-    "com.hydrocraft.soil.puddles": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.puddles#v1.2.0",
-    "com.hydrocraft.earthworks.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.0",
-    "com.hydrocraft.soil.showcase": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.showcase#v1.2.0"
+    "com.hydrocraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.water#v1.2.1",
+    "com.hydrocraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.1",
+    "com.hydrocraft.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.1",
+    "com.hydrocraft.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery#v1.2.1",
+    "com.hydrocraft.soil": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil#v1.2.1",
+    "com.hydrocraft.earthworks": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.1",
+    "com.hydrocraft.landcraft.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.water#v1.2.1",
+    "com.hydrocraft.landcraft.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.landcraft.watercraft#v1.2.1",
+    "com.hydrocraft.machinery.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.landcraft#v1.2.1",
+    "com.hydrocraft.machinery.watercraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.machinery.watercraft#v1.2.1",
+    "com.hydrocraft.soil.landcraft": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.landcraft#v1.2.1",
+    "com.hydrocraft.soil.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.machinery#v1.2.1",
+    "com.hydrocraft.soil.water": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.water#v1.2.1",
+    "com.hydrocraft.soil.puddles": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.puddles#v1.2.1",
+    "com.hydrocraft.earthworks.machinery": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.1",
+    "com.hydrocraft.soil.showcase": "https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git?path=/packages/com.hydrocraft.soil.showcase#v1.2.1"
   }
 }
 ```
@@ -84,12 +91,12 @@
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.water#v1.2.0",
-    "com.hydrocraft.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.0",
-    "com.hydrocraft.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.0",
-    "com.hydrocraft.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery#v1.2.0",
-    "com.hydrocraft.soil": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil#v1.2.0",
-    "com.hydrocraft.earthworks": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.0"
+    "com.hydrocraft.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.water#v1.2.1",
+    "com.hydrocraft.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.1",
+    "com.hydrocraft.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.1",
+    "com.hydrocraft.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery#v1.2.1",
+    "com.hydrocraft.soil": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil#v1.2.1",
+    "com.hydrocraft.earthworks": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.1"
   }
 }
 ```
@@ -99,22 +106,22 @@
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.water#v1.2.0",
-    "com.hydrocraft.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.0",
-    "com.hydrocraft.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.0",
-    "com.hydrocraft.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery#v1.2.0",
-    "com.hydrocraft.soil": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil#v1.2.0",
-    "com.hydrocraft.earthworks": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.0",
-    "com.hydrocraft.landcraft.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft.water#v1.2.0",
-    "com.hydrocraft.landcraft.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft.watercraft#v1.2.0",
-    "com.hydrocraft.machinery.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery.landcraft#v1.2.0",
-    "com.hydrocraft.machinery.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery.watercraft#v1.2.0",
-    "com.hydrocraft.soil.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.landcraft#v1.2.0",
-    "com.hydrocraft.soil.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.machinery#v1.2.0",
-    "com.hydrocraft.soil.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.water#v1.2.0",
-    "com.hydrocraft.soil.puddles": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.puddles#v1.2.0",
-    "com.hydrocraft.earthworks.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.0",
-    "com.hydrocraft.soil.showcase": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.showcase#v1.2.0"
+    "com.hydrocraft.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.water#v1.2.1",
+    "com.hydrocraft.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.1",
+    "com.hydrocraft.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft#v1.2.1",
+    "com.hydrocraft.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery#v1.2.1",
+    "com.hydrocraft.soil": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil#v1.2.1",
+    "com.hydrocraft.earthworks": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.1",
+    "com.hydrocraft.landcraft.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft.water#v1.2.1",
+    "com.hydrocraft.landcraft.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.landcraft.watercraft#v1.2.1",
+    "com.hydrocraft.machinery.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery.landcraft#v1.2.1",
+    "com.hydrocraft.machinery.watercraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.machinery.watercraft#v1.2.1",
+    "com.hydrocraft.soil.landcraft": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.landcraft#v1.2.1",
+    "com.hydrocraft.soil.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.machinery#v1.2.1",
+    "com.hydrocraft.soil.water": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.water#v1.2.1",
+    "com.hydrocraft.soil.puddles": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.puddles#v1.2.1",
+    "com.hydrocraft.earthworks.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.1",
+    "com.hydrocraft.soil.showcase": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil.showcase#v1.2.1"
   }
 }
 ```

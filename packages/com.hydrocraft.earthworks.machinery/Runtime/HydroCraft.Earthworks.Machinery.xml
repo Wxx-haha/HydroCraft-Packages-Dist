@@ -29,5 +29,23 @@
             by <see cref="T:HydroCraft.Earthworks.Machinery.MachineryEarthworksBridge"/>.
             </summary>
         </member>
+        <member name="F:HydroCraft.Earthworks.Machinery.MachineryEarthworksRigBinder.bladeSideCastSensitivity">
+            <summary>推土铲侧倾/斜角定向排土灵敏度倍率（0.2–2.5，默认 1.0）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.Machinery.MachineryEarthworksRigBinder.bucketPourRateMultiplier">
+            <summary>挖斗倾倒孔口流速倍率（0.2–2.5，默认 1.0）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.Machinery.MachineryEarthworksRigBinder.dumpBedSlidingAngleDeg">
+            <summary>自卸车厢开始沿卸料口滑落卸土的临界倾角（°，12–40，默认 20）。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.Machinery.MachineryEarthworksRigBinder.overrideMaxTrackJackUpTiltDeg">
+            <summary>覆写该机械强力下压土壤时允许支起底盘的安全最大倾角（°）；&lt;= 0 时沿用工具默认值。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.Machinery.MachineryEarthworksRigBinder.legacyFillVisualNames">
+            <summary>当附件未配置显式 <c>FillVisualTransform</c> 时的兜底占位子物体名称列表。</summary>
+        </member>
+        <member name="F:HydroCraft.Earthworks.Machinery.MachineryEarthworksRigBinder.looseSoilMaterialOverride">
+            <summary>单机覆写所有松土程序化视觉（铲前土浪、斗内土堆、车厢堆土）的渲染材质。</summary>
+        </member>
     </members>
 </doc>

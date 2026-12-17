@@ -5,10 +5,36 @@
     </assembly>
     <members>
         <member name="T:HydroCraft.Soil.SoilWaterDepthBridge">
-            <summary>Watercraft automatically receives this live seabed through its existing WaterBody queries.</summary>
+            <summary>
+            土壤与水体水深同步桥接组件（挂载于 <see cref="T:HydroCraft.Water.WaterBody"/> 物体）。
+            将实时变形土壤高度同步为 CPU 深度查询与 GPU 运行时水底高度图，退出 Play Mode 自动还原原资产。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWaterDepthBridge.soilSurface">
+            <summary>作为水底数据源的实时可形变土壤表面。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWaterDepthBridge.visualSyncInterval">
+            <summary>GPU 水底高度图局部同步最小间隔（秒，默认 0.12s）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWaterDepthBridge.VisualSyncCount">
+            <summary>累计已执行的 GPU 水底高度图同步次数。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilWaterDepthBridge.LastSampleCount">
+            <summary>最近一次同步采样的高度图网格点数。</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilWaterDepthBridge.SyncVisualSeabed(System.Boolean)">
+            <summary>将土壤脏区的最新高度同步到 <see cref="T:HydroCraft.Water.WaterBody"/> 的运行时水底高度图克隆体。</summary>
         </member>
         <member name="T:HydroCraft.Soil.SoilWaterWetness">
-            <summary>Optional water-column wetness approximation, not a pore-water fluid solver.</summary>
+            <summary>
+            挂载在可形变土壤表面上的水体湿度提供器（按水柱淹没深度近似土壤饱和度，用于软化涉水泥土承载力）。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilWaterWetness.saturationDepth">
+            <summary>达到 100% 湿度饱和所需的水柱淹没深度（m，默认 0.15m）。</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilWaterWetness.SampleWetness(UnityEngine.Vector3)">
+            <summary>采样指定世界坐标处由水体淹没引起的土壤湿度（0..1）。</summary>
         </member>
     </members>
 </doc>

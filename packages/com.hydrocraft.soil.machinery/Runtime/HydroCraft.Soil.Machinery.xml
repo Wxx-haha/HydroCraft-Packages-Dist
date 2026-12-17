@@ -5,7 +5,13 @@
     </assembly>
     <members>
         <member name="T:HydroCraft.Soil.SoilEarthworksBridge">
-            <summary>Scene opt-in. Excavates the same geometry used by wheels; payload is based on actual removed volume.</summary>
+            <summary>
+            轻量级单层土壤与工程机械桥接组件（可选挂载于场景，通过 <see cref="T:HydroCraft.Machinery.EarthworksBackendRegistry"/> 接管基础挖填）。
+            如需多地层质量守恒、3D 硬度反馈、支起履带与自卸货箱，请优先使用 <c>com.hydrocraft.earthworks</c> 中的 <c>MachineryEarthworksBridge</c>。
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Soil.SoilEarthworksBridge.EvaluateToolInteraction(HydroCraft.Machinery.IEarthworksTool,UnityEngine.Rigidbody,System.Single,HydroCraft.Machinery.EarthworksInteractionResult@)">
+            <summary>评估单个土方属具与当前 <see cref="T:HydroCraft.Soil.DeformableSoilSurface"/> 的单步挖掘、推土或倾倒交互。</summary>
         </member>
     </members>
 </doc>

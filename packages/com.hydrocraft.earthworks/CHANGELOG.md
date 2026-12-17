@@ -2,6 +2,15 @@
 
 All notable changes to `com.hydrocraft.earthworks` will be documented in this file.
 
+## [1.2.1] - 2026-12-17
+
+### Added
+- Complete 4-layer API documentation suite (Documentation~/API_Reference.md, Documentation~/Setup_And_Tuning_Guide.md, docs/ top-level guides & XML doc comments).
+- EarthworksToolAgentBase.ResolveCarrierRoot(...) universal carrier hierarchy resolver and I07 nested-fleet integration regression test.
+
+### Fixed
+- Fixed track jack-up, rig mass calculation, ripper soil collision filtering, and ballistic pour ignoreRoot when vehicles are grouped under a shared parent folder (e.g., Earthworks_Fleet) without a root Rigidbody.
+- Calibrated EarthworksSiteDemoBuilder multi-stratum excavationHardness, wetness, and chunk mesh dirty serialization so demo bulldozer & excavator jack up tracks cleanly.
 ## [1.2.0] - 2026-12-17
 
 ### Added

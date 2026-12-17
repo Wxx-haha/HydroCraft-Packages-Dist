@@ -4,11 +4,35 @@
         <name>HydroCraft.Soil.Runtime</name>
     </assembly>
     <members>
+        <member name="T:HydroCraft.Soil.ISoilWetnessProvider">
+            <summary>自定义土壤局部湿度提供器契约（例如由 <c>SoilWaterWetness</c> 根据水深实现）。</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.ISoilWetnessProvider.SampleWetness(UnityEngine.Vector3)">
+            <summary>采样指定世界坐标处的土壤湿度（0..1）。</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.DeformableSoilSurface">
+            <summary>
+            所有可形变土壤表面（<see cref="T:HydroCraft.Soil.MeshSoilSurface"/> 与 <see cref="T:HydroCraft.Soil.TerrainSoilSurface"/>）的统一抽象基类。
+            提供全局空间路由 <see cref="M:HydroCraft.Soil.DeformableSoilSurface.FindAt(UnityEngine.Vector3,HydroCraft.Soil.DeformableSoilSurface@,HydroCraft.Soil.SoilSample@)"/> / <see cref="M:HydroCraft.Soil.DeformableSoilSurface.FindSurfaceAt(UnityEngine.Vector3,HydroCraft.Soil.DeformableSoilSurface@,System.Boolean)"/> 与重叠优先级仲裁。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.DeformableSoilSurface.materialProfile">
+            <summary>该土壤表面使用的基础力学与视觉材质配置资产。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.DeformableSoilSurface.Grid">
+            <summary>运行期 CPU 规则高度场核心数据。</summary>
+        </member>
         <member name="P:HydroCraft.Soil.DeformableSoilSurface.SupportsEarthworksExcavation">
             <summary>True when this surface supports high-frequency real-time earthworks excavation and bulldozing.</summary>
         </member>
         <member name="P:HydroCraft.Soil.DeformableSoilSurface.OverlapPriority">
             <summary>Overlap resolution priority when multiple surfaces cover the same XZ coordinate (embedded Mesh patches override base Terrain).</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.DeformableSoilSurface.Initialize">
+            <summary>初始化高度场与底层网格/地形运行期副本。</summary>
+        </member>
+        <member name="M:HydroCraft.Soil.DeformableSoilSurface.Flush(System.Boolean)">
+            <summary>将脏区高度/颜色变化提交到视觉渲染器与物理碰撞体。</summary>
         </member>
         <member name="M:HydroCraft.Soil.DeformableSoilSurface.FindSurfaceAt(UnityEngine.Vector3,HydroCraft.Soil.DeformableSoilSurface@)">
             <summary>Fast surface lookup without computing 4-tap surface normals or auxiliary fields.</summary>
@@ -17,7 +41,49 @@
             <summary>Fast surface lookup with optional filtering for earthworks-capable surfaces and overlap priority resolution.</summary>
         </member>
         <member name="T:HydroCraft.Soil.MeshSoilSurface">
-            <summary>Chunked deformable ground. Only touched chunks rebuild normals and budgeted collision meshes.</summary>
+            <summary>
+            分块可形变网格土壤地面（<see cref="P:HydroCraft.Soil.MeshSoilSurface.OverlapPriority"/> = 10，重叠区域自动优先于原生 <see cref="T:HydroCraft.Soil.TerrainSoilSurface"/>）。
+            仅对发生形变的脏块重建法线并按帧预算异步更新 PhysX <see cref="T:UnityEngine.MeshCollider"/>；支持配合 <see cref="T:HydroCraft.Soil.TerrainExcavationPatch"/> 嵌入超大 Terrain。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.size">
+            <summary>网格地面世界平面尺寸（X 宽 × Z 长，单位 m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.resolutionX">
+            <summary>X 方向顶点数（建议格距 0.10–0.16 m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.resolutionZ">
+            <summary>Z 方向顶点数（建议格距 0.10–0.16 m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.chunkCells">
+            <summary>每个独立渲染/碰撞分块的网格单元边长（默认 32）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.hillAmplitude">
+            <summary>无 <see cref="F:HydroCraft.Soil.MeshSoilSurface.sourceTerrain"/> 时的程序化示例丘陵起伏幅度（m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.landscapeSeed">
+            <summary>程序化示例丘陵随机种子。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.sourceTerrain">
+            <summary>可选源 Unity <see cref="T:UnityEngine.TerrainData"/>，烘焙时将其起伏采样为高精可形变网格。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.sampleSourceTerrainByWorldBounds">
+            <summary>置 true 时按本网格相对 <see cref="F:HydroCraft.Soil.MeshSoilSurface.sourceTerrainOriginWS"/> 的世界 XZ 边界采样大型 Terrain 局部子矩形（由 <see cref="T:HydroCraft.Soil.TerrainExcavationPatch"/> 自动配置）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.sourceTerrainOriginWS">
+            <summary>启用局部边界采样时对应的宿主 Terrain 世界原点位置。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.terrainCollarBiasMeters">
+            <summary>外圈搭接裙边防 Z-Fighting 微抬偏移（m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.terrainCollarWidthMeters">
+            <summary>外圈搭接裙边过渡带宽（m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.MeshSoilSurface.groundMaterial">
+            <summary>地表渲染材质（多地层模式请搭配 <c>SoilLayeredGround.shader</c>）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.MeshSoilSurface.OverlapPriority">
+            <summary>重叠路由优先级（10，高于 <see cref="T:HydroCraft.Soil.TerrainSoilSurface"/> 的 0）。</summary>
         </member>
         <member name="T:HydroCraft.Soil.SoilEditorHooks">
             <summary>
@@ -91,7 +157,45 @@
             <summary>GPU cross section data: header (surface height, count, floor), followed by RGB + each layer's top.</summary>
         </member>
         <member name="T:HydroCraft.Soil.SoilLayeredSurface">
-            <summary>Optional stratigraphy, shared by Mesh and native Terrain. Uploads only changed tiles.</summary>
+            <summary>
+            多地层严格质量守恒土体组件（挂载于 <see cref="T:HydroCraft.Soil.MeshSoilSurface"/> 等可形变表面上）。
+            根据 <see cref="T:HydroCraft.Soil.SoilStratigraphyProfile"/> 维护每格表土/黏土/砂砾/基岩堆栈，并仅上传脏块至 GPU 分层着色器。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilLayeredSurface.stratigraphy">
+            <summary>多地层剖面配置资产（定义各土层材质、厚度与底部不可穿透基岩）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilLayeredSurface.relaxationCellsPerStep">
+            <summary>每物理步休止角自然滑塌松弛预算格数。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilLayeredSurface.visualInterval">
+            <summary>GPU 分层着色数据最小上传间隔（秒）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilLayeredSurface.Field">
+            <summary>运行期多地层质量守恒场求解实例。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilLayeredSurface.Surface">
+            <summary>宿主可形变土壤表面组件。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilLayeredSurface.LastUploadCells">
+            <summary>最近一次 GPU 上传更新的网格单元数。</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilKind">
+            <summary>土壤材质预设类别标签（仅用于初始化预设与特效分类，力学计算始终读取具体数值字段）。</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilMaterialProfile">
+            <summary>
+            土壤力学、车辙压实、滑移刨土、三维土方挖掘硬度与外观配色配置资产（<c>Create &gt; HydroCraft Soil &gt; Material Profile</c>）。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilMaterialProfile.kind">
+            <summary>土壤预设分类标签。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilMaterialProfile.displayName">
+            <summary>自定义显示名称（空时回退为资产文件名）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilMaterialProfile.DisplayName">
+            <summary>有效展示名称。</summary>
         </member>
         <member name="M:HydroCraft.Soil.SoilMaterialProfile.SetPreset(HydroCraft.Soil.SoilKind)">
             <summary>Demonstration parameters, not laboratory-calibrated engineering data.</summary>
@@ -99,8 +203,64 @@
         <member name="T:HydroCraft.Soil.SoilPuddleBasin">
             <summary>Authoring settings for a saved bowl and its crossing route. Does not build objects at runtime.</summary>
         </member>
+        <member name="T:HydroCraft.Soil.SoilStratum">
+            <summary>多地层剖面中的单层土壤描述（定义名称、材质、厚度与空间渐变）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratum.name">
+            <summary>地层显示名称（如 Topsoil / Clay）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratum.sourceId">
+            <summary>地层唯一来源标识 ID（在挖装运卸全过程中保留，用于质量包溯源）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratum.material">
+            <summary>该地层使用的土壤力学与外观资产。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratum.thickness">
+            <summary>该地层基准厚度（m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratum.thicknessVariation">
+            <summary>空间噪声起伏导致的厚度随机波动比例（0..0.9）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratum.thicknessGradient">
+            <summary>沿 X/Z 方向的线性厚度坡度梯度。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratum.noiseFrequency">
+            <summary>厚度噪声空间频率。</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.SoilStratigraphyProfile">
+            <summary>
+            多地层剖面配置资产（<c>Create &gt; HydroCraft Soil &gt; Stratigraphy</c>），供 <see cref="T:HydroCraft.Soil.SoilLayeredSurface"/> 启用表土/黏土/砂砾/基岩分层土方仿真。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratigraphyProfile.layers">
+            <summary>自地表向下依次排列的可挖掘地层列表。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratigraphyProfile.bedrock">
+            <summary>底部不可穿透基岩材质配置。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratigraphyProfile.additionalDepositLayers">
+            <summary>每格允许额外堆叠的回填松土层槽位数（4–32）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratigraphyProfile.maximumPileRise">
+            <summary>相对初始地表允许堆土抬升的最大高度（m）。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilStratigraphyProfile.seed">
+            <summary>地层厚度噪声随机种子。</summary>
+        </member>
         <member name="T:HydroCraft.Soil.SoilMaterialParcel">
             <summary>Mass is authoritative. Loose volume changes with material density; identity survives every transfer.</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilMaterialParcel.material">
+            <summary>该质量包所属的土壤材质资产。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilMaterialParcel.sourceLayer">
+            <summary>原始地层来源 ID。</summary>
+        </member>
+        <member name="F:HydroCraft.Soil.SoilMaterialParcel.massKg">
+            <summary>精确质量（kg，严格质量守恒核算基准）。</summary>
+        </member>
+        <member name="P:HydroCraft.Soil.SoilMaterialParcel.LooseVolumeM3">
+            <summary>按松散容重换算的实时松方体积（m³）。</summary>
         </member>
         <member name="T:HydroCraft.Soil.TerrainExcavationPatch">
             <summary>
@@ -129,6 +289,15 @@
         </member>
         <member name="M:HydroCraft.Soil.TerrainExcavationPatch.RestoreTerrainHolesNow">
             <summary>Restores the punched hole cells and releases any owned runtime TerrainData clone.</summary>
+        </member>
+        <member name="T:HydroCraft.Soil.TerrainSoilSurface">
+            <summary>
+            原生 Unity <see cref="T:UnityEngine.Terrain"/> 可形变土壤表面包装组件（<see cref="P:HydroCraft.Soil.TerrainSoilSurface.OverlapPriority"/> = 0）。
+            默认禁用重型高频挖掘并支持零卡顿 <see cref="F:HydroCraft.Soil.TerrainSoilSurface.wheelPhysicsOnly"/> 模式；大地形挖掘请配合 <see cref="T:HydroCraft.Soil.TerrainExcavationPatch"/> 嵌合高精网格工地。
+            </summary>
+        </member>
+        <member name="F:HydroCraft.Soil.TerrainSoilSurface.wheelPhysicsOnly">
+            <summary>置 true 时跳过全部运行期高度图/贴图写入（零卡顿），仅提供车轮松土抓地、滚阻与泥泞拖拽物理反馈。</summary>
         </member>
         <member name="M:HydroCraft.Soil.TerrainSoilSurface.GetOrCreateWorkingTerrainData">
             <summary>

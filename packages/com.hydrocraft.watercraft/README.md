@@ -1,4 +1,8 @@
-# HydroCraft Watercraft — Unity 6 URP 独立可插拔水上载具物理插件
+# HydroCraft Watercraft (`com.hydrocraft.watercraft` v1.2.1) — 水上与水下载具物理插件
+
+> **深度文档直达**：
+> - **[完整 API 参考手册（38 个公开类型全量签名）](Documentation~/API_Reference.md)**
+> - **[全套件文档总地图](../../docs/INDEX.md)** · **[选包指南](../../docs/PACKAGE_SELECTION_GUIDE.md)** · **[7 大实战配方](../../docs/SCENARIO_RECIPES.md)**
 
 可选土壤支持通过既有水域查询接口接入：WaterBody 添加 `SoilWaterDepthBridge` 后，船体/两栖车辆可读取变化后的水底深度；陆地车辙由 Landcraft 车轮完成。参见 [HydroCraft Soil](../com.hydrocraft.soil/README.md)。
 
@@ -7,10 +11,9 @@
 本插件**仅依赖** `com.hydrocraft.water` 的公开查询接口（`IWaterSurface`、`WaterSystemManager`、可选 `WaterInteractionSystem` 与 `WaterHullMask`），不硬编码任何场景名称、Layer、Tag 或外部 FBX 模型，可直接移植至任意使用 HydroCraft Water 的项目。
 
 > **UPM Git 安装前置依赖提示**：由于 Unity Package Manager 不支持在包的 `package.json` 内解析 Git URL 传递依赖，使用 **Package Manager > Install package from git URL...** 逐个安装时，请**先安装 `com.hydrocraft.water`**，再安装本包：
-> 1. `https://github.com/Wxx-haha/HydroCraft-Packages.git?path=/packages/com.hydrocraft.water#v1.0.0`
-> 2. `https://github.com/Wxx-haha/HydroCraft-Packages.git?path=/packages/com.hydrocraft.watercraft#v1.0.0`
->
-> 或直接在项目的 `Packages/manifest.json` 中同时声明上述两项（详见仓库根目录 [README.md](../../README.md)）。
+> 1. `https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.water#v1.2.1`
+> 2. `https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.1`
+> （或将域名替换为 GitHub 源码/Dist 仓库地址，详见 [选包与依赖指南](../../docs/PACKAGE_SELECTION_GUIDE.md)。）
 
 ---
 
