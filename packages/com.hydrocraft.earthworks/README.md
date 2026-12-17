@@ -1,4 +1,4 @@
-# HydroCraft Earthworks (`com.hydrocraft.earthworks` v1.2.1)
+# HydroCraft Earthworks (`com.hydrocraft.earthworks` v1.2.2)
 
 面向 **Unity 6 + URP 17** 的真实物理**质量守恒土方作业插件**，构建于 `com.hydrocraft.soil` 之上，通过零耦合可选桥接程序集 `HydroCraft.Earthworks.Machinery`（闭源 Dist 中为独立包 `com.hydrocraft.earthworks.machinery`）无缝驱动 `com.hydrocraft.machinery` 液压挖掘机、推土机、松土器与自卸卡车。
 
@@ -61,9 +61,9 @@ flowchart LR
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.soil": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil#v1.2.1",
-    "com.hydrocraft.earthworks": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.1",
-    "com.hydrocraft.earthworks.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.1"
+    "com.hydrocraft.soil": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.soil#v1.2.2",
+    "com.hydrocraft.earthworks": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks#v1.2.2",
+    "com.hydrocraft.earthworks.machinery": "https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.2"
   }
 }
 ```

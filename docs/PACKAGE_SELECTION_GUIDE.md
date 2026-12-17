@@ -81,7 +81,7 @@ flowchart BT
 
 ## 四、6 套常用业务组合 `manifest.json` 模板
 
-下述示例统一以 **`<REPO_URL>`** 与 **`#v1.2.1`** 表示仓库地址与版本标签，请按你的来源替换为以下三选一：
+下述示例统一以 **`<REPO_URL>`** 与 **`#v1.2.2`** 表示仓库地址与版本标签，请按你的来源替换为以下三选一：
 - **Gitee 国内闭源镜像（推荐外部用户）**：`https://gitee.com/wxhaha/hydro-craft-packages-dist.git`
 - **GitHub 官方闭源 Dist**：`https://github.com/Wxx-haha/HydroCraft-Packages-Dist.git`
 - **GitHub 内部源码仓**（仅保留核心包行，删去桥接包行）：`https://github.com/Wxx-haha/HydroCraft-Packages.git`
@@ -91,13 +91,13 @@ flowchart BT
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft#v1.2.1",
-    "com.hydrocraft.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.machinery#v1.2.1",
-    "com.hydrocraft.soil": "<REPO_URL>?path=/packages/com.hydrocraft.soil#v1.2.1",
-    "com.hydrocraft.earthworks": "<REPO_URL>?path=/packages/com.hydrocraft.earthworks#v1.2.1",
-    "com.hydrocraft.machinery.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.machinery.landcraft#v1.2.1",
-    "com.hydrocraft.soil.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.soil.landcraft#v1.2.1",
-    "com.hydrocraft.earthworks.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.1"
+    "com.hydrocraft.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft#v1.2.2",
+    "com.hydrocraft.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.machinery#v1.2.2",
+    "com.hydrocraft.soil": "<REPO_URL>?path=/packages/com.hydrocraft.soil#v1.2.2",
+    "com.hydrocraft.earthworks": "<REPO_URL>?path=/packages/com.hydrocraft.earthworks#v1.2.2",
+    "com.hydrocraft.machinery.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.machinery.landcraft#v1.2.2",
+    "com.hydrocraft.soil.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.soil.landcraft#v1.2.2",
+    "com.hydrocraft.earthworks.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.earthworks.machinery#v1.2.2"
   }
 }
 ```
@@ -107,9 +107,9 @@ flowchart BT
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft#v1.2.1",
-    "com.hydrocraft.soil": "<REPO_URL>?path=/packages/com.hydrocraft.soil#v1.2.1",
-    "com.hydrocraft.soil.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.soil.landcraft#v1.2.1"
+    "com.hydrocraft.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft#v1.2.2",
+    "com.hydrocraft.soil": "<REPO_URL>?path=/packages/com.hydrocraft.soil#v1.2.2",
+    "com.hydrocraft.soil.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.soil.landcraft#v1.2.2"
   }
 }
 ```
@@ -119,7 +119,7 @@ flowchart BT
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.machinery#v1.2.1"
+    "com.hydrocraft.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.machinery#v1.2.2"
   }
 }
 ```
@@ -129,8 +129,8 @@ flowchart BT
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.water#v1.2.1",
-    "com.hydrocraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.watercraft#v1.2.1"
+    "com.hydrocraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.water#v1.2.2",
+    "com.hydrocraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.watercraft#v1.2.2"
   }
 }
 ```
@@ -140,10 +140,10 @@ flowchart BT
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.water#v1.2.1",
-    "com.hydrocraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.watercraft#v1.2.1",
-    "com.hydrocraft.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.machinery#v1.2.1",
-    "com.hydrocraft.machinery.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.machinery.watercraft#v1.2.1"
+    "com.hydrocraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.water#v1.2.2",
+    "com.hydrocraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.watercraft#v1.2.2",
+    "com.hydrocraft.machinery": "<REPO_URL>?path=/packages/com.hydrocraft.machinery#v1.2.2",
+    "com.hydrocraft.machinery.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.machinery.watercraft#v1.2.2"
   }
 }
 ```
@@ -153,15 +153,15 @@ flowchart BT
 ```json
 {
   "dependencies": {
-    "com.hydrocraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.water#v1.2.1",
-    "com.hydrocraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.watercraft#v1.2.1",
-    "com.hydrocraft.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft#v1.2.1",
-    "com.hydrocraft.soil": "<REPO_URL>?path=/packages/com.hydrocraft.soil#v1.2.1",
-    "com.hydrocraft.landcraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft.water#v1.2.1",
-    "com.hydrocraft.landcraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft.watercraft#v1.2.1",
-    "com.hydrocraft.soil.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.soil.landcraft#v1.2.1",
-    "com.hydrocraft.soil.water": "<REPO_URL>?path=/packages/com.hydrocraft.soil.water#v1.2.1",
-    "com.hydrocraft.soil.puddles": "<REPO_URL>?path=/packages/com.hydrocraft.soil.puddles#v1.2.1"
+    "com.hydrocraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.water#v1.2.2",
+    "com.hydrocraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.watercraft#v1.2.2",
+    "com.hydrocraft.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft#v1.2.2",
+    "com.hydrocraft.soil": "<REPO_URL>?path=/packages/com.hydrocraft.soil#v1.2.2",
+    "com.hydrocraft.landcraft.water": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft.water#v1.2.2",
+    "com.hydrocraft.landcraft.watercraft": "<REPO_URL>?path=/packages/com.hydrocraft.landcraft.watercraft#v1.2.2",
+    "com.hydrocraft.soil.landcraft": "<REPO_URL>?path=/packages/com.hydrocraft.soil.landcraft#v1.2.2",
+    "com.hydrocraft.soil.water": "<REPO_URL>?path=/packages/com.hydrocraft.soil.water#v1.2.2",
+    "com.hydrocraft.soil.puddles": "<REPO_URL>?path=/packages/com.hydrocraft.soil.puddles#v1.2.2"
   }
 }
 ```

@@ -18,7 +18,7 @@
 
 ### Q3：国内拉取 GitHub 仓库超时或私有仓库认证失败？
 **解决**：
-- 闭源 Dist 包请优先使用 Gitee 国内镜像：`https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/<包名>#v1.2.1`；
+- 闭源 Dist 包请优先使用 Gitee 国内镜像：`https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/<包名>#v1.2.2`；
 - 私有仓库拉取前先在终端运行 `git ls-remote <仓库URL>` 完成 Git Credential Manager 登录缓存，并用 `$env:GIT_TERMINAL_PROMPT="0"; git ls-remote <仓库URL>` 确认无交互模式下可通畅拉取。
 
 ---

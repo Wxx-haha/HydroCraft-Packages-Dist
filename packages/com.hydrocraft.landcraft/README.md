@@ -1,4 +1,4 @@
-# HydroCraft Landcraft (`com.hydrocraft.landcraft` v1.2.1)
+# HydroCraft Landcraft (`com.hydrocraft.landcraft` v1.2.2)
 
 面向 **Unity 6 + URP 17** 的独立、零强制依赖**真实物理陆上载具动力学插件**（轮式 / 多轴重卡 / 履带车与双履带独控 / 美术 FBX 铰接履带 / 驾驶室联动 / 摩托车 / 工程吊车与支腿 / 铰接挂车 / 越野绞盘），支持可选零耦合接入 `Soil`（车辙）、`Machinery`（工程车底盘与 PTO）、`Water`（涉水熄火）与 `Watercraft`（水陆两栖全物理切换）。
 

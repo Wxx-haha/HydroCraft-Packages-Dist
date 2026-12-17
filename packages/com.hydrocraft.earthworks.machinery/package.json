@@ -1,16 +1,16 @@
 {
   "name": "com.hydrocraft.earthworks.machinery",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "displayName": "HydroCraft Bridge: Earthworks + Machinery",
   "description": "Optional precompiled bridge binding HydroCraft Machinery buckets, bulldozer blades, rippers, and dump truck beds to HydroCraft Earthworks mass-conserving soil manipulation.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.earthworks": "1.2.1",
-    "com.hydrocraft.soil": "1.2.1",
-    "com.hydrocraft.machinery": "1.2.1",
-    "com.hydrocraft.landcraft": "1.2.1",
-    "com.hydrocraft.machinery.landcraft": "1.2.1",
-    "com.hydrocraft.soil.landcraft": "1.2.1"
+    "com.hydrocraft.earthworks": "1.2.2",
+    "com.hydrocraft.soil": "1.2.2",
+    "com.hydrocraft.machinery": "1.2.2",
+    "com.hydrocraft.landcraft": "1.2.2",
+    "com.hydrocraft.machinery.landcraft": "1.2.2",
+    "com.hydrocraft.soil.landcraft": "1.2.2"
   },
   "keywords": [
     "hydrocraft",

@@ -1,4 +1,4 @@
-# HydroCraft Water (`com.hydrocraft.water` v1.2.1) 使用与 API 说明文档
+# HydroCraft Water (`com.hydrocraft.water` v1.2.2) 使用与 API 说明文档
 
 > **深度文档直达**：
 > - **[完整 API 参考手册（58 个公开类型全量签名）](Documentation~/API_Reference.md)**

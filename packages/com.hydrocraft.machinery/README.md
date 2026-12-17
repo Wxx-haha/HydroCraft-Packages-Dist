@@ -1,4 +1,4 @@
-# HydroCraft Machinery (`com.hydrocraft.machinery` v1.2.1)
+# HydroCraft Machinery (`com.hydrocraft.machinery` v1.2.2)
 
 面向 **Unity 6 + URP 17** 的独立、零强制依赖**真实物理多刚体液压工程机械插件**。严格遵循职责分离（物理执行器零键盘/零 HUD/零视觉连杆耦合），既可用于静态塔吊/港口门机，也可通过零耦合可选桥接嵌入 `Landcraft`（底盘/PTO/支腿锁止）、`Watercraft`（海上浮吊 AHC 波浪主动补偿）与 `Earthworks`（质量守恒真实土方作业）。
 

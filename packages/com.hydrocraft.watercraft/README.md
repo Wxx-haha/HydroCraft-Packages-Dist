@@ -1,4 +1,4 @@
-# HydroCraft Watercraft (`com.hydrocraft.watercraft` v1.2.1) — 水上与水下载具物理插件
+# HydroCraft Watercraft (`com.hydrocraft.watercraft` v1.2.2) — 水上与水下载具物理插件
 
 > **深度文档直达**：
 > - **[完整 API 参考手册（38 个公开类型全量签名）](Documentation~/API_Reference.md)**
@@ -11,8 +11,8 @@
 本插件**仅依赖** `com.hydrocraft.water` 的公开查询接口（`IWaterSurface`、`WaterSystemManager`、可选 `WaterInteractionSystem` 与 `WaterHullMask`），不硬编码任何场景名称、Layer、Tag 或外部 FBX 模型，可直接移植至任意使用 HydroCraft Water 的项目。
 
 > **UPM Git 安装前置依赖提示**：由于 Unity Package Manager 不支持在包的 `package.json` 内解析 Git URL 传递依赖，使用 **Package Manager > Install package from git URL...** 逐个安装时，请**先安装 `com.hydrocraft.water`**，再安装本包：
-> 1. `https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.water#v1.2.1`
-> 2. `https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.1`
+> 1. `https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.water#v1.2.2`
+> 2. `https://gitee.com/wxhaha/hydro-craft-packages-dist.git?path=/packages/com.hydrocraft.watercraft#v1.2.2`
 > （或将域名替换为 GitHub 源码/Dist 仓库地址，详见 [选包与依赖指南](../../docs/PACKAGE_SELECTION_GUIDE.md)。）
 
 ---

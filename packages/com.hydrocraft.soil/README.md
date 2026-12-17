@@ -1,4 +1,4 @@
-# HydroCraft Deformable Soil (`com.hydrocraft.soil` v1.2.1)
+# HydroCraft Deformable Soil (`com.hydrocraft.soil` v1.2.2)
 
 面向 **Unity 6 + URP 17** 的真实物理**持久可形变土壤与多层地层插件**，支持分块网格（`MeshSoilSurface`）、原生 Unity Terrain 轻量化车轮交互（`TerrainSoilSurface`）以及大地形无缝打洞嵌合高精可挖掘工地（`TerrainExcavationPatch`），并可与 `Landcraft`、`Earthworks`、`Machinery`、`Water`、`Watercraft` 零耦合联动。
 

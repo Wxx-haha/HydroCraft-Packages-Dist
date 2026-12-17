@@ -784,12 +784,27 @@
             Uses per-material binding so multiple independent WaterBody instances coexist without interference.
             </summary>
         </member>
+        <member name="T:HydroCraft.Water.RenderGraphCompat">
+            <summary>
+            Binary-ABI compatibility adapter bridging Unity 6 URP 17.0 through 17.3+ RenderGraph API differences
+            inside a single precompiled assembly without exposing compile-time references to version-divergent
+            signatures (such as <c>GetTextureDesc(in TextureHandle)</c>, <c>TextureDesc.depthBufferBits</c>
+            field-to-property migration, <c>IBaseRenderGraphBuilder.UseTexture</c> <c>in</c>-modifier, and the
+            <c>IRenderAttachmentRenderGraphBuilder</c> intermediary interface added in URP 17.2+).
+            </summary>
+        </member>
         <member name="T:HydroCraft.Water.WaterUnderwaterRendererFeature">
             <summary>
             Unity 6 URP 17 native RenderGraph Renderer Feature providing realistic underwater depth fog,
             Beer-Lambert spectral absorption, projected chromatic caustics, and dynamic split-waterline
             rendering for amphibious vehicles, submersibles, and partially submerged cameras.
             Automatically skips GPU work with zero cost when the camera is fully above the waves.
+            </summary>
+        </member>
+        <member name="M:HydroCraft.Water.WaterUnderwaterRendererFeature.ValidateRenderGraphCompatibility(System.String@)">
+            <summary>
+            Verifies that the internal URP 17.0–17.3+ RenderGraph compatibility bindings resolve cleanly
+            on the currently loaded URP version and returns a human-readable diagnostic string.
             </summary>
         </member>
         <member name="T:HydroCraft.Water.DepthSample">

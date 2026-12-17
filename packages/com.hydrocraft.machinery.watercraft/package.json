@@ -1,13 +1,13 @@
 {
   "name": "com.hydrocraft.machinery.watercraft",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "displayName": "HydroCraft Bridge: Machinery + Watercraft",
   "description": "Optional precompiled bridge coupling offshore HydroCraft Machinery cranes and AHC winches with HydroCraft Watercraft vessels.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.machinery": "1.2.1",
-    "com.hydrocraft.water": "1.2.1",
-    "com.hydrocraft.watercraft": "1.2.1"
+    "com.hydrocraft.machinery": "1.2.2",
+    "com.hydrocraft.water": "1.2.2",
+    "com.hydrocraft.watercraft": "1.2.2"
   },
   "keywords": [
     "hydrocraft",

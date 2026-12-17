@@ -1,12 +1,12 @@
 {
   "name": "com.hydrocraft.soil.landcraft",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "displayName": "HydroCraft Bridge: Soil + Landcraft",
   "description": "Optional precompiled bridge enabling persistent tire/track ruts and soil compaction feedback for HydroCraft Landcraft vehicles.",
   "unity": "6000.0",
   "dependencies": {
-    "com.hydrocraft.soil": "1.2.1",
-    "com.hydrocraft.landcraft": "1.2.1"
+    "com.hydrocraft.soil": "1.2.2",
+    "com.hydrocraft.landcraft": "1.2.2"
   },
   "keywords": [
     "hydrocraft",
